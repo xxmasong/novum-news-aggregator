@@ -5,7 +5,7 @@ import themes from './themes';
 
 const title = 'Novum - News Aggregator';
 
-const email = 'xxmasong@gmail.com';
+const email = 'masongxeno@gmail.com';
 
 const repository = 'https://github.com/xxmasong/novum-news-aggregator';
 
