@@ -1,65 +1,39 @@
+
 # Novum News Aggregator
 
-A full-stack news reader. Users sign up, choose a country and the news
-categories they follow, and get a personalised feed with search, category pages
-and related articles. Articles come from the [NewsData.io](https://newsdata.io)
-API through a Laravel back end.
+Choose a country and follow a few categories to build your home feed. Novum saves those choices with your account. You can also browse a single category, search for a topic or open an article to see related stories.
 
-## Stack
+The React client talks to a Laravel API. Laravel handles sign-in with Sanctum and fetches articles from [NewsData.io](https://newsdata.io).
 
-| Part | Technology |
-|---|---|
-| Client (`client/`) | React 18, TypeScript, Vite, Redux Toolkit, Material UI, React Router, PWA plugin |
-| Server (`server/`) | PHP 8.1, Laravel 10, Sanctum token auth, MySQL, Laravel Telescope |
-| News source | NewsData.io (`newsdataio/newsdataapi`) |
+## Run the API
 
-## Features
+You'll need PHP 8.1 or later, Composer, MySQL and a NewsData.io key. Create a local database, then prepare the server.
 
-- Registration, login and logout with Sanctum API tokens
-- Per-user preferences: country and followed categories, stored server-side
-- Home feed, category pages, search, and an article page with related articles
-- Optional per-user NewsData API key; otherwise the server falls back through
-  up to five configured keys until one succeeds (useful with free-tier limits)
-- Uniform JSON responses (`success` / `error` with reasons) from a shared trait
-
-## Design notes
-
-**Client.** Components follow atomic design (`atoms/`, `molecules/`,
-`organisms/`, `templates/`, `pages/`). Server calls live in `src/services/`
-behind a small `ApiService` wrapper, and app state is in Redux Toolkit slices.
-
-**Server.** Routes are table-driven: `app/Http/Tables/RoutesTable.php` lists
-every API and web route as a typed props constant, and `app/Http/Routes.php`
-registers them, so adding an endpoint never means editing several files.
-Validation lives in form requests (`app/Http/Requests`), and response messages
-are centralised in `app/Http/Messages.php`.
-
-## API
-
-| Area | Endpoints |
-|---|---|
-| Authentication | register, login, logout |
-| Account | current user, current country, current categories, update user, update country, update categories |
-| News | all countries, all categories, articles, sources |
-
-## Running locally
-
-Server (needs PHP 8.1+, Composer and MySQL):
-
-```bash
+```sh
 cd server
-cp .env.example .env          # set DB_* and NEWSDATA_API_KEY_1 (free key from newsdata.io)
+cp .env.example .env
 composer install
+```
+
+Set the database name and credentials under `DB_*` in `server/.env`. Put your key in `NEWSDATA_API_KEY_1`. From the same directory, run the migrations and seed the database.
+
+```sh
 php artisan key:generate
 php artisan migrate --seed
 php artisan serve --port=8100
 ```
 
-Client (needs Node.js 18+):
+## Open the reader
 
-```bash
+In another terminal, start at the repository root with Node.js 18 or later.
+
+```sh
 cd client
-cp .env.example .env          # VITE_URL_BACKEND=http://127.0.0.1:8100
+cp .env.example .env
 npm install
-npm run dev                   # http://localhost:3000
+npm run dev
 ```
+
+Open <http://localhost:3000> and register. The example client configuration points `VITE_URL_BACKEND` at `http://127.0.0.1:8100`.
+
+If your preferences load but articles fail, check the NewsData.io keys. A reader can supply a personal key. Otherwise the server tries up to five configured keys. If all of them hit their quota, the feed can't fetch fresh stories.
