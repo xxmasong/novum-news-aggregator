@@ -14,8 +14,7 @@
     "build": "vite build",
     "build-tsc": "tsc && vite build",
     "preview": "vite preview",
-    "https-preview": "serve dist",
-    "prepare": "husky install"
+    "https-preview": "serve dist"
   },
   "dependencies": {
     "@emotion/react": "^11.10.4",

@@ -12,7 +12,7 @@ import Button from '@/components/atoms/FormButtons/Button';
 import InputBase from '@/components/atoms/InputBase';
 import { useDispatch } from 'react-redux';
 import { delay } from '@/utils/utils';
-import Loading from '../loading/Loading';
+import Loading from '../Loading/Loading';
 
 export interface AuthFormProps {
   mode: AuthMode;

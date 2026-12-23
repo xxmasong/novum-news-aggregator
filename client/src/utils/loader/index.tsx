@@ -2,7 +2,7 @@ import { loader as loaderDefaultOptions } from '@/config';
 
 import asyncComponentLoader from './loader';
 import type { AnyProps, LoadComponent, LoaderDefaultOptions } from './types';
-import FullLoading from '@/components/molecules/loading/FullLoading';
+import FullLoading from '@/components/molecules/Loading/FullLoading';
 
 const configuredAsyncComponentLoader = (
   loadComponent: LoadComponent,

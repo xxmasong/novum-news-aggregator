@@ -4,7 +4,7 @@ import ArticleCardList from '@/components/atoms/FlatArticleCardList';
 import useScrollPagination from '@/hooks/useScrollPagination';
 import { searchArticles } from '@/services/NewsService';
 import useAuth from '@/hooks/useAuth';
-import Loading from '@/components/molecules/loading/Loading';
+import Loading from '@/components/molecules/Loading/Loading';
 import { NewsDataArticle } from '@/types/news';
 
 export interface SearchResultProps {
