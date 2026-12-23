@@ -1,0 +1,33 @@
+{
+  "name": "Novum",
+  "short_name": "Novum",
+  "description": "Pick a country and the categories you follow. Novum builds your home feed from them and keeps the choice with your account.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "hsl(10 14% 7%)",
+  "theme_color": "hsl(10 14% 7%)",
+  "icons": [
+    {
+      "src": "/site/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/site/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/site/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/site/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
