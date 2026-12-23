@@ -15,9 +15,13 @@ export type ArticleCardProps = {
   article: NewsDataArticle;
   forHome?: boolean;
   forArticle?: boolean;
+  /** Other outlets that ran the same story, shown under the source. */
+  alsoCoveredBy?: string[];
 };
 
-function ArticleCard({ article, forHome, forArticle }: ArticleCardProps) {
+const outlet = (id: string) => id.charAt(0).toUpperCase() + id.slice(1);
+
+function ArticleCard({ article, forHome, forArticle, alsoCoveredBy = [] }: ArticleCardProps) {
   const history = useHistory();
   const {preFetchArticle} = useNews();
   const [title, setTitle] = useState('');
@@ -87,6 +91,14 @@ function ArticleCard({ article, forHome, forArticle }: ArticleCardProps) {
           <div className="sub-info"> 
             {source &&
               <span><b>{source}</b></span>
+            }
+            {alsoCoveredBy.length > 0 &&
+              <span
+                className="also"
+                title={`Also covered by ${alsoCoveredBy.map(outlet).join(', ')}`}
+              >
+                {` +${alsoCoveredBy.length} source${alsoCoveredBy.length === 1 ? '' : 's'}`}
+              </span>
             }
           </div>
         </Author>
@@ -256,6 +268,10 @@ const Author = styled.div`
     span {
       color: ${themedPalette.text1};
     }
+  }
+  .also {
+    color: ${themedPalette.text3};
+    white-space: nowrap;
   }
 `;
 
