@@ -9,9 +9,11 @@
   .site-account { --sa-bg: #FDFDFB; --sa-text: #121416; --sa-line: rgba(18, 20, 22, .16); --sa-accent: #121416; --sa-on: #FDFDFB; --sa-shadow: 0 6px 20px rgba(0,0,0,.14); }
 }
 .site-account *, .site-account *::before, .site-account *::after { box-sizing: border-box; text-decoration: none; }
-.site-account .site-account-chip { position: relative; display: grid; place-items: center; width: 14px; height: 42px; margin: 0; padding: 0; border: 0; border-radius: 0 12px 12px 0; background: transparent; color: inherit; cursor: pointer; }
+.site-account .site-account-chip { position: relative; display: grid; place-items: center; width: 14px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 0 12px 12px 0; background: transparent; color: inherit; cursor: pointer; }
 .site-account .site-account-chip::before { content: ""; width: 3px; height: 18px; border-radius: 3px; background: var(--sa-accent); }
 .site-account .site-account-chip svg { display: none; }
+/* The handle stays slim, but the tap area is a full 44 x 44 px. */
+.site-account .site-account-chip::after { content: ""; position: absolute; top: 50%; left: 0; width: 44px; height: 44px; transform: translateY(-50%); }
 .site-account .site-account-panel { display: none; align-items: center; gap: 8px; margin: 0; padding: 0 6px 0 0; white-space: nowrap; }
 .site-account .site-account-sep { opacity: .55; }
 .site-account .site-account-out { min-height: 32px; margin: 0; padding: 0 14px; border-radius: 999px; border: 0; background: var(--sa-accent); color: var(--sa-on); font: 600 13px/1 "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; }
