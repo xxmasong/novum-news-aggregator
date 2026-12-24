@@ -14,7 +14,8 @@
     "build": "vite build",
     "build-tsc": "tsc && vite build",
     "preview": "vite preview",
-    "https-preview": "serve dist"
+    "https-preview": "serve dist",
+    "test": "vitest run"
   },
   "dependencies": {
     "@emotion/react": "^11.10.4",
@@ -75,6 +76,7 @@
     "vite-plugin-env-compatible": "^1.1.1",
     "vite-plugin-html": "3.2.0",
     "vite-plugin-pwa": "^0.13.3",
+    "vitest": "^0.25.8",
     "workbox-window": "^6.6.1"
   },
   "lint-staged": {

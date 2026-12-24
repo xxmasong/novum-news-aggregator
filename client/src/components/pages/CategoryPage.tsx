@@ -6,6 +6,7 @@ import MainResponsive from '@/components/atoms/MainResponsive';
 import ArticleCardList from '@/components/atoms/FlatArticleCardList';
 import AgreementBar from '@/components/atoms/AgreementBar';
 import SelectMenu, { SelectMenuOption } from '@/components/atoms/SelectMenu';
+import FollowButton from '@/components/atoms/FollowButton';
 import AppBanners from '@/components/molecules/banner/AppBanners';
 import EmptyState from '@/components/molecules/main/EmptyState';
 import useCategoryNews from '@/hooks/useCategoryNews';
@@ -69,7 +70,10 @@ function CategoryFeed({ category, stories, loading, onRetry }: {
               : loading ? 'Loading stories…' : ''}
           </p>
         </div>
-        <SelectMenu label="Sort" value={active} options={options} onChange={setSort} />
+        <div className="controls">
+          {category !== 'top' && <FollowButton kind="category" value={category} label={label} />}
+          <SelectMenu label="Sort" value={active} options={options} onChange={setSort} />
+        </div>
       </Head>
       <AppBanners onRetry={onRetry} offerInstall={false} />
       <Columns>
@@ -184,8 +188,18 @@ const Head = styled.div`
     color: ${themedPalette.mute};
     font-size: 15px;
   }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 12px;
+  }
   ${media.phone} {
     grid-template-columns: minmax(0, 1fr);
+    .controls {
+      justify-content: space-between;
+    }
     h1 {
       font-size: 44px;
     }

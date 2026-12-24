@@ -8,6 +8,7 @@ use App\Http\Props\Routes\AccountRouteProps;
 use App\Http\Props\Routes\AskRouteProps;
 use App\Http\Props\Routes\CommonRouteProps;
 use App\Http\Props\Routes\NewsRouteProps;
+use App\Http\Props\Routes\ReaderRouteProps;
 
 class RoutesTable extends RouteProps
 {
@@ -29,6 +30,14 @@ class RoutesTable extends RouteProps
             AccountRouteProps::UPDATE_USER,
             AccountRouteProps::UPDATE_COUNTRY,
             AccountRouteProps::UPDATE_CATEGORY,
+            ReaderRouteProps::FOLLOWS,
+            ReaderRouteProps::FOLLOW,
+            ReaderRouteProps::UNFOLLOW,
+            ReaderRouteProps::SAVED,
+            ReaderRouteProps::SAVE,
+            ReaderRouteProps::UNSAVE,
+            ReaderRouteProps::SYNC,
+            ReaderRouteProps::STATUS,
         ],
         self::ROUTE_WEB => [
             CommonRouteProps::VIEW_TELESCOPE,

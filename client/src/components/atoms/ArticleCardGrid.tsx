@@ -23,6 +23,8 @@ export type ArticleCardGridProps = {
   /** Group article results by event; on by default. */
   group?: boolean;
   seeAllTo?: string;
+  /** "Why you're seeing this" lines by story id, on personalized feeds. */
+  reasons?: Record<string, string>;
 };
 
 const briefHeading = () => {
@@ -39,6 +41,7 @@ function ArticleCardGrid({
   variant = 'grid',
   group = true,
   seeAllTo = '/category/top',
+  reasons,
 }: ArticleCardGridProps) {
   const { openStory } = useNews();
   const list = useMemo(
@@ -51,7 +54,7 @@ function ArticleCardGrid({
     const hasSide = rest.length > 0 || !!loading;
     return (
       <Front className={hasSide ? '' : 'solo'}>
-        {lead ? <ArticleCard story={lead} lead /> : <ArticleCardSkeleton lead />}
+        {lead ? <ArticleCard story={lead} lead reason={reasons?.[lead.id]} /> : <ArticleCardSkeleton lead />}
         {hasSide && <aside className="side" aria-label="In brief">
           <h4>{briefHeading()}</h4>
           {rest.slice(0, 3).map((story, i) => (
@@ -87,7 +90,7 @@ function ArticleCardGrid({
         )}
         <Grid>
           {rest.map((story) => (
-            <ArticleCard key={story.id} story={story} />
+            <ArticleCard key={story.id} story={story} reason={reasons?.[story.id]} />
           ))}
           {loading &&
             Array.from({ length: rest.length ? 3 : 6 }).map((_, i) => (
@@ -101,7 +104,7 @@ function ArticleCardGrid({
   return (
     <Grid>
       {list.map((story) => (
-        <ArticleCard key={story.id} story={story} />
+        <ArticleCard key={story.id} story={story} reason={reasons?.[story.id]} />
       ))}
       {loading &&
         Array.from({ length: 6 }).map((_, i) => <ArticleCardSkeleton key={i} />)}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Status · Novum</title>
+<meta name="description" content="Is Novum reading the news right now? Last ingest time, feeds that work and fail, and counts for the last 24 hours.">
+<meta name="theme-color" content="#14171B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDFDFB" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/site/landing.css?v=3">
+<script src="/site/theme.js"></script>
+<style>
+.status-card{max-width:560px}
+.status-card h1{display:flex;align-items:center;gap:10px}
+.status-dot{width:14px;height:14px;border-radius:50%;background:#999;flex:none}
+.status-dot.ok{background:#1D6B45}.status-dot.warn{background:#C98A10}.status-dot.bad{background:#B8102B}
+.status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.status-grid div{padding:12px 14px;border-radius:12px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}
+.status-grid b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.status-grid span{font-size:13px;opacity:.75}
+.status-fail{margin:0 0 16px;padding:0;list-style:none;font-size:14px}
+.status-fail li{padding:8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.status-card a{text-decoration:none}
+</style>
+</head>
+<body class="page-login">
+<main class="login-wrap">
+  <a class="brand" href="/" aria-label="Novum by Xen IT Systems">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M24 1L45 12V36L24 47L3 36V12ZM9 15L16 11L24 19L32 11L39 15L30 24L39 33L32 37L24 29L16 37L9 33L18 24Z" fill="currentColor" fill-rule="evenodd"/></svg>
+      <span class="brand-text"><span class="brand-product">Novum</span><span class="brand-company">by Xen IT Systems</span></span>
+    </a>
+  <div class="login-card status-card" aria-live="polite">
+    <h1><span class="status-dot" id="dot" aria-hidden="true"></span><span id="title">Checking…</span></h1>
+    <p id="lede">Novum reads public outlet feeds on a schedule and groups the articles into stories.</p>
+    <div class="status-grid" id="grid" hidden>
+      <div><b id="ok"></b><span>feeds OK</span></div>
+      <div><b id="failing"></b><span>failing</span></div>
+      <div><b id="articles"></b><span>articles, last 24h</span></div>
+      <div><b id="stories"></b><span>stories, last 24h</span></div>
+    </div>
+    <ul class="status-fail" id="fail"></ul>
+    <a class="btn btn-primary btn-lg" href="/">Open Novum</a>
+  </div>
+</main>
+<script src="/site/status.js" defer></script>
+</body>
+</html>

@@ -34,8 +34,11 @@ const HeaderUserMenu: React.FC<HeaderUserMenuProps> = ({
           {guest ? (
             <>
               <p className="menu-note">
-                Your feed works without an account. Sign in to keep your categories and country on every device.
+                Your feed, follows and saved stories work without an account. They stay on this device.
               </p>
+              <WrapperLink to="/saved" role="menuitem" onClick={onDismiss}>
+                <HeaderUserMenuItemBlock>Saved and following</HeaderUserMenuItemBlock>
+              </WrapperLink>
               <HeaderUserMenuItemBlock
                 as="button"
                 type="button"
@@ -45,11 +48,14 @@ const HeaderUserMenu: React.FC<HeaderUserMenuProps> = ({
                   onLogin();
                 }}
               >
-                Sign in to save preferences
+                Sign in to sync across devices
               </HeaderUserMenuItemBlock>
             </>
           ) : (
             <>
+              <WrapperLink to="/saved" role="menuitem" onClick={onDismiss}>
+                <HeaderUserMenuItemBlock>Saved and following</HeaderUserMenuItemBlock>
+              </WrapperLink>
               <WrapperLink to="/account" role="menuitem" onClick={onDismiss}>
                 <HeaderUserMenuItemBlock>Settings</HeaderUserMenuItemBlock>
               </WrapperLink>

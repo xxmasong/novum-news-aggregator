@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { useHistory } from 'react-router-dom';
 import StoryHead from '@/components/molecules/story/StoryHead';
+import StoryActions from '@/components/molecules/story/StoryActions';
 import StoryBrief from '@/components/molecules/story/StoryBrief';
 import AgreeDisagree from '@/components/molecules/story/AgreeDisagree';
 import FramingStrip from '@/components/molecules/story/FramingStrip';
@@ -23,7 +24,7 @@ export type StoryViewerProps = {
 
 function StoryViewer({ id }: StoryViewerProps) {
   const history = useHistory();
-  const { story, loading, failed } = useStory(id);
+  const { story, loading, failed, savedCopy } = useStory(id);
   const { related, loading: relatedLoading } = useRelatedStories(story);
   const [active, setActive] = useState<string | null>(null);
   const [highlight, setHighlight] = useState<SourceHighlight>(null);
@@ -65,6 +66,7 @@ function StoryViewer({ id }: StoryViewerProps) {
         <article>
           <AppBanners offerInstall={false} />
           <StoryHead story={story} />
+          <StoryActions story={story} savedCopy={savedCopy} />
           <StoryBrief story={story} active={active} onCite={onCite} />
           {!hasBrief && <SourceCoverage story={story} />}
           <AgreeDisagree story={story} active={active} onCite={onCite} />
