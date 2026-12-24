@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Fixture World News</title>
+    <link>https://news.example.com/</link>
+    <atom:link href="https://news.example.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title><![CDATA[Strong earthquake strikes central Chile, damaging buildings in Santiago]]></title>
+      <link>https://news.example.com/world/chile-earthquake?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">fixture-1</guid>
+      <description><![CDATA[<p>A magnitude 7.1 earthquake struck central Chile on Tuesday, damaging buildings in the capital Santiago. Emergency services said at least 12 people were injured and power was cut to thousands of homes.</p>]]></description>
+      <pubDate>Tue, 22 Dec 2026 08:10:00 GMT</pubDate>
+      <category>World</category>
+      <media:thumbnail width="240" height="135" url="https://img.example.com/chile-small.jpg"/>
+      <media:thumbnail width="976" height="549" url="https://img.example.com/chile-large.jpg"/>
+    </item>
+    <item>
+      <title>Central bank holds interest rates steady as inflation cools</title>
+      <link>https://news.example.com/business/rates</link>
+      <description>The central bank kept its benchmark rate at 4.25% on Tuesday &amp; signalled cuts could follow next year.</description>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Business</category>
+      <enclosure url="https://img.example.com/rates.png" type="image/png" length="1000"/>
+    </item>
+    <item>
+      <title>Central bank holds interest rates steady as inflation cools</title>
+      <link>https://news.example.com/business/rates?utm_campaign=dup</link>
+      <description>Duplicate of the same link with a tracking parameter.</description>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title></title>
+      <link>https://news.example.com/empty-title</link>
+    </item>
+    <item>
+      <title>Item without a usable link</title>
+      <link>javascript:alert(1)</link>
+    </item>
+  </channel>
+</rss>
