@@ -8,6 +8,17 @@ export type AgreementBarProps = {
   disputed: number;
 };
 
+/** "4 facts agreed · 1 in dispute", leaving out the zero counts. */
+export function agreementLabel({ shared, partial, disputed }: AgreementBarProps) {
+  const parts: string[] = [];
+  // Only the first count names the noun: "3 facts partly agreed · 1 in dispute".
+  const count = (n: number) => (parts.length ? `${n}` : `${n} ${n === 1 ? 'fact' : 'facts'}`);
+  if (shared) parts.push(`${count(shared)} agreed`);
+  if (partial) parts.push(`${count(partial)} partly agreed`);
+  if (disputed) parts.push(`${count(disputed)} in dispute`);
+  return parts.join(' · ');
+}
+
 /** Shared, partial and disputed facts as one bar and a line of text. */
 function AgreementBar({ shared, partial, disputed }: AgreementBarProps) {
   if (shared + partial + disputed === 0) return null;
@@ -18,9 +29,7 @@ function AgreementBar({ shared, partial, disputed }: AgreementBarProps) {
         {partial > 0 && <span style={{ flex: partial, background: themedPalette.partial }} />}
         {disputed > 0 && <span style={{ flex: disputed, background: themedPalette.clash }} />}
       </div>
-      <small>
-        {shared} {shared === 1 ? 'fact' : 'facts'} shared · {partial} partial · {disputed} in dispute
-      </small>
+      <small>{agreementLabel({ shared, partial, disputed })}</small>
     </Block>
   );
 }
