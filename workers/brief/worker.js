@@ -228,7 +228,8 @@ async function forecast(env, req) {
   }
   req.story.articles = req.story.articles.slice(0, 12);
   const ids = new Set(req.story.articles.map((a) => String(a.id)));
-  if (!(await count(env, 'forecast', 30))) return json({ error: 'daily cap reached' }, 503);
+  const key = `forecast:${new Date().toISOString().slice(0, 10)}`;
+  if (!(await count(env, key, 30))) return json({ error: 'daily cap reached' }, 503);
 
   const t0 = Date.now();
   const ctx = {
@@ -251,7 +252,7 @@ async function forecast(env, req) {
     if (r.body) return done(r.body, MODEL);
     reasons.push(r.reason);
   }
-  if (Date.now() - t0 < BUDGET_MS - 8000 && (await count(env, 'forecast', 30))) {
+  if (Date.now() - t0 < BUDGET_MS - 8000 && (await count(env, key, 30))) {
     r = await attempt(env, FALLBACK, req, ids, 0.1, 1600, ctx);
     if (r.body) return done(r.body, FALLBACK);
     reasons.push(r.reason);
