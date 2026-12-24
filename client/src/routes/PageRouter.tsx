@@ -35,6 +35,14 @@ const AffectedPage = configuredAsyncComponentLoader(
   () => import('@/components/pages/AffectedPage'),
   { fallback: <SearchTemplate><></></SearchTemplate> }
 );
+const DataPage = configuredAsyncComponentLoader(
+  () => import('@/components/pages/DataPage'),
+  { fallback: <PageTemplate /> }
+);
+const SeriesPage = configuredAsyncComponentLoader(
+  () => import('@/components/pages/SeriesPage'),
+  { fallback: <PageTemplate /> }
+);
 const SettingPage = configuredAsyncComponentLoader(
   () => import('@/components/pages/SettingPage'), 
   { fallback: <SettingTemplate /> }
@@ -83,6 +91,8 @@ function PageRouter() {
       <Route path="/search" component={SearchPage} />
       <Route path="/ask" component={AskPage} exact />
       <Route path="/affected" component={AffectedPage} exact />
+      <Route path="/data" component={DataPage} exact />
+      <Route path="/data/:key" component={SeriesPage} exact />
       <Route path={`/search/*`} render={() => <Redirect to="/search" />}/>
       <Route path="/saved" component={SavedPage} exact />
       <Route path="/status" component={StatusPage} exact />
