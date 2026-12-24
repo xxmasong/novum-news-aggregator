@@ -3,6 +3,7 @@
 namespace App\Http\Props\Routes;
 
 use App\Http\Controllers\News\NewsController;
+use App\Http\Controllers\News\StoryController;
 use App\Http\Messages;
 use App\Http\Props\RouteProps;
 use App\Models\Category;
@@ -36,6 +37,8 @@ class NewsRouteProps extends RouteProps
     public const SOURCE_ID = 'source_id';
     public const CREATOR = 'creator';
     public const PUBDATE = 'pubDate';
+
+    public const STORY_ID = 'id';
 
     public const NEWS = 'news';
     public const NEWS_GROUP = [parent::PREFIX => self::NEWS];
@@ -126,5 +129,29 @@ class NewsRouteProps extends RouteProps
                 self::RESULTS => ['object', 'array'],
             ],
         ],
+    ];
+
+    public const STORIES = [
+        ...self::NEWS_PROPS,
+        parent::NAME => self::NEWS_PROPS[parent::NAME] . StoryController::STORIES,
+        parent::ROUTE => self::NEWS_PROPS[parent::ROUTE] . StoryController::STORIES,
+        parent::ACTION => StoryController::STORIES,
+        parent::CONTROLLER => StoryController::class,
+        parent::ATTRIBUTES => [
+            ...self::NEWS_PROPS[parent::ATTRIBUTES],
+            parent::REQUEST => [
+                self::CATEGORY => ['string', 'sometimes', 'nullable', 'max:32'],
+                self::QUERY => ['string', 'sometimes', 'nullable', 'max:200'],
+                self::PAGE => ['integer', 'sometimes', 'nullable', 'min:1', 'max:1000'],
+            ],
+        ],
+    ];
+
+    public const STORY = [
+        ...self::NEWS_PROPS,
+        parent::NAME => self::NEWS_PROPS[parent::NAME] . StoryController::STORY,
+        parent::ROUTE => self::NEWS_PROPS[parent::ROUTE] . StoryController::STORIES . '/{' . self::STORY_ID . '}',
+        parent::ACTION => StoryController::STORY,
+        parent::CONTROLLER => StoryController::class,
     ];
 }
