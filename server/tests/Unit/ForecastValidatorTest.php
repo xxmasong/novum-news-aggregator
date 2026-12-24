@@ -45,6 +45,13 @@ class ForecastValidatorTest extends TestCase
         $this->assertSame(50.0, $result['range_low']);
     }
 
+    public function test_a_date_only_deadline_means_the_end_of_that_day(): void
+    {
+        $result = $this->validator->validate($this->valid(['deadline' => '2027-01-03']), ['11', '12'], $this->now);
+
+        $this->assertSame('2027-01-03T23:59:59Z', $result['deadline']);
+    }
+
     public function test_it_rejects_a_missing_required_key(): void
     {
         $raw = $this->valid();

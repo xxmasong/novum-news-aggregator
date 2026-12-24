@@ -67,6 +67,9 @@ class ForecastValidator
 
     private function deadline(mixed $value, DateTimeInterface $now): ?string
     {
+        if (is_string($value) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+            $value .= 'T23:59:59Z';
+        }
         if (!is_string($value)
             || !preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/', $value)) {
             return null;
