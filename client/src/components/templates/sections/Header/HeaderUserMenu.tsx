@@ -6,30 +6,66 @@ import { themedPalette } from '@/styles/themes';
 import media from '@/styles/media';
 
 interface HeaderUserMenuProps {
+  /** Clicks outside the menu. */
   onClose: (e: React.MouseEvent<HTMLElement, MouseEvent>) => void;
+  /** Closes the menu after an item is chosen. */
+  onDismiss: () => void;
   onLogout: () => void;
+  onLogin: () => void;
+  /** Not signed in to a Novum account (the site itself is already open). */
+  guest: boolean;
   visible: boolean;
 }
 
 const HeaderUserMenu: React.FC<HeaderUserMenuProps> = ({
   onClose,
+  onDismiss,
   onLogout,
+  onLogin,
+  guest,
   visible,
 }) => {
   if (!visible) return null;
-  
+
   return (
     <OutsideClickHandler onOutsideClick={onClose}>
-      <HeaderUserMenuBlock onClick={onClose}>
+      <HeaderUserMenuBlock>
         <div className="menu-wrapper" role="menu">
-          <WrapperLink to="/account" role="menuitem">
-            <HeaderUserMenuItemBlock>
-              Settings
-            </HeaderUserMenuItemBlock>
-          </WrapperLink>
-          <HeaderUserMenuItemBlock as="button" type="button" role="menuitem" onClick={onLogout}>
-            Sign out
-          </HeaderUserMenuItemBlock>
+          {guest ? (
+            <>
+              <p className="menu-note">
+                Your feed works without an account. Sign in to keep your categories and country on every device.
+              </p>
+              <HeaderUserMenuItemBlock
+                as="button"
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  onDismiss();
+                  onLogin();
+                }}
+              >
+                Sign in to save preferences
+              </HeaderUserMenuItemBlock>
+            </>
+          ) : (
+            <>
+              <WrapperLink to="/account" role="menuitem" onClick={onDismiss}>
+                <HeaderUserMenuItemBlock>Settings</HeaderUserMenuItemBlock>
+              </WrapperLink>
+              <HeaderUserMenuItemBlock
+                as="button"
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  onDismiss();
+                  onLogout();
+                }}
+              >
+                Sign out
+              </HeaderUserMenuItemBlock>
+            </>
+          )}
         </div>
       </HeaderUserMenuBlock>
     </OutsideClickHandler>
@@ -44,7 +80,15 @@ const HeaderUserMenuBlock = styled.div`
   > .menu-wrapper {
     position: relative;
     z-index: 5;
-    width: 11rem;
+    width: 15rem;
+    max-width: calc(100vw - 32px);
+    .menu-note {
+      margin: 0;
+      padding: 8px 12px 6px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: ${themedPalette.mute};
+    }
     padding: 6px;
     border-radius: 14px;
     border: 1px solid ${themedPalette.line};

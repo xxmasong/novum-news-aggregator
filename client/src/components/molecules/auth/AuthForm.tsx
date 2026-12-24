@@ -174,7 +174,7 @@ const AuthFormBlock = styled.div`
       color: ${themedPalette.primary1};
       cursor: pointer;
       &:hover {
-        text-decoration: underline;
+        opacity: 0.8;
       }
     }
   }

@@ -21,11 +21,19 @@ const HeaderUserIcon: React.FC<HeaderUserIconProps> = ({ user, onClick, expanded
     <HeaderUserIconBlock
       type="button"
       onClick={onClick}
-      aria-label={`Account${user?.name ? `: ${user.name}` : ''}`}
+      aria-label={user ? `Account${user.name ? `: ${user.name}` : ''}` : 'Novum account'}
+      title={user ? undefined : 'Novum account'}
       aria-haspopup="menu"
       aria-expanded={!!expanded}
     >
-      <span aria-hidden="true">{initials(user)}</span>
+      {user ? (
+        <span aria-hidden="true">{initials(user)}</span>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+      )}
     </HeaderUserIconBlock>
   );
 };
@@ -41,6 +49,14 @@ const HeaderUserIconBlock = styled.button`
   cursor: pointer;
   &:hover {
     background: ${themedPalette.soft};
+  }
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: ${themedPalette.ink};
+    stroke-width: 1.8;
+    stroke-linecap: round;
   }
   span {
     width: 34px;

@@ -6,7 +6,6 @@ import useHeader from '@/hooks/useHeader';
 import useAuth from '@/hooks/useAuth';
 import useToggle from '@/hooks/useToggle';
 import { RootState } from '@/store';
-import { themedPalette } from '@/styles/themes';
 import media from '@/styles/media';
 import HeaderLogo from './HeaderLogo';
 import HeaderTab from './HeaderTab';
@@ -34,6 +33,10 @@ function HeaderDock() {
     [toggleUserMenu],
   );
 
+  const closeUserMenu = useCallback(() => {
+    if (userMenu) toggleUserMenu();
+  }, [userMenu, toggleUserMenu]);
+
   useEffect(() => {
     if (!validating) {
       setHasAccount(isAuthorized ? "has" : "none");
@@ -47,16 +50,18 @@ function HeaderDock() {
       <Right>
         <HeaderSearchButton />
         {themeReady && <HeaderThemeButton />}
-        {isAccount === "none" && (
-          <LoginButton type="button" onClick={onLogin}>
-            Sign in
-          </LoginButton>
-        )}
-        {isAccount === "has" && (
+        {isAccount !== "" && (
           <div ref={ref} className="account">
-            <HeaderUserIcon user={user} onClick={toggleUserMenu} expanded={userMenu} />
+            <HeaderUserIcon
+              user={isAccount === "has" ? user : null}
+              onClick={toggleUserMenu}
+              expanded={userMenu}
+            />
             <HeaderUserMenu
+              guest={isAccount === "none"}
               onClose={onOutsideClick}
+              onDismiss={closeUserMenu}
+              onLogin={onLogin}
               onLogout={onLogout}
               visible={userMenu}
             />
@@ -92,20 +97,6 @@ const Right = styled.div`
   ${media.phone} {
     margin-left: auto;
   }
-`;
-
-const LoginButton = styled.button`
-  min-height: 44px;
-  padding: 0 16px;
-  margin-left: 4px;
-  border-radius: 12px;
-  border: 1px solid ${themedPalette.ink};
-  background: ${themedPalette.ink};
-  color: ${themedPalette.paper};
-  font: inherit;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
 `;
 
 export default HeaderDock;
