@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import RatioImage from '@/components/atoms/RatioImage';
 import { OutletSources } from '@/components/atoms/OutletChip';
@@ -17,6 +17,7 @@ export type StoryHeadProps = {
 };
 
 function StoryHead({ story, dek }: StoryHeadProps) {
+  const [broken, setBroken] = useState<string | null>(null);
   const text = dek ?? storyDek(story);
   return (
     <Head>
@@ -35,9 +36,9 @@ function StoryHead({ story, dek }: StoryHeadProps) {
           onMore={() => document.getElementById('sources')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
         />
       </div>
-      {story.image && (
+      {story.image && story.image !== broken && (
         <div className="art">
-          <RatioImage widthRatio={1.9} heightRatio={1} src={story.image} alt="" />
+          <RatioImage widthRatio={1.9} heightRatio={1} src={story.image} alt="" onError={() => setBroken(story.image ?? null)} />
         </div>
       )}
     </Head>

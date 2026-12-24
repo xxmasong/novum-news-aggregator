@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import Skeleton from './Skeleton';
@@ -24,6 +24,7 @@ interface ArticleCardProps {
 
 /** A story as a list row: text on the left, image on the right. */
 const FlatArticleCard = ({ story, showAgreement }: ArticleCardProps) => {
+  const [broken, setBroken] = useState<string | null>(null);
   const { openStory } = useNews();
   const to = storyPath(story);
   const dek = storyDek(story);
@@ -55,9 +56,9 @@ const FlatArticleCard = ({ story, showAgreement }: ArticleCardProps) => {
         </div>
         {counts && <AgreementBar {...counts} />}
       </div>
-      {story.image && (
+      {story.image && story.image !== broken && (
         <Link to={to} onClick={onOpen} aria-label={story.title} tabIndex={-1} className="art">
-          <RatioImage widthRatio={1.4} heightRatio={1} src={story.image} alt="" />
+          <RatioImage widthRatio={1.4} heightRatio={1} src={story.image} alt="" onError={() => setBroken(story.image ?? null)} />
         </Link>
       )}
     </ArticleCardBlock>
