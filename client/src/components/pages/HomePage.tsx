@@ -6,6 +6,7 @@ import ArticleCardGrid from '@/components/atoms/ArticleCardGrid';
 import MainTemplate from '@/components/molecules/main/MainTemplate';
 import MainResponsive from '@/components/atoms/MainResponsive';
 import Dateline from '@/components/molecules/main/Dateline';
+import WhatsComing from '@/components/molecules/forecast/WhatsComing';
 import EmptyState from '@/components/molecules/main/EmptyState';
 import AppBanners from '@/components/molecules/banner/AppBanners';
 import useHeadlineNews from '@/hooks/useHeadlineNews';
@@ -31,6 +32,7 @@ function HomeFeed({ stories, loading, onRetry, reasons }: {
   return (
     <>
       <Dateline stories={stories} loading={loading} />
+      <WhatsComing />
       <AppBanners
         onRetry={onRetry}
         savedNote={stories.length ? `Showing ${plural(stories.length, 'story', 'stories')} saved on this device.` : undefined}
