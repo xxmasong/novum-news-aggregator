@@ -3,6 +3,7 @@
 namespace App\Http\Props\Routes;
 
 use App\Http\Controllers\News\NewsController;
+use App\Http\Controllers\News\QualityController;
 use App\Http\Controllers\News\StoryController;
 use App\Http\Messages;
 use App\Http\Props\RouteProps;
@@ -153,5 +154,13 @@ class NewsRouteProps extends RouteProps
         parent::ROUTE => self::NEWS_PROPS[parent::ROUTE] . StoryController::STORIES . '/{' . self::STORY_ID . '}',
         parent::ACTION => StoryController::STORY,
         parent::CONTROLLER => StoryController::class,
+    ];
+
+    public const QUALITY = [
+        ...self::NEWS_PROPS,
+        parent::NAME => self::NEWS_PROPS[parent::NAME] . QualityController::QUALITY,
+        parent::ROUTE => self::NEWS_PROPS[parent::ROUTE] . QualityController::QUALITY,
+        parent::ACTION => QualityController::QUALITY,
+        parent::CONTROLLER => QualityController::class,
     ];
 }

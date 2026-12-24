@@ -23,6 +23,7 @@ function Footer() {
           <Link to="/search">Search</Link>
           <Link to="/saved">Saved</Link>
           <Link to="/status">Status</Link>
+          <Link to="/quality">How Novum checks its briefs</Link>
           {user && <Link to="/account">Settings</Link>}
         </nav>
       </Row>

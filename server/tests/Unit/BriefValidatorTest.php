@@ -83,4 +83,20 @@ class BriefValidatorTest extends TestCase
             ['at' => '2026-12-22T10:00:00Z', 'text' => 'Aftershocks continued.', 'cites' => ['12']],
         ], $result['timeline']);
     }
+
+    public function test_shared_needs_two_outlets_and_partial_one(): void
+    {
+        $result = (new BriefValidator())->validate([
+            'brief' => ['sentences' => [['text' => 'An earthquake struck Chile.', 'cites' => ['11']]]],
+            'agreement' => [
+                'shared' => [['text' => 'Only one outlet.', 'cites' => ['11']], ['text' => 'Two outlets.', 'cites' => ['11', '12']]],
+                'partial' => [['text' => 'Also two.', 'cites' => ['12', '13']], ['text' => 'One.', 'cites' => ['13']]],
+                'disputed' => [],
+            ],
+        ], self::IDS);
+
+        $this->assertSame(['Two outlets.', 'Also two.'], array_column($result['agreement']['shared'], 'text'));
+        $this->assertSame(['Only one outlet.', 'One.'], array_column($result['agreement']['partial'], 'text'));
+    }
 }
+

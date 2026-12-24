@@ -1,0 +1,3537 @@
+{
+    "st8b874327fff7c212": {
+        "title": "The conflict in Ukraine",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Russia attacked Ukraine with missiles and drones.",
+                    "cites": [
+                        "87",
+                        "1",
+                        "266",
+                        "164",
+                        "231",
+                        "344",
+                        "317"
+                    ]
+                },
+                {
+                    "text": "The attacks killed people across the country.",
+                    "cites": [
+                        "87",
+                        "1",
+                        "266",
+                        "231",
+                        "344",
+                        "317"
+                    ]
+                },
+                {
+                    "text": "A Christmas ceasefire was scheduled to begin.",
+                    "cites": [
+                        "87",
+                        "1",
+                        "202",
+                        "164",
+                        "231",
+                        "344",
+                        "317"
+                    ]
+                },
+                {
+                    "text": "The ceasefire went into effect.",
+                    "cites": [
+                        "202",
+                        "231",
+                        "344"
+                    ]
+                },
+                {
+                    "text": "Ukrainian President Volodymyr Zelenskyy condemned the strikes.",
+                    "cites": [
+                        "164"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Russia attacked Ukraine with missiles and drones.",
+                    "cites": [
+                        "87",
+                        "1",
+                        "266",
+                        "164",
+                        "231",
+                        "344",
+                        "317"
+                    ]
+                },
+                {
+                    "text": "A Christmas ceasefire was scheduled to begin.",
+                    "cites": [
+                        "87",
+                        "1",
+                        "202",
+                        "164",
+                        "231",
+                        "344",
+                        "317"
+                    ]
+                },
+                {
+                    "text": "The attacks killed people across the country.",
+                    "cites": [
+                        "87",
+                        "1",
+                        "266",
+                        "231",
+                        "344",
+                        "317"
+                    ]
+                },
+                {
+                    "text": "The ceasefire went into effect.",
+                    "cites": [
+                        "202",
+                        "231",
+                        "344"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "The assault plunged Kyiv into darkness.",
+                    "cites": [
+                        "87"
+                    ]
+                },
+                {
+                    "text": "A mother and her two daughters were killed in Zaporizhzhia.",
+                    "cites": [
+                        "1"
+                    ]
+                },
+                {
+                    "text": "The attack knocked out electricity in the capital.",
+                    "cites": [
+                        "266"
+                    ]
+                },
+                {
+                    "text": "Ukrainian President Volodymyr Zelenskyy condemned the strikes.",
+                    "cites": [
+                        "164"
+                    ]
+                },
+                {
+                    "text": "Both sides have threatened immediate retaliation if the truce is breached.",
+                    "cites": [
+                        "231"
+                    ]
+                },
+                {
+                    "text": "Local authorities say at least 17 people were killed across Ukraine.",
+                    "cites": [
+                        "344"
+                    ]
+                },
+                {
+                    "text": "Russian missile and drone strikes hit a Red Cross compound in Kyiv.",
+                    "cites": [
+                        "317"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Number of people killed",
+                    "sides": [
+                        {
+                            "text": "at least 12",
+                            "cites": [
+                                "231"
+                            ]
+                        },
+                        {
+                            "text": "at least 14",
+                            "cites": [
+                                "1"
+                            ]
+                        },
+                        {
+                            "text": "at least 17",
+                            "cites": [
+                                "344",
+                                "317"
+                            ]
+                        },
+                        {
+                            "text": "at least 19",
+                            "cites": [
+                                "87"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "87",
+                "headline": "Russian attacks on Ukraine kill at least 19 people before Christmas truce",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "1",
+                "headline": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "266",
+                "headline": "Russia Attacks Ukraine Ahead of Christmas Truce",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "202",
+                "headline": "Ukraine: Christmas holiday ceasefire goes into effect",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "164",
+                "headline": "Zelenskyy condemns Russian strikes ahead of Christmas ceasefire",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "231",
+                "headline": "Fragile Christmas truce begins in Ukraine after deadly Russian strikes",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "344",
+                "headline": "Russia bombards Ukraine ahead of Christmas ceasefire",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "317",
+                "headline": "Russian missiles slam Ukraine before Christmas ceasefire",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 21156,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1453,
+                "completionTokens": 655,
+                "neurons": 172.9
+            },
+            "agreement": {
+                "modelShared": 4
+            }
+        },
+        "wallMs": 21156
+    },
+    "st38e23a8c31005142": {
+        "title": "Drones prompt Starlink slowdown in Ukraine",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "SpaceX slowed Starlink in Ukraine over drone use",
+                    "cites": [
+                        "86",
+                        "414",
+                        "375",
+                        "3",
+                        "156"
+                    ]
+                },
+                {
+                    "text": "The slowdown sparked a dispute",
+                    "cites": [
+                        "86"
+                    ]
+                },
+                {
+                    "text": "SpaceX imposed speed limits in October",
+                    "cites": [
+                        "86",
+                        "414",
+                        "375",
+                        "3"
+                    ]
+                },
+                {
+                    "text": "Ukraine's access was restricted",
+                    "cites": [
+                        "86",
+                        "395",
+                        "414",
+                        "375",
+                        "3",
+                        "316",
+                        "156"
+                    ]
+                },
+                {
+                    "text": "The restrictions limited connections to fast-moving devices",
+                    "cites": [
+                        "414"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "SpaceX slowed Starlink in Ukraine",
+                    "cites": [
+                        "86",
+                        "414",
+                        "375",
+                        "3",
+                        "156"
+                    ]
+                },
+                {
+                    "text": "The slowdown was due to drone use",
+                    "cites": [
+                        "86",
+                        "414",
+                        "375",
+                        "3",
+                        "156"
+                    ]
+                },
+                {
+                    "text": "The restrictions were imposed in October",
+                    "cites": [
+                        "86",
+                        "414",
+                        "375",
+                        "3"
+                    ]
+                },
+                {
+                    "text": "Ukraine's access to Starlink was restricted",
+                    "cites": [
+                        "86",
+                        "395",
+                        "414",
+                        "375",
+                        "3",
+                        "316",
+                        "156"
+                    ]
+                },
+                {
+                    "text": "Donald Trump was involved in the situation",
+                    "cites": [
+                        "414",
+                        "316"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "The Air Force agreed with SpaceX's restrictions",
+                    "cites": [
+                        "395"
+                    ]
+                },
+                {
+                    "text": "Elon Musk tweeted about the situation",
+                    "cites": [
+                        "414"
+                    ]
+                },
+                {
+                    "text": "Kyiv says it was never told it misused the service",
+                    "cites": [
+                        "156"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Extent of drone use",
+                    "sides": [
+                        {
+                            "text": "Extensive",
+                            "cites": [
+                                "375",
+                                "3"
+                            ]
+                        },
+                        {
+                            "text": "Unauthorized",
+                            "cites": [
+                                "86",
+                                "414",
+                                "156"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "86",
+                "headline": "SpaceX says it slowed Starlink in Ukraine over unauthorised drone use",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "395",
+                "headline": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "414",
+                "headline": "SpaceX says it deliberately slowed Starlink in Ukraine ‘to prevent misuse’",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "375",
+                "headline": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "3",
+                "headline": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "316",
+                "headline": "SpaceX offers new details on why it restricted Starlink in Ukraine",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "156",
+                "headline": "SpaceX says it slowed Starlink in Ukraine over ‘unauthorized drone use’",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [
+            {
+                "at": "2026-10-01T00:00:00Z",
+                "text": "SpaceX imposed speed limits on Starlink in Ukraine",
+                "cites": [
+                    "86",
+                    "414",
+                    "375",
+                    "3"
+                ]
+            }
+        ],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 22932,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1339,
+                "completionTokens": 673,
+                "neurons": 173.5
+            },
+            "agreement": {
+                "citesSeen": 58,
+                "citesValid": 58,
+                "moved": 1,
+                "modelShared": 5
+            }
+        },
+        "wallMs": 23670
+    },
+    "st83df4f96a218a6cb": {
+        "title": "Different Tone in US-Israel Relations",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Trump met with Israeli Prime Minister Gadi Eisenkot",
+                    "cites": [
+                        "387",
+                        "191",
+                        "93",
+                        "244",
+                        "11",
+                        "263"
+                    ]
+                },
+                {
+                    "text": "Trump said there is no immediate plan for new military action against Iran",
+                    "cites": [
+                        "387",
+                        "244",
+                        "11"
+                    ]
+                },
+                {
+                    "text": "Eisenkot sought to reset relations with the US",
+                    "cites": [
+                        "244",
+                        "263"
+                    ]
+                },
+                {
+                    "text": "The meeting was Eisenkot's first with Trump",
+                    "cites": [
+                        "191",
+                        "11",
+                        "263"
+                    ]
+                },
+                {
+                    "text": "Eisenkot described Trump as the 'best friend of Israel'",
+                    "cites": [
+                        "11"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Trump met with Israeli Prime Minister Gadi Eisenkot",
+                    "cites": [
+                        "387",
+                        "191",
+                        "93",
+                        "244",
+                        "11",
+                        "263"
+                    ]
+                },
+                {
+                    "text": "The meeting was Eisenkot's first with Trump",
+                    "cites": [
+                        "191",
+                        "11",
+                        "263"
+                    ]
+                },
+                {
+                    "text": "Eisenkot is the new Israeli Prime Minister",
+                    "cites": [
+                        "93",
+                        "244",
+                        "11",
+                        "263"
+                    ]
+                },
+                {
+                    "text": "Trump and Eisenkot discussed Iran",
+                    "cites": [
+                        "387",
+                        "244"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Benjamin Netanyahu urged new strikes on Iran",
+                    "cites": [
+                        "387"
+                    ]
+                },
+                {
+                    "text": "The meeting has the potential to define the final two years of Trump's presidency",
+                    "cites": [
+                        "93"
+                    ]
+                },
+                {
+                    "text": "Eisenkot warned that Iran would pay a heavy price for any attack involving non-conventional weapons",
+                    "cites": [
+                        "244"
+                    ]
+                },
+                {
+                    "text": "Eisenkot thanked Trump for his contribution to Israel's security",
+                    "cites": [
+                        "244"
+                    ]
+                },
+                {
+                    "text": "NPR's Leila Fadel spoke with Daniel Shapiro about the meeting",
+                    "cites": [
+                        "191"
+                    ]
+                },
+                {
+                    "text": "Douglas Herbert shared further insights on the meeting",
+                    "cites": [
+                        "244"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "387",
+                "headline": "Trump says 'no immediate plan' for new military action against Iran",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "191",
+                "headline": "Former U.S. ambassador to Israel on Gadi Eisenkot's meeting with Trump",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "93",
+                "headline": "Eisenkot meeting shows Trump ready to move on from Netanyahu",
+                "tone": "critical"
+            },
+            {
+                "articleId": "244",
+                "headline": "US President: 'No immediate plan' for more stikres on Iran",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "11",
+                "headline": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "263",
+                "headline": "Eisenkot Strikes a New Tone to Reset Israel’s Relationship With the U.S.",
+                "tone": "positive"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 17236,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1358,
+                "completionTokens": 558,
+                "neurons": 150.5
+            },
+            "agreement": {
+                "citesSeen": 36,
+                "citesValid": 36,
+                "modelShared": 4
+            }
+        },
+        "wallMs": 17757
+    },
+    "st6cfd26019e00588f": {
+        "title": "The death of Clint Eastwood",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Clint Eastwood died at 96",
+                    "cites": [
+                        "217",
+                        "246"
+                    ]
+                },
+                {
+                    "text": "He was a Hollywood star and director",
+                    "cites": [
+                        "217",
+                        "246",
+                        "6"
+                    ]
+                },
+                {
+                    "text": "Tributes are pouring in for Eastwood",
+                    "cites": [
+                        "6",
+                        "394",
+                        "350",
+                        "321"
+                    ]
+                },
+                {
+                    "text": "Eastwood directed until 2024",
+                    "cites": [
+                        "217"
+                    ]
+                },
+                {
+                    "text": "He died on Tuesday",
+                    "cites": [
+                        "246",
+                        "321"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Clint Eastwood died at 96",
+                    "cites": [
+                        "217",
+                        "246"
+                    ]
+                },
+                {
+                    "text": "He was a Hollywood star and director",
+                    "cites": [
+                        "217",
+                        "246",
+                        "6"
+                    ]
+                },
+                {
+                    "text": "Tributes are pouring in for Eastwood",
+                    "cites": [
+                        "6",
+                        "394",
+                        "350",
+                        "321"
+                    ]
+                },
+                {
+                    "text": "Clint Eastwood was a Hollywood icon",
+                    "cites": [
+                        "246",
+                        "6"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Eastwood directed until 2024",
+                    "cites": [
+                        "217"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "217",
+                "headline": "Clint Eastwood, Hollywood star and director, dies at 96",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "246",
+                "headline": "Clint Eastwood: Oscar-winning director and actor dies at 96",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "6",
+                "headline": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "394",
+                "headline": "In Memoriam: Clint Eastwood",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "350",
+                "headline": "Remembering Clint Eastwood and his legacy in American cinema",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "321",
+                "headline": "Hollywood legends remember Clint Eastwood",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 12241,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1222,
+                "completionTokens": 392,
+                "neurons": 112.9
+            },
+            "agreement": {
+                "citesSeen": 26,
+                "citesValid": 26,
+                "modelShared": 4
+            }
+        },
+        "wallMs": 12732
+    },
+    "stfc5596e6905856f4": {
+        "title": "The Farm Bill Signed",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "President Trump signed a farm bill",
+                    "cites": [
+                        "360",
+                        "364",
+                        "318",
+                        "448"
+                    ]
+                },
+                {
+                    "text": "The bill expands ethanol use",
+                    "cites": [
+                        "360"
+                    ]
+                },
+                {
+                    "text": "It delays SNAP changes",
+                    "cites": [
+                        "360",
+                        "364"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Trump signed a farm bill",
+                    "cites": [
+                        "360",
+                        "364",
+                        "318",
+                        "448"
+                    ]
+                },
+                {
+                    "text": "First farm bill since 2018",
+                    "cites": [
+                        "364",
+                        "318"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Bill is worth $1.4 trillion",
+                    "cites": [
+                        "448"
+                    ]
+                },
+                {
+                    "text": "Expands ethanol in gasoline",
+                    "cites": [
+                        "360"
+                    ]
+                },
+                {
+                    "text": "Shores up ag safety net",
+                    "cites": [
+                        "364"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "360",
+                "headline": "WATCH: Trump signs 5-year farm bill to expand ethanol in gasoline and delay SNAP changes",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "364",
+                "headline": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "318",
+                "headline": "Trump signs sweeping farm bill",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "448",
+                "headline": "Trump signs $1.4 trillion farm bill into law",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 9230,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1015,
+                "completionTokens": 271,
+                "neurons": 82.6
+            },
+            "agreement": {
+                "citesSeen": 16,
+                "citesValid": 16,
+                "modelShared": 2
+            }
+        },
+        "wallMs": 10928
+    },
+    "st9167e4510c4d8eac": {
+        "title": "Landslides in Peru",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Landslides struck Peru",
+                    "cites": [
+                        "179",
+                        "203",
+                        "446",
+                        "443"
+                    ]
+                },
+                {
+                    "text": "At least 34 people were killed",
+                    "cites": [
+                        "179"
+                    ]
+                },
+                {
+                    "text": "More than 100 were injured",
+                    "cites": [
+                        "179"
+                    ]
+                },
+                {
+                    "text": "El Niño fueled heavy rains",
+                    "cites": [
+                        "203",
+                        "446",
+                        "443"
+                    ]
+                },
+                {
+                    "text": "Rescue teams search for survivors",
+                    "cites": [
+                        "446"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Landslides in Peru",
+                    "cites": [
+                        "179",
+                        "203",
+                        "446",
+                        "443"
+                    ]
+                },
+                {
+                    "text": "El Niño fueled heavy rains",
+                    "cites": [
+                        "203",
+                        "446",
+                        "443"
+                    ]
+                },
+                {
+                    "text": "People were killed",
+                    "cites": [
+                        "179",
+                        "203",
+                        "446"
+                    ]
+                },
+                {
+                    "text": "Homes were destroyed",
+                    "cites": [
+                        "446",
+                        "443"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Second landslide in a week",
+                    "cites": [
+                        "179"
+                    ]
+                },
+                {
+                    "text": "60 people remain missing",
+                    "cites": [
+                        "446"
+                    ]
+                },
+                {
+                    "text": "More than 100 were injured",
+                    "cites": [
+                        "179"
+                    ]
+                },
+                {
+                    "text": "Rescue efforts continue",
+                    "cites": [
+                        "443"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Number of people killed",
+                    "sides": [
+                        {
+                            "text": "at least 34",
+                            "cites": [
+                                "179"
+                            ]
+                        },
+                        {
+                            "text": "at least 54",
+                            "cites": [
+                                "203",
+                                "446"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "179",
+                "headline": "Dozens dead in second landslide to hit Peru in a week",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "203",
+                "headline": "El Nino fueled mudslides kill dozens in Peru",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "446",
+                "headline": "Dozens killed by El Niño-fueled heavy rain in Peru",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "443",
+                "headline": "Peru landslide death toll jumps as rescue efforts continue",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 10527,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1059,
+                "completionTokens": 382,
+                "neurons": 106.5
+            },
+            "agreement": {
+                "citesSeen": 29,
+                "citesValid": 29,
+                "modelShared": 4
+            }
+        },
+        "wallMs": 11830
+    },
+    "st1d8c9fa7de58182e": {
+        "title": "The US faces severe weather",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Severe weather disrupts US holiday travel",
+                    "cites": [
+                        "181",
+                        "236",
+                        "4",
+                        "314"
+                    ]
+                },
+                {
+                    "text": "Over 7,000 flights were delayed",
+                    "cites": [
+                        "181"
+                    ]
+                },
+                {
+                    "text": "Blizzard warnings are in place",
+                    "cites": [
+                        "4"
+                    ]
+                },
+                {
+                    "text": "A massive storm system is slamming the West",
+                    "cites": [
+                        "314"
+                    ]
+                },
+                {
+                    "text": "Travelers face airport delays and road conditions",
+                    "cites": [
+                        "236",
+                        "181"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Severe weather disrupts US holiday travel",
+                    "cites": [
+                        "181",
+                        "236",
+                        "4",
+                        "314"
+                    ]
+                },
+                {
+                    "text": "Travelers face disruptions",
+                    "cites": [
+                        "181",
+                        "236",
+                        "4",
+                        "314"
+                    ]
+                },
+                {
+                    "text": "Weather affects holiday travel",
+                    "cites": [
+                        "181",
+                        "236",
+                        "4",
+                        "314"
+                    ]
+                },
+                {
+                    "text": "US faces severe weather",
+                    "cites": [
+                        "181",
+                        "236",
+                        "4",
+                        "314"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Over 7,000 flights were delayed",
+                    "cites": [
+                        "181"
+                    ]
+                },
+                {
+                    "text": "Blizzard warnings are in place",
+                    "cites": [
+                        "4"
+                    ]
+                },
+                {
+                    "text": "A massive storm system is slamming the West",
+                    "cites": [
+                        "314"
+                    ]
+                },
+                {
+                    "text": "Travelers face airport delays and road conditions",
+                    "cites": [
+                        "236"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Number of flights delayed",
+                    "sides": [
+                        {
+                            "text": "Over 7,000",
+                            "cites": [
+                                "181"
+                            ]
+                        },
+                        {
+                            "text": "None",
+                            "cites": [
+                                "236",
+                                "4",
+                                "314"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "181",
+                "headline": "Snow and heavy rains are making a mess of Christmas holiday travel",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "236",
+                "headline": "Bad weather threatens havoc on US holiday travel",
+                "tone": "alarming"
+            },
+            {
+                "articleId": "4",
+                "headline": "Severe weather sweeps across US on busiest travel day before Christmas",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "314",
+                "headline": "Cross-country storm threatens holiday travel with snow, heavy rain",
+                "tone": "alarming"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 15157,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1031,
+                "completionTokens": 404,
+                "neurons": 110.2
+            },
+            "agreement": {
+                "citesSeen": 33,
+                "citesValid": 33,
+                "modelShared": 4
+            }
+        },
+        "wallMs": 15869
+    },
+    "st45e027a2edbe048e": {
+        "title": "Limited information available on Bangladesh situation",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Sheikh Hasina plans to return to Bangladesh",
+                    "cites": [
+                        "216",
+                        "235",
+                        "24",
+                        "96"
+                    ]
+                },
+                {
+                    "text": "She faces the death sentence",
+                    "cites": [
+                        "24",
+                        "96"
+                    ]
+                },
+                {
+                    "text": "Tensions are high in Bangladesh",
+                    "cites": [
+                        "235",
+                        "24"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Sheikh Hasina plans to return to Bangladesh",
+                    "cites": [
+                        "216",
+                        "235",
+                        "24",
+                        "96"
+                    ]
+                },
+                {
+                    "text": "Tensions are high in Bangladesh",
+                    "cites": [
+                        "235",
+                        "24"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Rescue operations continue in West Bengal",
+                    "cites": [
+                        "216"
+                    ]
+                },
+                {
+                    "text": "Sheikh Hasina was sentenced to death in absentia for crimes against humanity",
+                    "cites": [
+                        "96"
+                    ]
+                },
+                {
+                    "text": "Violent clashes involving Hasina’s supporters have broken out",
+                    "cites": [
+                        "235"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Return date",
+                    "sides": [
+                        {
+                            "text": "between December 25 and 27",
+                            "cites": [
+                                "216"
+                            ]
+                        },
+                        {
+                            "text": "on Saturday",
+                            "cites": [
+                                "96"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "216",
+                "headline": "India-Bangladesh ties turn icy as Sheikh Hasina plans return",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "235",
+                "headline": "‘He drew a machete’: Rising tensions in Bangladesh more than 2 years after revolution",
+                "tone": "alarming"
+            },
+            {
+                "articleId": "24",
+                "headline": "Why Sheikh Hasina's vow to return is dividing Bangladesh",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "96",
+                "headline": "Ousted Bangladesh PM Sheikh Hasina plans to return home on Saturday, her aide says",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 9918,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1163,
+                "completionTokens": 342,
+                "neurons": 101.1
+            },
+            "agreement": {
+                "citesSeen": 19,
+                "citesValid": 19,
+                "modelShared": 2
+            }
+        },
+        "wallMs": 11282
+    },
+    "st01a82ccd82f63c05": {
+        "title": "The Trump administration's plan to deport Somali refugees is paused",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "A federal judge halted the Trump administration's plan to deport Somali refugees",
+                    "cites": [
+                        "358",
+                        "337",
+                        "66",
+                        "157"
+                    ]
+                },
+                {
+                    "text": "The plan was halted through Jan. 8",
+                    "cites": [
+                        "358",
+                        "66"
+                    ]
+                },
+                {
+                    "text": "Refugee organizations filed a lawsuit to block the plan",
+                    "cites": [
+                        "358"
+                    ]
+                },
+                {
+                    "text": "The plan affects thousands of Somali refugees",
+                    "cites": [
+                        "337",
+                        "66"
+                    ]
+                },
+                {
+                    "text": "A US federal judge issued a stay order",
+                    "cites": [
+                        "66",
+                        "157"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "A federal judge halted the Trump administration's plan to deport Somali refugees",
+                    "cites": [
+                        "358",
+                        "337",
+                        "66",
+                        "157"
+                    ]
+                },
+                {
+                    "text": "The plan affects Somali refugees",
+                    "cites": [
+                        "358",
+                        "337",
+                        "66",
+                        "157"
+                    ]
+                },
+                {
+                    "text": "A lawsuit was filed",
+                    "cites": [
+                        "358",
+                        "66"
+                    ]
+                },
+                {
+                    "text": "A US federal judge issued an order",
+                    "cites": [
+                        "358",
+                        "66",
+                        "157"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "The plan was announced Friday",
+                    "cites": [
+                        "358"
+                    ]
+                },
+                {
+                    "text": "The plan affects more than 4,400 Somali immigrants",
+                    "cites": [
+                        "66"
+                    ]
+                },
+                {
+                    "text": "Campaigners welcome the stay order",
+                    "cites": [
+                        "157"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Number of people affected",
+                    "sides": [
+                        {
+                            "text": "thousands",
+                            "cites": [
+                                "337"
+                            ]
+                        },
+                        {
+                            "text": "more than 4,400",
+                            "cites": [
+                                "66"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "358",
+                "headline": "Federal judge halts Trump administration's plan to deport thousands of Somali refugees",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "337",
+                "headline": "Judge pauses Trump administration's plan to deport Somali refugees",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "66",
+                "headline": "Trump administration blocked from deporting Somali immigrants admitted as refugees",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "157",
+                "headline": "US judge halts Trump administration’s bid to expel Somali refugees",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [
+            {
+                "at": "2026-12-23T00:00:00Z",
+                "text": "The plan was announced",
+                "cites": [
+                    "358"
+                ]
+            },
+            {
+                "at": "2026-12-23T00:00:00Z",
+                "text": "A lawsuit was filed",
+                "cites": [
+                    "358"
+                ]
+            },
+            {
+                "at": "2026-12-23T00:00:00Z",
+                "text": "A US federal judge issued a stay order",
+                "cites": [
+                    "66"
+                ]
+            }
+        ],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 14065,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1088,
+                "completionTokens": 505,
+                "neurons": 132.4
+            },
+            "agreement": {
+                "citesSeen": 35,
+                "citesValid": 35,
+                "modelShared": 4
+            }
+        },
+        "wallMs": 14686
+    },
+    "st434fba27ddee1e31": {
+        "title": "Hezbollah supporters block roads",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Hezbollah supporters block roads in Beirut",
+                    "cites": [
+                        "213",
+                        "7"
+                    ]
+                },
+                {
+                    "text": "Protests are against disarmament of Hezbollah",
+                    "cites": [
+                        "7",
+                        "265"
+                    ]
+                },
+                {
+                    "text": "A Christmas tree was torched",
+                    "cites": [
+                        "361"
+                    ]
+                },
+                {
+                    "text": "A protester was killed on Sunday",
+                    "cites": [
+                        "213"
+                    ]
+                },
+                {
+                    "text": "Protests disrupt airport access",
+                    "cites": [
+                        "7"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Hezbollah supporters block roads",
+                    "cites": [
+                        "213",
+                        "7"
+                    ]
+                },
+                {
+                    "text": "Protests in Beirut",
+                    "cites": [
+                        "213",
+                        "7",
+                        "361",
+                        "265"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "A Beirut Christmas tree was torched",
+                    "cites": [
+                        "361"
+                    ]
+                },
+                {
+                    "text": "Protests are in their third week",
+                    "cites": [
+                        "265"
+                    ]
+                },
+                {
+                    "text": "A protester was killed on Sunday",
+                    "cites": [
+                        "213"
+                    ]
+                },
+                {
+                    "text": "Protests disrupt airport access",
+                    "cites": [
+                        "7"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Reason for protests",
+                    "sides": [
+                        {
+                            "text": "against clampdown on the militia",
+                            "cites": [
+                                "213"
+                            ]
+                        },
+                        {
+                            "text": "against disarmament of Hezbollah",
+                            "cites": [
+                                "7",
+                                "265"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "213",
+                "headline": "Lebanon: Hezbollah supporters block roads, light fires",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "7",
+                "headline": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "361",
+                "headline": "A Beirut Christmas tree was torched as Hezbollah supporters block roads",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "265",
+                "headline": "Protests Bring Beirut to Near Standstill as Hezbollah Supporters Escalate Government Standoff",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 9430,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1044,
+                "completionTokens": 355,
+                "neurons": 100.5
+            },
+            "agreement": {
+                "citesSeen": 20,
+                "citesValid": 20,
+                "modelShared": 2
+            }
+        },
+        "wallMs": 10163
+    },
+    "st2fd33d2326ac309c": {
+        "title": "The UK calls for Jimmy Lai's release",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Jimmy Lai is serving a 20-year prison sentence in Hong Kong",
+                    "cites": [
+                        "254",
+                        "77"
+                    ]
+                },
+                {
+                    "text": "He has been taken to hospital",
+                    "cites": [
+                        "254"
+                    ]
+                },
+                {
+                    "text": "The UK calls for his release",
+                    "cites": [
+                        "254",
+                        "16",
+                        "276"
+                    ]
+                },
+                {
+                    "text": "Jimmy Lai is a UK citizen and pro-democracy activist",
+                    "cites": [
+                        "77",
+                        "276"
+                    ]
+                },
+                {
+                    "text": "He founded the Apple Daily newspaper",
+                    "cites": [
+                        "77"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Jimmy Lai is serving a 20-year prison sentence in Hong Kong",
+                    "cites": [
+                        "254",
+                        "77"
+                    ]
+                },
+                {
+                    "text": "The UK calls for his release",
+                    "cites": [
+                        "254",
+                        "16",
+                        "276"
+                    ]
+                },
+                {
+                    "text": "Jimmy Lai is a pro-democracy activist",
+                    "cites": [
+                        "254",
+                        "16",
+                        "77",
+                        "276"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Jimmy Lai's family have repeatedly warned about his deteriorating health",
+                    "cites": [
+                        "16"
+                    ]
+                },
+                {
+                    "text": "Campaigners fear for his life",
+                    "cites": [
+                        "77"
+                    ]
+                },
+                {
+                    "text": "Jimmy Lai turned 79 in prison two weeks ago",
+                    "cites": [
+                        "77"
+                    ]
+                },
+                {
+                    "text": "News media reports have renewed attention on his condition",
+                    "cites": [
+                        "276"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Length of sentence",
+                    "sides": [
+                        {
+                            "text": "20-year",
+                            "cites": [
+                                "254",
+                                "77"
+                            ]
+                        },
+                        {
+                            "text": "two-decade",
+                            "cites": [
+                                "276"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "254",
+                "headline": "UK calls for release of Jimmy Lai after pro-democracy activist 'taken to hospital in Hong Kong'",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "16",
+                "headline": "UK renews calls for release of Jimmy Lai following reports he is in hospital",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "77",
+                "headline": "Burnham urged to act after jailed Hong Kong media tycoon reportedly taken to hospital",
+                "tone": "critical"
+            },
+            {
+                "articleId": "276",
+                "headline": "UK Calls for Release of Jimmy Lai, the Hong Kong Pro-Democracy Media Tycoon",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 12895,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1133,
+                "completionTokens": 437,
+                "neurons": 119.7
+            },
+            "agreement": {
+                "citesSeen": 25,
+                "citesValid": 25,
+                "modelShared": 3
+            }
+        },
+        "wallMs": 13453
+    },
+    "stfb165fa28f6d1ab7": {
+        "title": "The UN appoints caretaker secretary-general",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Catherine Pollard was sworn in as UN caretaker secretary-general",
+                    "cites": [
+                        "232",
+                        "200",
+                        "158"
+                    ]
+                },
+                {
+                    "text": "The appointment follows a deadlock",
+                    "cites": [
+                        "232",
+                        "200"
+                    ]
+                },
+                {
+                    "text": "Pollard is from Guyana",
+                    "cites": [
+                        "232",
+                        "158"
+                    ]
+                },
+                {
+                    "text": "She is the first female interim leader",
+                    "cites": [
+                        "200",
+                        "158"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Catherine Pollard is UN caretaker secretary-general",
+                    "cites": [
+                        "232",
+                        "200",
+                        "158"
+                    ]
+                },
+                {
+                    "text": "The UN had a deadlock",
+                    "cites": [
+                        "232",
+                        "200"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "The deadlock lasted two months",
+                    "cites": [
+                        "232"
+                    ]
+                },
+                {
+                    "text": "The deadlock was the first since 1961",
+                    "cites": [
+                        "232"
+                    ]
+                },
+                {
+                    "text": "Pollard will serve from January 1 to February 28",
+                    "cites": [
+                        "232"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "232",
+                "headline": "UN gives final approval to Catherine Pollard as caretaker secretary-general",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "200",
+                "headline": "Catherine Pollard sworn in as UN's first female interim leader",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "158",
+                "headline": "Catherine Pollard becomes first woman to lead UN on interim basis",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 7750,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 982,
+                "completionTokens": 286,
+                "neurons": 84.8
+            },
+            "agreement": {
+                "citesSeen": 17,
+                "citesValid": 17,
+                "modelShared": 2
+            }
+        },
+        "wallMs": 8381
+    },
+    "st081df7349d7f9b4f": {
+        "title": "The Vampire Novel Arrest",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Sergio Jesus Rodriguez was arrested",
+                    "cites": [
+                        "343",
+                        "75"
+                    ]
+                },
+                {
+                    "text": "He is a vampire novelist",
+                    "cites": [
+                        "343",
+                        "75"
+                    ]
+                },
+                {
+                    "text": "Charges were dropped",
+                    "cites": [
+                        "271"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Sergio Jesus Rodriguez is a vampire novelist",
+                    "cites": [
+                        "343",
+                        "75"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "A young man killed a woman last year",
+                    "cites": [
+                        "75"
+                    ]
+                },
+                {
+                    "text": "The novel follows a blood-drinking killer",
+                    "cites": [
+                        "343"
+                    ]
+                },
+                {
+                    "text": "Charges were dropped after a review",
+                    "cites": [
+                        "271"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Outcome of charges",
+                    "sides": [
+                        {
+                            "text": "Charges were dropped",
+                            "cites": [
+                                "271"
+                            ]
+                        },
+                        {
+                            "text": "Charges were filed",
+                            "cites": [
+                                "75"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "343",
+                "headline": "Vampire novelist accused of inspiring woman's murder is arrested",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "75",
+                "headline": "Outcry as Mexican vampire author charged with inciting real-life murder",
+                "tone": "critical"
+            },
+            {
+                "articleId": "271",
+                "headline": "Prosecutors Drop Charges Against Author Whose Vampire Novel They Say Inspired a Murder",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 7763,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1044,
+                "completionTokens": 265,
+                "neurons": 82.1
+            },
+            "agreement": {
+                "citesSeen": 12,
+                "citesValid": 12,
+                "modelShared": 1
+            }
+        },
+        "wallMs": 8285
+    },
+    "st9c0fc1cfb0a94cdc": {
+        "title": "The Ebola outbreak in Kenya is over",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Kenya's Health Ministry says the Ebola outbreak is over",
+                    "cites": [
+                        "218"
+                    ]
+                },
+                {
+                    "text": "The country had 9 cases and 2 deaths",
+                    "cites": [
+                        "12"
+                    ]
+                },
+                {
+                    "text": "The last patient was discharged on November 11",
+                    "cites": [
+                        "218"
+                    ]
+                },
+                {
+                    "text": "No new cases were reported for 42 days",
+                    "cites": [
+                        "12",
+                        "241"
+                    ]
+                },
+                {
+                    "text": "The outbreak started in October",
+                    "cites": [
+                        "241"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "The Ebola outbreak in Kenya is over",
+                    "cites": [
+                        "218",
+                        "12",
+                        "241"
+                    ]
+                },
+                {
+                    "text": "No new cases were reported for 42 days",
+                    "cites": [
+                        "12",
+                        "241"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "The last patient was discharged on November 11",
+                    "cites": [
+                        "218"
+                    ]
+                },
+                {
+                    "text": "The country had 9 cases and 2 deaths",
+                    "cites": [
+                        "12"
+                    ]
+                },
+                {
+                    "text": "The outbreak started in October",
+                    "cites": [
+                        "241"
+                    ]
+                },
+                {
+                    "text": "The outbreak continues in DR Congo",
+                    "cites": [
+                        "218"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "218",
+                "headline": "Kenya: Ebola outbreak over, says Health Ministry",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "12",
+                "headline": "Kenya declares itself free of Ebola after 42 days with no new cases",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "241",
+                "headline": "Kenya declares end of Ebola outbreak after 42 days without new case",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [
+            {
+                "at": "2026-11-11T00:00:00Z",
+                "text": "The last patient was discharged",
+                "cites": [
+                    "218"
+                ]
+            },
+            {
+                "at": "2026-10-01T00:00:00Z",
+                "text": "The outbreak started",
+                "cites": [
+                    "241"
+                ]
+            }
+        ],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 11104,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 970,
+                "completionTokens": 370,
+                "neurons": 101.6
+            },
+            "agreement": {
+                "citesSeen": 19,
+                "citesValid": 19,
+                "modelShared": 2
+            }
+        },
+        "wallMs": 11681
+    },
+    "st6cb1372ca4ae8a6e": {
+        "title": "A supermoon on Christmas Eve",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "A supermoon occurred on Christmas Eve",
+                    "cites": [
+                        "85",
+                        "53"
+                    ]
+                },
+                {
+                    "text": "It is the first on Christmas Eve since 1787",
+                    "cites": [
+                        "85"
+                    ]
+                },
+                {
+                    "text": "The supermoon is the largest since 2018",
+                    "cites": [
+                        "53"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "A supermoon occurred on Christmas Eve",
+                    "cites": [
+                        "85",
+                        "53"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "It is the first on Christmas Eve since 1787",
+                    "cites": [
+                        "85"
+                    ]
+                },
+                {
+                    "text": "The supermoon is the largest since 2018",
+                    "cites": [
+                        "53"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "85",
+                "headline": "A supermoon will light up the night sky on Christmas Eve – here’s the best time to view it in Australia",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "53",
+                "headline": "Final and biggest supermoon of 2026 brightens night sky around the world",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 6764,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 950,
+                "completionTokens": 216,
+                "neurons": 69.6
+            },
+            "agreement": {
+                "citesSeen": 8,
+                "citesValid": 8,
+                "modelShared": 1
+            }
+        },
+        "wallMs": 7288
+    },
+    "st0c027e84fa36a217": {
+        "title": "The Texas warehouse collapse",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "A warehouse under construction in Texas collapsed",
+                    "cites": [
+                        "104",
+                        "324"
+                    ]
+                },
+                {
+                    "text": "killing at least three people",
+                    "cites": [
+                        "104",
+                        "324"
+                    ]
+                },
+                {
+                    "text": "and injuring others",
+                    "cites": [
+                        "104",
+                        "324"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "A warehouse under construction in Texas collapsed",
+                    "cites": [
+                        "104",
+                        "324"
+                    ]
+                },
+                {
+                    "text": "killing at least three people",
+                    "cites": [
+                        "104",
+                        "324"
+                    ]
+                },
+                {
+                    "text": "and injuring others",
+                    "cites": [
+                        "104",
+                        "324"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "The collapse happened near Laredo, on the border with Mexico",
+                    "cites": [
+                        "104"
+                    ]
+                },
+                {
+                    "text": "A team of construction workers were still inside",
+                    "cites": [
+                        "324"
+                    ]
+                },
+                {
+                    "text": "The collapse happened shortly before 11am",
+                    "cites": [
+                        "104"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Number of people killed",
+                    "sides": [
+                        {
+                            "text": "three",
+                            "cites": [
+                                "104"
+                            ]
+                        },
+                        {
+                            "text": "at least 3",
+                            "cites": [
+                                "324"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "104",
+                "headline": "Three people killed after warehouse under construction in Texas collapses",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "324",
+                "headline": "Texas warehouse collapses with construction team still inside, killing at least 3",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [
+            {
+                "at": "2026-12-23T16:00:00Z",
+                "text": "The collapse happened",
+                "cites": [
+                    "104"
+                ]
+            }
+        ],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 8952,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 926,
+                "completionTokens": 297,
+                "neurons": 85.5
+            },
+            "agreement": {
+                "citesSeen": 19,
+                "citesValid": 19,
+                "modelShared": 3
+            }
+        },
+        "wallMs": 9615
+    },
+    "stdf0c309ea62a17c5": {
+        "title": "Pandemic Impacts MLB Finances",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "MLB defends salary cap push in letter to Congress",
+                    "cites": [
+                        "359",
+                        "328"
+                    ]
+                },
+                {
+                    "text": "MLB says it has lost money 7 straight seasons",
+                    "cites": [
+                        "359"
+                    ]
+                },
+                {
+                    "text": "MLB told Congress it's been losing money since the pandemic onset",
+                    "cites": [
+                        "328"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "MLB defends salary cap push",
+                    "cites": [
+                        "359",
+                        "328"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Players' share of league revenues has dropped",
+                    "cites": [
+                        "359"
+                    ]
+                },
+                {
+                    "text": "MLB lost money since pandemic onset",
+                    "cites": [
+                        "328"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "359",
+                "headline": "MLB says it has lost money 7 straight seasons in letter to Congress defending salary cap push",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "328",
+                "headline": "MLB defends push for salary caps in letter to Congress",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 6170,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 912,
+                "completionTokens": 209,
+                "neurons": 67.1
+            },
+            "agreement": {
+                "citesSeen": 8,
+                "citesValid": 8,
+                "modelShared": 1
+            }
+        },
+        "wallMs": 7083
+    },
+    "stec92c234e5341d3d": {
+        "title": "The US and China extend trade truce",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "The US and China agreed to extend their trade truce",
+                    "cites": [
+                        "334",
+                        "353",
+                        "105",
+                        "159",
+                        "2",
+                        "230",
+                        "445",
+                        "474"
+                    ]
+                },
+                {
+                    "text": "The extension will last for 6 months",
+                    "cites": [
+                        "334",
+                        "353",
+                        "105",
+                        "159",
+                        "2",
+                        "230",
+                        "445",
+                        "474"
+                    ]
+                },
+                {
+                    "text": "The truce keeps tariff rates low and eases export restrictions",
+                    "cites": [
+                        "105",
+                        "474"
+                    ]
+                },
+                {
+                    "text": "The extension is set to expire in July 2027",
+                    "cites": [
+                        "353",
+                        "159",
+                        "230"
+                    ]
+                },
+                {
+                    "text": "The move comes amid tensions over US chip restrictions",
+                    "cites": [
+                        "2",
+                        "445"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "The US and China agreed to extend their trade truce",
+                    "cites": [
+                        "334",
+                        "353",
+                        "105",
+                        "159",
+                        "2",
+                        "230",
+                        "445",
+                        "474"
+                    ]
+                },
+                {
+                    "text": "The extension will last for 6 months",
+                    "cites": [
+                        "334",
+                        "353",
+                        "105",
+                        "159",
+                        "2",
+                        "230",
+                        "445",
+                        "474"
+                    ]
+                },
+                {
+                    "text": "The truce keeps tariff rates low",
+                    "cites": [
+                        "105",
+                        "474"
+                    ]
+                },
+                {
+                    "text": "The US and China have a trade truce",
+                    "cites": [
+                        "334",
+                        "353",
+                        "105",
+                        "159",
+                        "2",
+                        "230",
+                        "445",
+                        "474"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "The extension is set to expire in January 2027",
+                    "cites": [
+                        "105"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Expiration date of the extension",
+                    "sides": [
+                        {
+                            "text": "July 10, 2027",
+                            "cites": [
+                                "353",
+                                "159",
+                                "230"
+                            ]
+                        },
+                        {
+                            "text": "January 2027",
+                            "cites": [
+                                "105"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "334",
+                "headline": "Trump says U.S., China agreed to 6-month extension of trade truce",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "353",
+                "headline": "Trump administration says the U.S. and China have agreed to extend their trade truce for 6 months",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "105",
+                "headline": "US and China agree to extend trade truce for another six months",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "159",
+                "headline": "US and China extend trade truce by 6 months, Trump administration says",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "2",
+                "headline": "US and China agree to extend trade truce by six months",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "230",
+                "headline": "US and China extend trade truce by six months, freezing tariffs until July",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "445",
+                "headline": "US, China extend trade truce by six months amid AI chip tensions",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "474",
+                "headline": "U.S. and China agree to extend their trade truce for 6 months until July",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [
+            {
+                "at": "2025-10-01T00:00:00Z",
+                "text": "The Busan agreement was first struck",
+                "cites": [
+                    "105"
+                ]
+            },
+            {
+                "at": "2026-12-23T00:00:00Z",
+                "text": "The US and China agreed to extend their trade truce",
+                "cites": [
+                    "353",
+                    "105",
+                    "230"
+                ]
+            },
+            {
+                "at": "2027-01-01T00:00:00Z",
+                "text": "The extension is set to expire",
+                "cites": [
+                    "105"
+                ]
+            },
+            {
+                "at": "2027-07-10T00:00:00Z",
+                "text": "The extension is set to expire",
+                "cites": [
+                    "353",
+                    "159",
+                    "230"
+                ]
+            }
+        ],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 21953,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1507,
+                "completionTokens": 711,
+                "neurons": 185.8
+            },
+            "agreement": {
+                "citesSeen": 70,
+                "citesValid": 70,
+                "modelShared": 4
+            }
+        },
+        "wallMs": 22793
+    },
+    "st2d6dea50fac3be1c": {
+        "title": "Doubt over Russia-Ukraine truce",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "A ceasefire between Russia and Ukraine has begun.",
+                    "cites": [
+                        "210",
+                        "253",
+                        "459",
+                        "464"
+                    ]
+                },
+                {
+                    "text": "Both sides warned they would respond to violations.",
+                    "cites": [
+                        "253"
+                    ]
+                },
+                {
+                    "text": "The truce brings a brief pause in fighting.",
+                    "cites": [
+                        "210",
+                        "459",
+                        "464"
+                    ]
+                },
+                {
+                    "text": "A US official called the truce a step towards peace.",
+                    "cites": [
+                        "464"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "A ceasefire between Russia and Ukraine has begun.",
+                    "cites": [
+                        "210",
+                        "253",
+                        "459",
+                        "464"
+                    ]
+                },
+                {
+                    "text": "The truce is for Christmas.",
+                    "cites": [
+                        "210",
+                        "253",
+                        "459",
+                        "464"
+                    ]
+                },
+                {
+                    "text": "Fighting has paused.",
+                    "cites": [
+                        "210",
+                        "459",
+                        "464"
+                    ]
+                },
+                {
+                    "text": "Both sides are involved in the truce.",
+                    "cites": [
+                        "210",
+                        "253",
+                        "459",
+                        "464"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Experts say both sides need the truce now.",
+                    "cites": [
+                        "210"
+                    ]
+                },
+                {
+                    "text": "The truce is the first nationwide truce since spring.",
+                    "cites": [
+                        "459"
+                    ]
+                },
+                {
+                    "text": "There were deadly strikes before the truce.",
+                    "cites": [
+                        "464"
+                    ]
+                },
+                {
+                    "text": "A US official urged both sides to honor commitments.",
+                    "cites": [
+                        "464"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Truce duration",
+                    "sides": [
+                        {
+                            "text": "Two-day",
+                            "cites": [
+                                "253",
+                                "459"
+                            ]
+                        },
+                        {
+                            "text": "48-hour",
+                            "cites": [
+                                "464"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "text": "Truce description",
+                    "sides": [
+                        {
+                            "text": "Brief pauses in fighting",
+                            "cites": [
+                                "210"
+                            ]
+                        },
+                        {
+                            "text": "Nationwide truce",
+                            "cites": [
+                                "459"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "210",
+                "headline": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "253",
+                "headline": "Two-day Ukraine-Russia ceasefire begins - as both sides warn they will 'respond' to violations",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "459",
+                "headline": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "464",
+                "headline": "Russia, Ukraine begin Christmas ceasefire after a day of deadly strikes",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 12313,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 1037,
+                "completionTokens": 457,
+                "neurons": 121.3
+            },
+            "agreement": {
+                "citesSeen": 33,
+                "citesValid": 33,
+                "modelShared": 4
+            }
+        },
+        "wallMs": 13484
+    },
+    "st960ddd0f931bcd73": {
+        "title": "DHS fires ICE officer",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "An ICE officer was fired",
+                    "cites": [
+                        "363",
+                        "457"
+                    ]
+                },
+                {
+                    "text": "The officer fatally shot a man",
+                    "cites": [
+                        "363",
+                        "457"
+                    ]
+                },
+                {
+                    "text": "The shooting occurred in Maine",
+                    "cites": [
+                        "363",
+                        "457"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "ICE officer fired",
+                    "cites": [
+                        "363",
+                        "457"
+                    ]
+                },
+                {
+                    "text": "Fatal shooting in Maine",
+                    "cites": [
+                        "363",
+                        "457"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Shooting occurred in July",
+                    "cites": [
+                        "363"
+                    ]
+                },
+                {
+                    "text": "Officer fired for other alleged violations",
+                    "cites": [
+                        "457"
+                    ]
+                },
+                {
+                    "text": "Victim was 25 years old",
+                    "cites": [
+                        "363"
+                    ]
+                },
+                {
+                    "text": "Victim was Colombian immigrant",
+                    "cites": [
+                        "457"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Victim's nationality",
+                    "sides": [
+                        {
+                            "text": "Colombian immigrant",
+                            "cites": [
+                                "457"
+                            ]
+                        },
+                        {
+                            "text": "No nationality mentioned",
+                            "cites": [
+                                "363"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "363",
+                "headline": "AP source: Homeland Security has fired an ICE officer who fatally shot a man in Maine",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "457",
+                "headline": "ICE fires officer who fatally shot man in Maine",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 7747,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 906,
+                "completionTokens": 260,
+                "neurons": 77.4
+            },
+            "agreement": {
+                "citesSeen": 16,
+                "citesValid": 16,
+                "modelShared": 2
+            }
+        },
+        "wallMs": 8585
+    },
+    "st6a91d5f99c5ed5db": {
+        "title": "Economics professor nominated PM",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Dejan Soskic is an economics professor",
+                    "cites": [
+                        "212"
+                    ]
+                },
+                {
+                    "text": "He was Serbia's central bank chief",
+                    "cites": [
+                        "212",
+                        "456"
+                    ]
+                },
+                {
+                    "text": "Student movement named him PM designate",
+                    "cites": [
+                        "456"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Dejan Soskic was Serbia's central bank chief",
+                    "cites": [
+                        "212",
+                        "456"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Dejan Soskic is an economics professor at the University of Belgrade",
+                    "cites": [
+                        "212"
+                    ]
+                },
+                {
+                    "text": "Student movement won October's election",
+                    "cites": [
+                        "456"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "212",
+                "headline": "Serbia's Student List nominates economics professor as prime minister",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "456",
+                "headline": "Serbia’s ex-central bank chief Dejan Soskic asked to form next government",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 6775,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 901,
+                "completionTokens": 208,
+                "neurons": 66.6
+            },
+            "agreement": {
+                "citesSeen": 8,
+                "citesValid": 8,
+                "modelShared": 1
+            }
+        },
+        "wallMs": 7313
+    },
+    "st0ec34b196c3a99b1": {
+        "title": "Dramatic expressway chase in Singapore",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "A bus driver was shot dead by police after a chase.",
+                    "cites": [
+                        "467",
+                        "449"
+                    ]
+                },
+                {
+                    "text": "The driver damaged 45 vehicles.",
+                    "cites": [
+                        "467",
+                        "449"
+                    ]
+                },
+                {
+                    "text": "21 people were treated for non-life threatening injuries.",
+                    "cites": [
+                        "467",
+                        "449"
+                    ]
+                },
+                {
+                    "text": "The driver exhibited signs of altered state of mind.",
+                    "cites": [
+                        "449"
+                    ]
+                },
+                {
+                    "text": "The driver had a history of mental illness.",
+                    "cites": [
+                        "449"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "A bus driver was shot dead by police after a chase.",
+                    "cites": [
+                        "467",
+                        "449"
+                    ]
+                },
+                {
+                    "text": "The driver damaged 45 vehicles.",
+                    "cites": [
+                        "467",
+                        "449"
+                    ]
+                },
+                {
+                    "text": "21 people were treated for non-life threatening injuries.",
+                    "cites": [
+                        "467",
+                        "449"
+                    ]
+                },
+                {
+                    "text": "The incident occurred in Singapore.",
+                    "cites": [
+                        "467",
+                        "449"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "The driver was 40 years old.",
+                    "cites": [
+                        "449"
+                    ]
+                },
+                {
+                    "text": "The driver was an Indian national.",
+                    "cites": [
+                        "449"
+                    ]
+                },
+                {
+                    "text": "The driver died in hospital from gunshot wounds.",
+                    "cites": [
+                        "449"
+                    ]
+                },
+                {
+                    "text": "The incident occurred late on Wednesday.",
+                    "cites": [
+                        "449"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "467",
+                "headline": "Singapore bus driver shot dead by police after dramatic expressway chase",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "449",
+                "headline": "Singapore police fatally shoot bus driver after expressway rampage injures 21 people",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 9033,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 945,
+                "completionTokens": 323,
+                "neurons": 91.4
+            },
+            "agreement": {
+                "citesSeen": 20,
+                "citesValid": 20,
+                "modelShared": 4
+            }
+        },
+        "wallMs": 9480
+    },
+    "st618a5c27ffc5125b": {
+        "title": "Floods hit South America",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Floods trap Bolivian miners",
+                    "cites": [
+                        "173",
+                        "71"
+                    ]
+                },
+                {
+                    "text": "Paraguay declares disaster",
+                    "cites": [
+                        "71"
+                    ]
+                },
+                {
+                    "text": "El Niño causes floods",
+                    "cites": [
+                        "173",
+                        "71"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "Floods in South America",
+                    "cites": [
+                        "173",
+                        "71"
+                    ]
+                },
+                {
+                    "text": "El Niño causes floods",
+                    "cites": [
+                        "173",
+                        "71"
+                    ]
+                },
+                {
+                    "text": "Bolivian miners trapped",
+                    "cites": [
+                        "173",
+                        "71"
+                    ]
+                },
+                {
+                    "text": "Paraguay affected",
+                    "cites": [
+                        "173",
+                        "71"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Torrential rain inundates the region",
+                    "cites": [
+                        "173"
+                    ]
+                },
+                {
+                    "text": "Two miners reported dead",
+                    "cites": [
+                        "71"
+                    ]
+                },
+                {
+                    "text": "Thousands displaced across Peru",
+                    "cites": [
+                        "173"
+                    ]
+                },
+                {
+                    "text": "Tens of thousands of Paraguayan families displaced",
+                    "cites": [
+                        "71"
+                    ]
+                }
+            ],
+            "disputed": [
+                {
+                    "text": "Number of miners trapped",
+                    "sides": [
+                        {
+                            "text": "34",
+                            "cites": [
+                                "173"
+                            ]
+                        },
+                        {
+                            "text": "36",
+                            "cites": [
+                                "71"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "framing": [
+            {
+                "articleId": "173",
+                "headline": "Record El Nino unleashes deadly South American floods ahead of holidays",
+                "tone": "alarming"
+            },
+            {
+                "articleId": "71",
+                "headline": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 10317,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 984,
+                "completionTokens": 298,
+                "neurons": 87.3
+            },
+            "agreement": {
+                "citesSeen": 19,
+                "citesValid": 19,
+                "modelShared": 4
+            }
+        },
+        "wallMs": 10818
+    },
+    "st26bc6ca5d25eb6ed": {
+        "title": "Dems question Trump's $25m deal",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Trump's administration sold a historic property near the White House",
+                    "cites": [
+                        "13"
+                    ]
+                },
+                {
+                    "text": "The sale price was $25m",
+                    "cites": [
+                        "13",
+                        "167"
+                    ]
+                },
+                {
+                    "text": "Critics say the price is a fraction of the site's value",
+                    "cites": [
+                        "13"
+                    ]
+                },
+                {
+                    "text": "The buyer is a private foundation",
+                    "cites": [
+                        "167"
+                    ]
+                },
+                {
+                    "text": "The property was the American Red Cross's historic headquarters",
+                    "cites": [
+                        "167"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "The sale price was $25m",
+                    "cites": [
+                        "13",
+                        "167"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "Trump's administration sold a historic property near the White House",
+                    "cites": [
+                        "13"
+                    ]
+                },
+                {
+                    "text": "Critics say the price is a fraction of the site's value",
+                    "cites": [
+                        "13"
+                    ]
+                },
+                {
+                    "text": "The buyer is a private foundation",
+                    "cites": [
+                        "167"
+                    ]
+                },
+                {
+                    "text": "The property was the American Red Cross's historic headquarters",
+                    "cites": [
+                        "167"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "13",
+                "headline": "Trump confirms deal to sell historic property near White House to his library foundation",
+                "tone": "neutral"
+            },
+            {
+                "articleId": "167",
+                "headline": "Why are Democrats calling out Trump’s $25m Red Cross building deal?",
+                "tone": "critical"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 9066,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 876,
+                "completionTokens": 284,
+                "neurons": 81.5
+            },
+            "agreement": {
+                "citesSeen": 12,
+                "citesValid": 12,
+                "modelShared": 1
+            }
+        },
+        "wallMs": 10080
+    },
+    "st77e3a1de1a2db24f": {
+        "title": "The El Gordo lottery awards €2.9 billion",
+        "brief": {
+            "sentences": [
+                {
+                    "text": "Spain's El Gordo lottery handed out nearly €2.9 billion in prizes",
+                    "cites": [
+                        "220",
+                        "249"
+                    ]
+                },
+                {
+                    "text": "The lottery is a cherished festive tradition",
+                    "cites": [
+                        "220"
+                    ]
+                },
+                {
+                    "text": "One town of 34,000 residents won an unprecedented share",
+                    "cites": [
+                        "249"
+                    ]
+                },
+                {
+                    "text": "Spaniards spent around €75 per person on tickets",
+                    "cites": [
+                        "249"
+                    ]
+                }
+            ]
+        },
+        "agreement": {
+            "shared": [
+                {
+                    "text": "The El Gordo lottery awarded €2.9 billion",
+                    "cites": [
+                        "220",
+                        "249"
+                    ]
+                }
+            ],
+            "partial": [
+                {
+                    "text": "The lottery is a centuries old Christmas lottery",
+                    "cites": [
+                        "220"
+                    ]
+                },
+                {
+                    "text": "The state-run lottery offered a record €2.9 billion in prize money",
+                    "cites": [
+                        "249"
+                    ]
+                },
+                {
+                    "text": "The town won up to €400,000 before tax",
+                    "cites": [
+                        "249"
+                    ]
+                }
+            ],
+            "disputed": []
+        },
+        "framing": [
+            {
+                "articleId": "220",
+                "headline": "Christmas comes early for Spain's El Gordo lottery winners",
+                "tone": "positive"
+            },
+            {
+                "articleId": "249",
+                "headline": "Spain's El Gordo lottery awards €2.9 billion",
+                "tone": "neutral"
+            }
+        ],
+        "timeline": [],
+        "meta": {
+            "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "ms": 6864,
+            "prompt": 2,
+            "attempts": 1,
+            "usage": {
+                "promptTokens": 947,
+                "completionTokens": 258,
+                "neurons": 78.1
+            },
+            "agreement": {
+                "citesSeen": 10,
+                "citesValid": 10,
+                "modelShared": 1
+            }
+        },
+        "wallMs": 7577
+    }
+}

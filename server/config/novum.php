@@ -110,4 +110,16 @@ return [
     'brief_max_per_run' => (int) env('NOVUM_BRIEF_MAX_PER_RUN', 15),
 
     'brief_max_articles' => (int) env('NOVUM_BRIEF_MAX_ARTICLES', 12),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Evals
+    |--------------------------------------------------------------------------
+    |
+    | `php artisan novum:eval` reads the golden set from this folder and
+    | writes results/latest.json, which GET /api/news/quality serves.
+    |
+    */
+
+    'eval_dir' => env('NOVUM_EVAL_DIR', base_path('evals')),
 ];

@@ -1,0 +1,4626 @@
+{
+    "golden": "novum-golden-v1",
+    "updatedAt": "2026-12-24T07:21:13Z",
+    "runs": {
+        "baseline": {
+            "ranAt": "2026-12-24T07:13:20Z",
+            "config": {
+                "run": "baseline",
+                "prompt": 1,
+                "judge": "model",
+                "stories": 25
+            },
+            "summary": {
+                "stories": 25,
+                "methods": {
+                    "model": 17,
+                    "fallback": 0,
+                    "extractive": 8
+                },
+                "methodShare": {
+                    "model": 0.68,
+                    "fallback": 0,
+                    "extractive": 0.32
+                },
+                "citations": {
+                    "stored": {
+                        "total": 226,
+                        "valid": 226,
+                        "validRate": 1
+                    },
+                    "raw": null
+                },
+                "support": {
+                    "brief": {
+                        "judge": {
+                            "n": 104,
+                            "judged": 78,
+                            "supported": 69,
+                            "partial": 5,
+                            "unsupported": 4,
+                            "supportedRate": 0.885,
+                            "unsupportedRate": 0.051
+                        },
+                        "lexical": {
+                            "n": 104,
+                            "judged": 104,
+                            "supported": 101,
+                            "partial": 3,
+                            "unsupported": 0,
+                            "supportedRate": 0.971,
+                            "unsupportedRate": 0
+                        }
+                    },
+                    "shared": {
+                        "judge": {
+                            "n": 0,
+                            "judged": 0,
+                            "supported": 0,
+                            "partial": 0,
+                            "unsupported": 0,
+                            "supportedRate": null,
+                            "unsupportedRate": null
+                        },
+                        "lexical": {
+                            "n": 0,
+                            "judged": 0,
+                            "supported": 0,
+                            "partial": 0,
+                            "unsupported": 0,
+                            "supportedRate": null,
+                            "unsupportedRate": null
+                        }
+                    },
+                    "judgeLexicalAgreement": 0.846
+                },
+                "agreement": {
+                    "modelBriefs": 17,
+                    "withShared": 0,
+                    "withSharedRate": 0,
+                    "sharedPerBrief": 0,
+                    "sharedMultiSourceRate": null
+                },
+                "disputes": {
+                    "expected": 4,
+                    "captured": 1,
+                    "notExpected": 21,
+                    "falseAlarms": 2,
+                    "missed": [
+                        "st9167e4510c4d8eac",
+                        "stec92c234e5341d3d",
+                        "st618a5c27ffc5125b"
+                    ],
+                    "captureRate": 0.25,
+                    "falseAlarmRate": 0.095
+                },
+                "latencyMs": {
+                    "n": 0,
+                    "p50": null,
+                    "p95": null
+                },
+                "neurons": {
+                    "n": 0,
+                    "perBrief": null,
+                    "total": 0
+                },
+                "judgeControls": {
+                    "n": 24,
+                    "judgeAccuracy": 0.958,
+                    "lexicalAccuracy": 1
+                },
+                "modelOnly": {
+                    "stories": 17,
+                    "methods": {
+                        "model": 17,
+                        "fallback": 0,
+                        "extractive": 0
+                    },
+                    "methodShare": {
+                        "model": 1,
+                        "fallback": 0,
+                        "extractive": 0
+                    },
+                    "citations": {
+                        "stored": {
+                            "total": 200,
+                            "valid": 200,
+                            "validRate": 1
+                        },
+                        "raw": null
+                    },
+                    "support": {
+                        "brief": {
+                            "judge": {
+                                "n": 78,
+                                "judged": 78,
+                                "supported": 69,
+                                "partial": 5,
+                                "unsupported": 4,
+                                "supportedRate": 0.885,
+                                "unsupportedRate": 0.051
+                            },
+                            "lexical": {
+                                "n": 78,
+                                "judged": 78,
+                                "supported": 75,
+                                "partial": 3,
+                                "unsupported": 0,
+                                "supportedRate": 0.962,
+                                "unsupportedRate": 0
+                            }
+                        },
+                        "shared": {
+                            "judge": {
+                                "n": 0,
+                                "judged": 0,
+                                "supported": 0,
+                                "partial": 0,
+                                "unsupported": 0,
+                                "supportedRate": null,
+                                "unsupportedRate": null
+                            },
+                            "lexical": {
+                                "n": 0,
+                                "judged": 0,
+                                "supported": 0,
+                                "partial": 0,
+                                "unsupported": 0,
+                                "supportedRate": null,
+                                "unsupportedRate": null
+                            }
+                        },
+                        "judgeLexicalAgreement": 0.846
+                    },
+                    "agreement": {
+                        "modelBriefs": 17,
+                        "withShared": 0,
+                        "withSharedRate": 0,
+                        "sharedPerBrief": 0,
+                        "sharedMultiSourceRate": null
+                    },
+                    "disputes": {
+                        "expected": 2,
+                        "captured": 1,
+                        "notExpected": 15,
+                        "falseAlarms": 2,
+                        "missed": [
+                            "st9167e4510c4d8eac"
+                        ],
+                        "captureRate": 0.5,
+                        "falseAlarmRate": 0.133
+                    },
+                    "latencyMs": {
+                        "n": 0,
+                        "p50": null,
+                        "p95": null
+                    },
+                    "neurons": {
+                        "n": 0,
+                        "perBrief": null,
+                        "total": 0
+                    },
+                    "judgeControls": null
+                },
+                "judge": "@cf/meta/llama-3.1-8b-instruct-fast via /judge",
+                "neuronsSpent": {
+                    "generation": 0,
+                    "judge": 117.4,
+                    "judgeCalls": 17
+                }
+            },
+            "records": [
+                {
+                    "id": "st8b874327fff7c212",
+                    "title": "The conflict in Ukraine",
+                    "sources": 8,
+                    "method": "model",
+                    "expectDispute": true,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [
+                        "Number of people killed"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Russia struck Ukraine with missiles and drones.",
+                            "cites": [
+                                "87",
+                                "1",
+                                "266",
+                                "202",
+                                "164",
+                                "231",
+                                "344",
+                                "317"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The attack killed at least 12 people.",
+                            "cites": [
+                                "231"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A Christmas ceasefire began late Wednesday.",
+                            "cites": [
+                                "202",
+                                "231",
+                                "344"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Kyiv was plunged into darkness.",
+                            "cites": [
+                                "87"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Local authorities reported at least 17 people killed.",
+                            "cites": [
+                                "344",
+                                "317"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st38e23a8c31005142",
+                    "title": "Drones prompt Starlink slowdown in Ukraine",
+                    "sources": 7,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "SpaceX slowed Starlink in Ukraine over suspected unauthorized drone use",
+                            "cites": [
+                                "86",
+                                "414",
+                                "3",
+                                "156"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The slowdown sparked a dispute involving Ukraine's president and the White House",
+                            "cites": [
+                                "86"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "SpaceX said it found extensive unauthorized drone use by Ukraine",
+                            "cites": [
+                                "375",
+                                "3"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Ukraine says it was never told it misused the service",
+                            "cites": [
+                                "156"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The US Air Force agreed with SpaceX's restrictions",
+                            "cites": [
+                                "395"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st83df4f96a218a6cb",
+                    "title": "Different Tone in US-Israel Relations",
+                    "sources": 6,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Trump says there is no immediate plan for new military action against Iran",
+                            "cites": [
+                                "387",
+                                "11",
+                                "244"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Trump met with Israeli Prime Minister Gadi Eisenkot",
+                            "cites": [
+                                "387",
+                                "191",
+                                "93",
+                                "244",
+                                "11",
+                                "263"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Eisenkot thanked Trump for his contribution to Israel's security",
+                            "cites": [
+                                "244"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Eisenkot described Trump as the 'best friend of Israel'",
+                            "cites": [
+                                "11"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The meeting showcased a different approach from that of Benjamin Netanyahu",
+                            "cites": [
+                                "93",
+                                "263"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st6cfd26019e00588f",
+                    "title": "The death of Clint Eastwood",
+                    "sources": 6,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Clint Eastwood died at 96",
+                            "cites": [
+                                "217",
+                                "246",
+                                "6",
+                                "321"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "He was an Oscar-winning actor and director",
+                            "cites": [
+                                "217",
+                                "246"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Tributes are pouring in for Eastwood",
+                            "cites": [
+                                "6",
+                                "394",
+                                "350",
+                                "321"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Eastwood died on Tuesday",
+                            "cites": [
+                                "246",
+                                "321"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "He continued directing until 2024",
+                            "cites": [
+                                "217"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "stfc5596e6905856f4",
+                    "title": "The Farm Bill Signed",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Trump signed a farm bill",
+                            "cites": [
+                                "360",
+                                "364",
+                                "318",
+                                "448"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The bill expands ethanol use",
+                            "cites": [
+                                "360"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "It delays SNAP changes",
+                            "cites": [
+                                "360",
+                                "364"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The bill is worth $1.4 trillion",
+                            "cites": [
+                                "448"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        }
+                    ]
+                },
+                {
+                    "id": "st9167e4510c4d8eac",
+                    "title": "Landslides kill dozens in Peru",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": true,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Landslides killed at least 34 people in Peru",
+                            "cites": [
+                                "179"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "El Niño fueled heavy rains caused mudslides",
+                            "cites": [
+                                "203",
+                                "446",
+                                "443"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Rescue teams search for survivors",
+                            "cites": [
+                                "446"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Over 100 people were injured",
+                            "cites": [
+                                "179"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "60 people remain missing",
+                            "cites": [
+                                "446"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st1d8c9fa7de58182e",
+                    "title": "Weather disrupts US holiday travel",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Severe weather threatens US holiday travel",
+                            "cites": [
+                                "181",
+                                "236",
+                                "4",
+                                "314"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Over 7,000 flights were delayed nationwide",
+                            "cites": [
+                                "181"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Blizzard warnings are in place",
+                            "cites": [
+                                "4"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Travelers face airport delays and road conditions",
+                            "cites": [
+                                "236",
+                                "314"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A massive storm system could bring rain and snow",
+                            "cites": [
+                                "314"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st45e027a2edbe048e",
+                    "title": "Limited information available on Bangladesh situation",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [
+                        "Return date"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Sheikh Hasina plans to return to Bangladesh",
+                            "cites": [
+                                "216",
+                                "235",
+                                "24",
+                                "96"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "She faces the death sentence",
+                            "cites": [
+                                "24",
+                                "96"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Tensions are high in Bangladesh",
+                            "cites": [
+                                "235"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Rescue operations continue in West Bengal",
+                            "cites": [
+                                "216"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st01a82ccd82f63c05",
+                    "title": "The Trump administration's plan to deport Somali refugees is paused",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "A federal judge halted the Trump administration's plan to deport Somali refugees",
+                            "cites": [
+                                "358",
+                                "337",
+                                "66",
+                                "157"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The plan was halted through January 8",
+                            "cites": [
+                                "358",
+                                "66"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Refugee organizations filed a lawsuit to block the plan",
+                            "cites": [
+                                "358"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The plan affects thousands of Somali refugees",
+                            "cites": [
+                                "358",
+                                "337"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Advocacy groups brought a legal challenge",
+                            "cites": [
+                                "66",
+                                "157"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st434fba27ddee1e31",
+                    "title": "Hezbollah supporters block roads",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Hezbollah supporters blocked roads",
+                            "cites": [
+                                "213",
+                                "7",
+                                "361",
+                                "265"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A supporter was killed on Sunday",
+                            "cites": [
+                                "213"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Protesters disrupted airport access",
+                            "cites": [
+                                "7"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A Christmas tree was torched",
+                            "cites": [
+                                "361"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Protests are in their third week",
+                            "cites": [
+                                "265"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st2fd33d2326ac309c",
+                    "title": "The UK calls for Jimmy Lai's release",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [
+                        "Lai's prison sentence length"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Jimmy Lai has been taken to hospital",
+                            "cites": [
+                                "254"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The UK calls for his release",
+                            "cites": [
+                                "254",
+                                "16",
+                                "276"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Lai is serving a 20-year prison sentence",
+                            "cites": [
+                                "254",
+                                "77"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Campaigners fear for his life",
+                            "cites": [
+                                "77"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "stfb165fa28f6d1ab7",
+                    "title": "The UN appoints caretaker secretary-general",
+                    "sources": 3,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Catherine Pollard was sworn in as UN interim leader",
+                            "cites": [
+                                "232",
+                                "200",
+                                "158"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "She will serve from January 1 to February 28",
+                            "cites": [
+                                "232"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The appointment follows a two-month deadlock",
+                            "cites": [
+                                "232"
+                            ],
+                            "judge": "unsupported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Pollard is the first woman to lead the UN on an interim basis",
+                            "cites": [
+                                "200",
+                                "158"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st081df7349d7f9b4f",
+                    "title": "The Vampire Novel Arrest",
+                    "sources": 3,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Sergio Jesus Rodriguez was arrested",
+                            "cites": [
+                                "343",
+                                "75"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Prosecutors dropped charges against him",
+                            "cites": [
+                                "271"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "His novel is about a blood-drinking killer",
+                            "cites": [
+                                "343"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Authorities alleged it inspired a murder",
+                            "cites": [
+                                "75"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st9c0fc1cfb0a94cdc",
+                    "title": "The Ebola outbreak in Kenya is over",
+                    "sources": 3,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Kenya's Health Ministry says the Ebola outbreak is over",
+                            "cites": [
+                                "218"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "No new cases were reported in 42 days",
+                            "cites": [
+                                "12",
+                                "241"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The outbreak started after an infected traveller arrived from DR Congo",
+                            "cites": [
+                                "241"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Kenya had nine cases and two deaths",
+                            "cites": [
+                                "12"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The last patient was discharged on November 11",
+                            "cites": [
+                                "218"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st6cb1372ca4ae8a6e",
+                    "title": "A supermoon on Christmas Eve",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "A supermoon will light up the night sky on Christmas Eve",
+                            "cites": [
+                                "85"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "It is the first supermoon on Christmas Eve since 1787",
+                            "cites": [
+                                "85"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The supermoon is also known as the Cold Moon",
+                            "cites": [
+                                "53"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "It is the biggest supermoon of 2026",
+                            "cites": [
+                                "53"
+                            ],
+                            "judge": "unsupported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The moon appears brighter and larger than normal",
+                            "cites": [
+                                "85"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st0c027e84fa36a217",
+                    "title": "The Texas warehouse collapse",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "A warehouse under construction in Texas collapsed, killing three people",
+                            "cites": [
+                                "104",
+                                "324"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Three additional people were injured",
+                            "cites": [
+                                "104"
+                            ],
+                            "judge": "unsupported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The collapse happened near Laredo, on the border with Mexico",
+                            "cites": [
+                                "104"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "It occurred shortly before 11am on Wednesday",
+                            "cites": [
+                                "104"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A team of construction workers were still inside when it collapsed",
+                            "cites": [
+                                "324"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "stdf0c309ea62a17c5",
+                    "title": "Pandemic Impacts MLB Finances",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "MLB says it has lost money 7 straight seasons",
+                            "cites": [
+                                "359"
+                            ],
+                            "judge": "unsupported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "MLB defends push for salary caps in letter to Congress",
+                            "cites": [
+                                "328"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Players' share of league revenues has dropped",
+                            "cites": [
+                                "359"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "stec92c234e5341d3d",
+                    "title": "Trump administration says the U.S. and China have agreed to extend their trade truce for 6 months",
+                    "sources": 8,
+                    "method": "extractive",
+                    "expectDispute": true,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "The United States and China have agreed to extend their trade truce by six months, keeping tariffs at current levels until 10 July and averting a fresh escalation between the world's two largest economies, US President Donald Trump said Wednesday.",
+                            "cites": [
+                                "230"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The U.S. and China will extend their trade truce by six months until July 10, 2027, the Trump administration announced Wednesday, about a week after President Donald Trump met with Chinese leader Xi Jinping on the sidelines of the Group of 20 summit in the Miami area.",
+                            "cites": [
+                                "353"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The world's two largest economies agreed to keep tariff rates low and ease export restrictions, such as on China's rare earth elements that are essential to the manufacturing of products ranging from electric vehicles to fighter jets and missiles.",
+                            "cites": [
+                                "474"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Busan agreement, which keeps tariff rate low and eases export restrictions, now to expire in January 2027.",
+                            "cites": [
+                                "105"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st2d6dea50fac3be1c",
+                    "title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+                    "sources": 4,
+                    "method": "extractive",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "A two-day ceasefire between Russia and Ukraine has begun, with both sides warning they would \"respond\" if the other side violated the terms.",
+                            "cites": [
+                                "253"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A ceasefire between Russia and Ukraine over Christmas, New Year and Orthodox Christmas would bring three brief pauses in fighting.",
+                            "cites": [
+                                "210"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Trump calls the 48-hour truce a step towards peace and urges both sides to 'fully honor their commitments'.",
+                            "cites": [
+                                "464"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Ukrainians are hoping the first nationwide truce since the spring will bring some relief at the end of another year of war.",
+                            "cites": [
+                                "459"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st960ddd0f931bcd73",
+                    "title": "AP source: Homeland Security has fired an ICE officer who fatally shot a man in Maine",
+                    "sources": 2,
+                    "method": "extractive",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "David Brouillette shot and killed 25-year-old Johan Sebastián Durán Guerrero in July while Durán Guerrero was in his car near his home in the coastal city of Biddeford.",
+                            "cites": [
+                                "363"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "ICE has fired the deportation officer who fatally shot a Colombian immigrant in Maine this summer, citing other alleged violations, two Department of Homeland Security officials tell CBS News.",
+                            "cites": [
+                                "457"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st6a91d5f99c5ed5db",
+                    "title": "Serbia’s ex-central bank chief Dejan Soskic asked to form next government",
+                    "sources": 2,
+                    "method": "extractive",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Dejan Soskic is an economics professor at the University of Belgrade.",
+                            "cites": [
+                                "212"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Student movement that won October's election names Soskic its prime minister designate.",
+                            "cites": [
+                                "456"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st0ec34b196c3a99b1",
+                    "title": "Singapore bus driver shot dead by police after dramatic expressway chase",
+                    "sources": 2,
+                    "method": "extractive",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Police say driver exhibited signs of ‘altered state of mind’ in rare incident in city state known for its public safety.",
+                            "cites": [
+                                "449"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Police say 45 vehicles were damaged and 21 people were treated for non-life threatening injuries.",
+                            "cites": [
+                                "467"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Singapore police fatally shot a driver who ploughed his employer’s empty bus into multiple vehicles on expressways across the city-state, injuring 21 people and damaging 45 vehicles, authorities say.",
+                            "cites": [
+                                "449"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The 40-year-old Indian national, who police said had a history of mental illness, died in hospital from gunshot wounds after the incident late on Wednesday.",
+                            "cites": [
+                                "449"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st618a5c27ffc5125b",
+                    "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
+                    "sources": 2,
+                    "method": "extractive",
+                    "expectDispute": true,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Dozens of workers trapped in mine north of La Paz while tens of thousands of Paraguayan families displaced.",
+                            "cites": [
+                                "71"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Torrential rain inundates the region, leaving 34 Bolivian miners trapped, thousands displaced across Paraguay and Peru.",
+                            "cites": [
+                                "173"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Dozens of miners are trapped at a Bolivian goldmine after deadly flash floods, and Paraguay has declared a climate disaster as Latin American countries come under the grip of an unusually powerful El Niño.",
+                            "cites": [
+                                "71"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "In Bolivia, 36 workers are believed to have been trapped and two of them are reported to have died, according to Eustaquio Huayta, the mayor of Sorata, 92 miles (150km) north of the country’s administrative capital, La Paz.",
+                            "cites": [
+                                "71"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st26bc6ca5d25eb6ed",
+                    "title": "Why are Democrats calling out Trump’s $25m Red Cross building deal?",
+                    "sources": 2,
+                    "method": "extractive",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Critics say the $25m price tag is a fraction of the site's value, but the Trump administration says it followed the law.",
+                            "cites": [
+                                "13"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The Trump administration agreed to sell the American Red Cross’s historic headquarters to a private foundation.",
+                            "cites": [
+                                "167"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st77e3a1de1a2db24f",
+                    "title": "Spain's El Gordo lottery awards €2.9 billion",
+                    "sources": 2,
+                    "method": "extractive",
+                    "expectDispute": false,
+                    "ms": null,
+                    "neurons": null,
+                    "rawCites": null,
+                    "cleaning": null,
+                    "shared": 0,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Spain's centuries old Christmas lottery has handed out nearly €2.9 billion in prizes, with extravagant celebrations marking one of the country’s most cherished festive traditions.",
+                            "cites": [
+                                "220"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Spain’s highly anticipated El Gordo Christmas lottery took place on Tuesday, with the state-run lottery offering a record €2.9 billion in prize money.",
+                            "cites": [
+                                "249"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Spaniards spent an average of around €75 per person on tickets, hoping to win up to €400,000 before tax.",
+                            "cites": [
+                                "249"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Eliza Herbert takes a closer look with France 2.",
+                            "cites": [
+                                "249"
+                            ],
+                            "judge": null,
+                            "lexical": "supported"
+                        }
+                    ]
+                }
+            ],
+            "controls": [
+                {
+                    "expect": "supported",
+                    "text": "Russian missiles slam Ukraine before Christmas ceasefire",
+                    "cites": [
+                        "317"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Vampire novelist accused of inspiring woman's murder is arrested",
+                    "cites": [
+                        "87"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "SpaceX says it slowed Starlink in Ukraine over ‘unauthorized drone use’",
+                    "cites": [
+                        "156"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Kenya: Ebola outbreak over, says Health Ministry",
+                    "cites": [
+                        "86"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Eisenkot Strikes a New Tone to Reset Israel’s Relationship With the U.S.",
+                    "cites": [
+                        "263"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "A supermoon will light up the night sky on Christmas Eve – here’s the best time to view it in Australia",
+                    "cites": [
+                        "387"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Hollywood legends remember Clint Eastwood",
+                    "cites": [
+                        "321"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Three people killed after warehouse under construction in Texas collapses",
+                    "cites": [
+                        "217"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Trump signs $1.4 trillion farm bill into law",
+                    "cites": [
+                        "448"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "MLB says it has lost money 7 straight seasons in letter to Congress defending salary cap push",
+                    "cites": [
+                        "360"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Peru landslide death toll jumps as rescue efforts continue",
+                    "cites": [
+                        "443"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Trump says U.S., China agreed to 6-month extension of trade truce",
+                    "cites": [
+                        "179"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Cross-country storm threatens holiday travel with snow, heavy rain",
+                    "cites": [
+                        "314"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+                    "cites": [
+                        "181"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Ousted Bangladesh PM Sheikh Hasina plans to return home on Saturday, her aide says",
+                    "cites": [
+                        "96"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "AP source: Homeland Security has fired an ICE officer who fatally shot a man in Maine",
+                    "cites": [
+                        "216"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "US judge halts Trump administration’s bid to expel Somali refugees",
+                    "cites": [
+                        "157"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Serbia's Student List nominates economics professor as prime minister",
+                    "cites": [
+                        "358"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Protests Bring Beirut to Near Standstill as Hezbollah Supporters Escalate Government Standoff",
+                    "cites": [
+                        "265"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Singapore bus driver shot dead by police after dramatic expressway chase",
+                    "cites": [
+                        "213"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "UK Calls for Release of Jimmy Lai, the Hong Kong Pro-Democracy Media Tycoon",
+                    "cites": [
+                        "276"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Record El Nino unleashes deadly South American floods ahead of holidays",
+                    "cites": [
+                        "254"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Catherine Pollard becomes first woman to lead UN on interim basis",
+                    "cites": [
+                        "158"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Trump confirms deal to sell historic property near White House to his library foundation",
+                    "cites": [
+                        "232"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                }
+            ]
+        },
+        "prompt2": {
+            "ranAt": "2026-12-24T07:21:13Z",
+            "config": {
+                "run": "generate",
+                "prompt": 2,
+                "judge": "model",
+                "stories": 25
+            },
+            "summary": {
+                "stories": 25,
+                "methods": {
+                    "model": 25,
+                    "fallback": 0,
+                    "extractive": 0
+                },
+                "methodShare": {
+                    "model": 1,
+                    "fallback": 0,
+                    "extractive": 0
+                },
+                "citations": {
+                    "stored": {
+                        "total": 572,
+                        "valid": 572,
+                        "validRate": 1
+                    },
+                    "raw": {
+                        "seen": 568,
+                        "valid": 568,
+                        "briefs": 24,
+                        "validRate": 1
+                    }
+                },
+                "support": {
+                    "brief": {
+                        "judge": {
+                            "n": 104,
+                            "judged": 104,
+                            "supported": 92,
+                            "partial": 9,
+                            "unsupported": 3,
+                            "supportedRate": 0.885,
+                            "unsupportedRate": 0.029
+                        },
+                        "lexical": {
+                            "n": 104,
+                            "judged": 104,
+                            "supported": 92,
+                            "partial": 10,
+                            "unsupported": 2,
+                            "supportedRate": 0.885,
+                            "unsupportedRate": 0.019
+                        }
+                    },
+                    "shared": {
+                        "judge": {
+                            "n": 69,
+                            "judged": 69,
+                            "supported": 61,
+                            "partial": 6,
+                            "unsupported": 2,
+                            "supportedRate": 0.884,
+                            "unsupportedRate": 0.029
+                        },
+                        "lexical": {
+                            "n": 69,
+                            "judged": 69,
+                            "supported": 57,
+                            "partial": 10,
+                            "unsupported": 2,
+                            "supportedRate": 0.826,
+                            "unsupportedRate": 0.029
+                        }
+                    },
+                    "judgeLexicalAgreement": 0.792
+                },
+                "agreement": {
+                    "modelBriefs": 25,
+                    "withShared": 25,
+                    "withSharedRate": 1,
+                    "sharedPerBrief": 2.76,
+                    "sharedMultiSourceRate": 1
+                },
+                "disputes": {
+                    "expected": 4,
+                    "captured": 4,
+                    "notExpected": 21,
+                    "falseAlarms": 5,
+                    "missed": [],
+                    "captureRate": 1,
+                    "falseAlarmRate": 0.238
+                },
+                "latencyMs": {
+                    "n": 25,
+                    "p50": 10928,
+                    "p95": 22793
+                },
+                "neurons": {
+                    "n": 25,
+                    "perBrief": 105.7,
+                    "total": 2642.9
+                },
+                "judgeControls": {
+                    "n": 24,
+                    "judgeAccuracy": 0.958,
+                    "lexicalAccuracy": 1
+                },
+                "modelOnly": {
+                    "stories": 25,
+                    "methods": {
+                        "model": 25,
+                        "fallback": 0,
+                        "extractive": 0
+                    },
+                    "methodShare": {
+                        "model": 1,
+                        "fallback": 0,
+                        "extractive": 0
+                    },
+                    "citations": {
+                        "stored": {
+                            "total": 572,
+                            "valid": 572,
+                            "validRate": 1
+                        },
+                        "raw": {
+                            "seen": 568,
+                            "valid": 568,
+                            "briefs": 24,
+                            "validRate": 1
+                        }
+                    },
+                    "support": {
+                        "brief": {
+                            "judge": {
+                                "n": 104,
+                                "judged": 104,
+                                "supported": 92,
+                                "partial": 9,
+                                "unsupported": 3,
+                                "supportedRate": 0.885,
+                                "unsupportedRate": 0.029
+                            },
+                            "lexical": {
+                                "n": 104,
+                                "judged": 104,
+                                "supported": 92,
+                                "partial": 10,
+                                "unsupported": 2,
+                                "supportedRate": 0.885,
+                                "unsupportedRate": 0.019
+                            }
+                        },
+                        "shared": {
+                            "judge": {
+                                "n": 69,
+                                "judged": 69,
+                                "supported": 61,
+                                "partial": 6,
+                                "unsupported": 2,
+                                "supportedRate": 0.884,
+                                "unsupportedRate": 0.029
+                            },
+                            "lexical": {
+                                "n": 69,
+                                "judged": 69,
+                                "supported": 57,
+                                "partial": 10,
+                                "unsupported": 2,
+                                "supportedRate": 0.826,
+                                "unsupportedRate": 0.029
+                            }
+                        },
+                        "judgeLexicalAgreement": 0.792
+                    },
+                    "agreement": {
+                        "modelBriefs": 25,
+                        "withShared": 25,
+                        "withSharedRate": 1,
+                        "sharedPerBrief": 2.76,
+                        "sharedMultiSourceRate": 1
+                    },
+                    "disputes": {
+                        "expected": 4,
+                        "captured": 4,
+                        "notExpected": 21,
+                        "falseAlarms": 5,
+                        "missed": [],
+                        "captureRate": 1,
+                        "falseAlarmRate": 0.238
+                    },
+                    "latencyMs": {
+                        "n": 25,
+                        "p50": 10928,
+                        "p95": 22793
+                    },
+                    "neurons": {
+                        "n": 25,
+                        "perBrief": 105.7,
+                        "total": 2642.9
+                    },
+                    "judgeControls": null
+                },
+                "judge": "@cf/meta/llama-3.1-8b-instruct-fast via /judge",
+                "neuronsSpent": {
+                    "generation": 2642.9,
+                    "judge": 0,
+                    "judgeCalls": 0
+                }
+            },
+            "records": [
+                {
+                    "id": "st8b874327fff7c212",
+                    "title": "The conflict in Ukraine",
+                    "sources": 8,
+                    "method": "model",
+                    "expectDispute": true,
+                    "ms": 21156,
+                    "neurons": 172.9,
+                    "rawCites": null,
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [
+                        "Number of people killed"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Russia attacked Ukraine with missiles and drones.",
+                            "cites": [
+                                "87",
+                                "1",
+                                "266",
+                                "164",
+                                "231",
+                                "344",
+                                "317"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The attacks killed people across the country.",
+                            "cites": [
+                                "87",
+                                "1",
+                                "266",
+                                "231",
+                                "344",
+                                "317"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A Christmas ceasefire was scheduled to begin.",
+                            "cites": [
+                                "87",
+                                "1",
+                                "202",
+                                "164",
+                                "231",
+                                "344",
+                                "317"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The ceasefire went into effect.",
+                            "cites": [
+                                "202",
+                                "231",
+                                "344"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Ukrainian President Volodymyr Zelenskyy condemned the strikes.",
+                            "cites": [
+                                "164"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Russia attacked Ukraine with missiles and drones.",
+                            "cites": [
+                                "87",
+                                "1",
+                                "266",
+                                "164",
+                                "231",
+                                "344",
+                                "317"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "A Christmas ceasefire was scheduled to begin.",
+                            "cites": [
+                                "87",
+                                "1",
+                                "202",
+                                "164",
+                                "231",
+                                "344",
+                                "317"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The attacks killed people across the country.",
+                            "cites": [
+                                "87",
+                                "1",
+                                "266",
+                                "231",
+                                "344",
+                                "317"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The ceasefire went into effect.",
+                            "cites": [
+                                "202",
+                                "231",
+                                "344"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        }
+                    ]
+                },
+                {
+                    "id": "st38e23a8c31005142",
+                    "title": "Drones prompt Starlink slowdown in Ukraine",
+                    "sources": 7,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 23670,
+                    "neurons": 173.5,
+                    "rawCites": {
+                        "seen": 58,
+                        "valid": 58
+                    },
+                    "cleaning": {
+                        "moved": 1,
+                        "promoted": 0
+                    },
+                    "shared": 5,
+                    "disputed": [
+                        "Extent of drone use"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "SpaceX slowed Starlink in Ukraine over drone use",
+                            "cites": [
+                                "86",
+                                "414",
+                                "375",
+                                "3",
+                                "156"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The slowdown sparked a dispute",
+                            "cites": [
+                                "86"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "SpaceX imposed speed limits in October",
+                            "cites": [
+                                "86",
+                                "414",
+                                "375",
+                                "3"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Ukraine's access was restricted",
+                            "cites": [
+                                "86",
+                                "395",
+                                "414",
+                                "375",
+                                "3",
+                                "316",
+                                "156"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The restrictions limited connections to fast-moving devices",
+                            "cites": [
+                                "414"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "SpaceX slowed Starlink in Ukraine",
+                            "cites": [
+                                "86",
+                                "414",
+                                "375",
+                                "3",
+                                "156"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The slowdown was due to drone use",
+                            "cites": [
+                                "86",
+                                "414",
+                                "375",
+                                "3",
+                                "156"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The restrictions were imposed in October",
+                            "cites": [
+                                "86",
+                                "414",
+                                "375",
+                                "3"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Ukraine's access to Starlink was restricted",
+                            "cites": [
+                                "86",
+                                "395",
+                                "414",
+                                "375",
+                                "3",
+                                "316",
+                                "156"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Donald Trump was involved in the situation",
+                            "cites": [
+                                "414",
+                                "316"
+                            ],
+                            "judge": "unsupported",
+                            "lexical": "partial"
+                        }
+                    ]
+                },
+                {
+                    "id": "st83df4f96a218a6cb",
+                    "title": "Different Tone in US-Israel Relations",
+                    "sources": 6,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 17757,
+                    "neurons": 150.5,
+                    "rawCites": {
+                        "seen": 36,
+                        "valid": 36
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Trump met with Israeli Prime Minister Gadi Eisenkot",
+                            "cites": [
+                                "387",
+                                "191",
+                                "93",
+                                "244",
+                                "11",
+                                "263"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Trump said there is no immediate plan for new military action against Iran",
+                            "cites": [
+                                "387",
+                                "244",
+                                "11"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Eisenkot sought to reset relations with the US",
+                            "cites": [
+                                "244",
+                                "263"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The meeting was Eisenkot's first with Trump",
+                            "cites": [
+                                "191",
+                                "11",
+                                "263"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Eisenkot described Trump as the 'best friend of Israel'",
+                            "cites": [
+                                "11"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Trump met with Israeli Prime Minister Gadi Eisenkot",
+                            "cites": [
+                                "387",
+                                "191",
+                                "93",
+                                "244",
+                                "11",
+                                "263"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The meeting was Eisenkot's first with Trump",
+                            "cites": [
+                                "191",
+                                "11",
+                                "263"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Eisenkot is the new Israeli Prime Minister",
+                            "cites": [
+                                "93",
+                                "244",
+                                "11",
+                                "263"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Trump and Eisenkot discussed Iran",
+                            "cites": [
+                                "387",
+                                "244"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st6cfd26019e00588f",
+                    "title": "The death of Clint Eastwood",
+                    "sources": 6,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 12732,
+                    "neurons": 112.9,
+                    "rawCites": {
+                        "seen": 26,
+                        "valid": 26
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Clint Eastwood died at 96",
+                            "cites": [
+                                "217",
+                                "246"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "He was a Hollywood star and director",
+                            "cites": [
+                                "217",
+                                "246",
+                                "6"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Tributes are pouring in for Eastwood",
+                            "cites": [
+                                "6",
+                                "394",
+                                "350",
+                                "321"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Eastwood directed until 2024",
+                            "cites": [
+                                "217"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "He died on Tuesday",
+                            "cites": [
+                                "246",
+                                "321"
+                            ],
+                            "judge": "unsupported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Clint Eastwood died at 96",
+                            "cites": [
+                                "217",
+                                "246"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "He was a Hollywood star and director",
+                            "cites": [
+                                "217",
+                                "246",
+                                "6"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Tributes are pouring in for Eastwood",
+                            "cites": [
+                                "6",
+                                "394",
+                                "350",
+                                "321"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Clint Eastwood was a Hollywood icon",
+                            "cites": [
+                                "246",
+                                "6"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "stfc5596e6905856f4",
+                    "title": "The Farm Bill Signed",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 10928,
+                    "neurons": 82.6,
+                    "rawCites": {
+                        "seen": 16,
+                        "valid": 16
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 2,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "President Trump signed a farm bill",
+                            "cites": [
+                                "360",
+                                "364",
+                                "318",
+                                "448"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The bill expands ethanol use",
+                            "cites": [
+                                "360"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "It delays SNAP changes",
+                            "cites": [
+                                "360",
+                                "364"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Trump signed a farm bill",
+                            "cites": [
+                                "360",
+                                "364",
+                                "318",
+                                "448"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "First farm bill since 2018",
+                            "cites": [
+                                "364",
+                                "318"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st9167e4510c4d8eac",
+                    "title": "Landslides kill dozens in Peru",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": true,
+                    "ms": 11830,
+                    "neurons": 106.5,
+                    "rawCites": {
+                        "seen": 29,
+                        "valid": 29
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [
+                        "Number of people killed"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Landslides struck Peru",
+                            "cites": [
+                                "179",
+                                "203",
+                                "446",
+                                "443"
+                            ],
+                            "judge": "partial",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "At least 34 people were killed",
+                            "cites": [
+                                "179"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "More than 100 were injured",
+                            "cites": [
+                                "179"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "El Niño fueled heavy rains",
+                            "cites": [
+                                "203",
+                                "446",
+                                "443"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Rescue teams search for survivors",
+                            "cites": [
+                                "446"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Landslides in Peru",
+                            "cites": [
+                                "179",
+                                "203",
+                                "446",
+                                "443"
+                            ],
+                            "judge": "partial",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "El Niño fueled heavy rains",
+                            "cites": [
+                                "203",
+                                "446",
+                                "443"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "People were killed",
+                            "cites": [
+                                "179",
+                                "203",
+                                "446"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Homes were destroyed",
+                            "cites": [
+                                "446",
+                                "443"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st1d8c9fa7de58182e",
+                    "title": "Weather disrupts US holiday travel",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 15869,
+                    "neurons": 110.2,
+                    "rawCites": {
+                        "seen": 33,
+                        "valid": 33
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Severe weather disrupts US holiday travel",
+                            "cites": [
+                                "181",
+                                "236",
+                                "4",
+                                "314"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Over 7,000 flights were delayed",
+                            "cites": [
+                                "181"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Blizzard warnings are in place",
+                            "cites": [
+                                "4"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A massive storm system is slamming the West",
+                            "cites": [
+                                "314"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Travelers face airport delays and road conditions",
+                            "cites": [
+                                "236",
+                                "181"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Severe weather disrupts US holiday travel",
+                            "cites": [
+                                "181",
+                                "236",
+                                "4",
+                                "314"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Travelers face disruptions",
+                            "cites": [
+                                "181",
+                                "236",
+                                "4",
+                                "314"
+                            ],
+                            "judge": "supported",
+                            "lexical": "unsupported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Weather affects holiday travel",
+                            "cites": [
+                                "181",
+                                "236",
+                                "4",
+                                "314"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "US faces severe weather",
+                            "cites": [
+                                "181",
+                                "236",
+                                "4",
+                                "314"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        }
+                    ]
+                },
+                {
+                    "id": "st45e027a2edbe048e",
+                    "title": "Limited information available on Bangladesh situation",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 11282,
+                    "neurons": 101.1,
+                    "rawCites": {
+                        "seen": 19,
+                        "valid": 19
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 2,
+                    "disputed": [
+                        "Return date"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Sheikh Hasina plans to return to Bangladesh",
+                            "cites": [
+                                "216",
+                                "235",
+                                "24",
+                                "96"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "She faces the death sentence",
+                            "cites": [
+                                "24",
+                                "96"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Tensions are high in Bangladesh",
+                            "cites": [
+                                "235",
+                                "24"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Sheikh Hasina plans to return to Bangladesh",
+                            "cites": [
+                                "216",
+                                "235",
+                                "24",
+                                "96"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Tensions are high in Bangladesh",
+                            "cites": [
+                                "235",
+                                "24"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st01a82ccd82f63c05",
+                    "title": "The Trump administration's plan to deport Somali refugees is paused",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 14686,
+                    "neurons": 132.4,
+                    "rawCites": {
+                        "seen": 35,
+                        "valid": 35
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "A federal judge halted the Trump administration's plan to deport Somali refugees",
+                            "cites": [
+                                "358",
+                                "337",
+                                "66",
+                                "157"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The plan was halted through Jan. 8",
+                            "cites": [
+                                "358",
+                                "66"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Refugee organizations filed a lawsuit to block the plan",
+                            "cites": [
+                                "358"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The plan affects thousands of Somali refugees",
+                            "cites": [
+                                "337",
+                                "66"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A US federal judge issued a stay order",
+                            "cites": [
+                                "66",
+                                "157"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "A federal judge halted the Trump administration's plan to deport Somali refugees",
+                            "cites": [
+                                "358",
+                                "337",
+                                "66",
+                                "157"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The plan affects Somali refugees",
+                            "cites": [
+                                "358",
+                                "337",
+                                "66",
+                                "157"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "A lawsuit was filed",
+                            "cites": [
+                                "358",
+                                "66"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "A US federal judge issued an order",
+                            "cites": [
+                                "358",
+                                "66",
+                                "157"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st434fba27ddee1e31",
+                    "title": "Hezbollah supporters block roads",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 10163,
+                    "neurons": 100.5,
+                    "rawCites": {
+                        "seen": 20,
+                        "valid": 20
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 2,
+                    "disputed": [
+                        "Reason for protests"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Hezbollah supporters block roads in Beirut",
+                            "cites": [
+                                "213",
+                                "7"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Protests are against disarmament of Hezbollah",
+                            "cites": [
+                                "7",
+                                "265"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A Christmas tree was torched",
+                            "cites": [
+                                "361"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A protester was killed on Sunday",
+                            "cites": [
+                                "213"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Protests disrupt airport access",
+                            "cites": [
+                                "7"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Hezbollah supporters block roads",
+                            "cites": [
+                                "213",
+                                "7"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Protests in Beirut",
+                            "cites": [
+                                "213",
+                                "7",
+                                "361",
+                                "265"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st2fd33d2326ac309c",
+                    "title": "The UK calls for Jimmy Lai's release",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 13453,
+                    "neurons": 119.7,
+                    "rawCites": {
+                        "seen": 25,
+                        "valid": 25
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 3,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Jimmy Lai is serving a 20-year prison sentence in Hong Kong",
+                            "cites": [
+                                "254",
+                                "77"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "He has been taken to hospital",
+                            "cites": [
+                                "254"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The UK calls for his release",
+                            "cites": [
+                                "254",
+                                "16",
+                                "276"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Jimmy Lai is a UK citizen and pro-democracy activist",
+                            "cites": [
+                                "77",
+                                "276"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "He founded the Apple Daily newspaper",
+                            "cites": [
+                                "77"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Jimmy Lai is serving a 20-year prison sentence in Hong Kong",
+                            "cites": [
+                                "254",
+                                "77"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The UK calls for his release",
+                            "cites": [
+                                "254",
+                                "16",
+                                "276"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Jimmy Lai is a pro-democracy activist",
+                            "cites": [
+                                "254",
+                                "16",
+                                "77",
+                                "276"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "stfb165fa28f6d1ab7",
+                    "title": "The UN appoints caretaker secretary-general",
+                    "sources": 3,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 8381,
+                    "neurons": 84.8,
+                    "rawCites": {
+                        "seen": 17,
+                        "valid": 17
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 2,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Catherine Pollard was sworn in as UN caretaker secretary-general",
+                            "cites": [
+                                "232",
+                                "200",
+                                "158"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The appointment follows a deadlock",
+                            "cites": [
+                                "232",
+                                "200"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Pollard is from Guyana",
+                            "cites": [
+                                "232",
+                                "158"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "She is the first female interim leader",
+                            "cites": [
+                                "200",
+                                "158"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Catherine Pollard is UN caretaker secretary-general",
+                            "cites": [
+                                "232",
+                                "200",
+                                "158"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The UN had a deadlock",
+                            "cites": [
+                                "232",
+                                "200"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st081df7349d7f9b4f",
+                    "title": "The Vampire Novel Arrest",
+                    "sources": 3,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 8285,
+                    "neurons": 82.1,
+                    "rawCites": {
+                        "seen": 12,
+                        "valid": 12
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 1,
+                    "disputed": [
+                        "Outcome of charges"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Sergio Jesus Rodriguez was arrested",
+                            "cites": [
+                                "343",
+                                "75"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "He is a vampire novelist",
+                            "cites": [
+                                "343",
+                                "75"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Charges were dropped",
+                            "cites": [
+                                "271"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Sergio Jesus Rodriguez is a vampire novelist",
+                            "cites": [
+                                "343",
+                                "75"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st9c0fc1cfb0a94cdc",
+                    "title": "The Ebola outbreak in Kenya is over",
+                    "sources": 3,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 11681,
+                    "neurons": 101.6,
+                    "rawCites": {
+                        "seen": 19,
+                        "valid": 19
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 2,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Kenya's Health Ministry says the Ebola outbreak is over",
+                            "cites": [
+                                "218"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The country had 9 cases and 2 deaths",
+                            "cites": [
+                                "12"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The last patient was discharged on November 11",
+                            "cites": [
+                                "218"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "No new cases were reported for 42 days",
+                            "cites": [
+                                "12",
+                                "241"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The outbreak started in October",
+                            "cites": [
+                                "241"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The Ebola outbreak in Kenya is over",
+                            "cites": [
+                                "218",
+                                "12",
+                                "241"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "No new cases were reported for 42 days",
+                            "cites": [
+                                "12",
+                                "241"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st6cb1372ca4ae8a6e",
+                    "title": "A supermoon on Christmas Eve",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 7288,
+                    "neurons": 69.6,
+                    "rawCites": {
+                        "seen": 8,
+                        "valid": 8
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 1,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "A supermoon occurred on Christmas Eve",
+                            "cites": [
+                                "85",
+                                "53"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "It is the first on Christmas Eve since 1787",
+                            "cites": [
+                                "85"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The supermoon is the largest since 2018",
+                            "cites": [
+                                "53"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "A supermoon occurred on Christmas Eve",
+                            "cites": [
+                                "85",
+                                "53"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st0c027e84fa36a217",
+                    "title": "The Texas warehouse collapse",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 9615,
+                    "neurons": 85.5,
+                    "rawCites": {
+                        "seen": 19,
+                        "valid": 19
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 3,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "A warehouse under construction in Texas collapsed",
+                            "cites": [
+                                "104",
+                                "324"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "killing at least three people",
+                            "cites": [
+                                "104",
+                                "324"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "and injuring others",
+                            "cites": [
+                                "104",
+                                "324"
+                            ],
+                            "judge": "unsupported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "A warehouse under construction in Texas collapsed",
+                            "cites": [
+                                "104",
+                                "324"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "killing at least three people",
+                            "cites": [
+                                "104",
+                                "324"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "and injuring others",
+                            "cites": [
+                                "104",
+                                "324"
+                            ],
+                            "judge": "unsupported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "stdf0c309ea62a17c5",
+                    "title": "Pandemic Impacts MLB Finances",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 7083,
+                    "neurons": 67.1,
+                    "rawCites": {
+                        "seen": 8,
+                        "valid": 8
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 1,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "MLB defends salary cap push in letter to Congress",
+                            "cites": [
+                                "359",
+                                "328"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "MLB says it has lost money 7 straight seasons",
+                            "cites": [
+                                "359"
+                            ],
+                            "judge": "unsupported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "MLB told Congress it's been losing money since the pandemic onset",
+                            "cites": [
+                                "328"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "MLB defends salary cap push",
+                            "cites": [
+                                "359",
+                                "328"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "stec92c234e5341d3d",
+                    "title": "Trump administration says the U.S. and China have agreed to extend their trade truce for 6 months",
+                    "sources": 8,
+                    "method": "model",
+                    "expectDispute": true,
+                    "ms": 22793,
+                    "neurons": 185.8,
+                    "rawCites": {
+                        "seen": 70,
+                        "valid": 70
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [
+                        "Expiration date of the extension"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "The US and China agreed to extend their trade truce",
+                            "cites": [
+                                "334",
+                                "353",
+                                "105",
+                                "159",
+                                "2",
+                                "230",
+                                "445",
+                                "474"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The extension will last for 6 months",
+                            "cites": [
+                                "334",
+                                "353",
+                                "105",
+                                "159",
+                                "2",
+                                "230",
+                                "445",
+                                "474"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The truce keeps tariff rates low and eases export restrictions",
+                            "cites": [
+                                "105",
+                                "474"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The extension is set to expire in July 2027",
+                            "cites": [
+                                "353",
+                                "159",
+                                "230"
+                            ],
+                            "judge": "supported",
+                            "lexical": "unsupported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The move comes amid tensions over US chip restrictions",
+                            "cites": [
+                                "2",
+                                "445"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The US and China agreed to extend their trade truce",
+                            "cites": [
+                                "334",
+                                "353",
+                                "105",
+                                "159",
+                                "2",
+                                "230",
+                                "445",
+                                "474"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The extension will last for 6 months",
+                            "cites": [
+                                "334",
+                                "353",
+                                "105",
+                                "159",
+                                "2",
+                                "230",
+                                "445",
+                                "474"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The truce keeps tariff rates low",
+                            "cites": [
+                                "105",
+                                "474"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The US and China have a trade truce",
+                            "cites": [
+                                "334",
+                                "353",
+                                "105",
+                                "159",
+                                "2",
+                                "230",
+                                "445",
+                                "474"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st2d6dea50fac3be1c",
+                    "title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+                    "sources": 4,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 13484,
+                    "neurons": 121.3,
+                    "rawCites": {
+                        "seen": 33,
+                        "valid": 33
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [
+                        "Truce description"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "A ceasefire between Russia and Ukraine has begun.",
+                            "cites": [
+                                "210",
+                                "253",
+                                "459",
+                                "464"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Both sides warned they would respond to violations.",
+                            "cites": [
+                                "253"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The truce brings a brief pause in fighting.",
+                            "cites": [
+                                "210",
+                                "459",
+                                "464"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "A US official called the truce a step towards peace.",
+                            "cites": [
+                                "464"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "A ceasefire between Russia and Ukraine has begun.",
+                            "cites": [
+                                "210",
+                                "253",
+                                "459",
+                                "464"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The truce is for Christmas.",
+                            "cites": [
+                                "210",
+                                "253",
+                                "459",
+                                "464"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Fighting has paused.",
+                            "cites": [
+                                "210",
+                                "459",
+                                "464"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Both sides are involved in the truce.",
+                            "cites": [
+                                "210",
+                                "253",
+                                "459",
+                                "464"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st960ddd0f931bcd73",
+                    "title": "AP source: Homeland Security has fired an ICE officer who fatally shot a man in Maine",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 8585,
+                    "neurons": 77.4,
+                    "rawCites": {
+                        "seen": 16,
+                        "valid": 16
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 2,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "An ICE officer was fired",
+                            "cites": [
+                                "363",
+                                "457"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The officer fatally shot a man",
+                            "cites": [
+                                "363",
+                                "457"
+                            ],
+                            "judge": "partial",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The shooting occurred in Maine",
+                            "cites": [
+                                "363",
+                                "457"
+                            ],
+                            "judge": "supported",
+                            "lexical": "unsupported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "ICE officer fired",
+                            "cites": [
+                                "363",
+                                "457"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Fatal shooting in Maine",
+                            "cites": [
+                                "363",
+                                "457"
+                            ],
+                            "judge": "partial",
+                            "lexical": "unsupported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st6a91d5f99c5ed5db",
+                    "title": "Serbia’s ex-central bank chief Dejan Soskic asked to form next government",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 7313,
+                    "neurons": 66.6,
+                    "rawCites": {
+                        "seen": 8,
+                        "valid": 8
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 1,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Dejan Soskic is an economics professor",
+                            "cites": [
+                                "212"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "He was Serbia's central bank chief",
+                            "cites": [
+                                "212",
+                                "456"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Student movement named him PM designate",
+                            "cites": [
+                                "456"
+                            ],
+                            "judge": "partial",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Dejan Soskic was Serbia's central bank chief",
+                            "cites": [
+                                "212",
+                                "456"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                },
+                {
+                    "id": "st0ec34b196c3a99b1",
+                    "title": "Singapore bus driver shot dead by police after dramatic expressway chase",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 9480,
+                    "neurons": 91.4,
+                    "rawCites": {
+                        "seen": 20,
+                        "valid": 20
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "A bus driver was shot dead by police after a chase.",
+                            "cites": [
+                                "467",
+                                "449"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The driver damaged 45 vehicles.",
+                            "cites": [
+                                "467",
+                                "449"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "21 people were treated for non-life threatening injuries.",
+                            "cites": [
+                                "467",
+                                "449"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The driver exhibited signs of altered state of mind.",
+                            "cites": [
+                                "449"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The driver had a history of mental illness.",
+                            "cites": [
+                                "449"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "A bus driver was shot dead by police after a chase.",
+                            "cites": [
+                                "467",
+                                "449"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The driver damaged 45 vehicles.",
+                            "cites": [
+                                "467",
+                                "449"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "21 people were treated for non-life threatening injuries.",
+                            "cites": [
+                                "467",
+                                "449"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The incident occurred in Singapore.",
+                            "cites": [
+                                "467",
+                                "449"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        }
+                    ]
+                },
+                {
+                    "id": "st618a5c27ffc5125b",
+                    "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": true,
+                    "ms": 10818,
+                    "neurons": 87.3,
+                    "rawCites": {
+                        "seen": 19,
+                        "valid": 19
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 4,
+                    "disputed": [
+                        "Number of miners trapped"
+                    ],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Floods trap Bolivian miners",
+                            "cites": [
+                                "173",
+                                "71"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Paraguay declares disaster",
+                            "cites": [
+                                "71"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "El Niño causes floods",
+                            "cites": [
+                                "173",
+                                "71"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Floods in South America",
+                            "cites": [
+                                "173",
+                                "71"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "El Niño causes floods",
+                            "cites": [
+                                "173",
+                                "71"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Bolivian miners trapped",
+                            "cites": [
+                                "173",
+                                "71"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "Paraguay affected",
+                            "cites": [
+                                "173",
+                                "71"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        }
+                    ]
+                },
+                {
+                    "id": "st26bc6ca5d25eb6ed",
+                    "title": "Why are Democrats calling out Trump’s $25m Red Cross building deal?",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 10080,
+                    "neurons": 81.5,
+                    "rawCites": {
+                        "seen": 12,
+                        "valid": 12
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 1,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Trump's administration sold a historic property near the White House",
+                            "cites": [
+                                "13"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The sale price was $25m",
+                            "cites": [
+                                "13",
+                                "167"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Critics say the price is a fraction of the site's value",
+                            "cites": [
+                                "13"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The buyer is a private foundation",
+                            "cites": [
+                                "167"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The property was the American Red Cross's historic headquarters",
+                            "cites": [
+                                "167"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The sale price was $25m",
+                            "cites": [
+                                "13",
+                                "167"
+                            ],
+                            "judge": "supported",
+                            "lexical": "partial"
+                        }
+                    ]
+                },
+                {
+                    "id": "st77e3a1de1a2db24f",
+                    "title": "Spain's El Gordo lottery awards €2.9 billion",
+                    "sources": 2,
+                    "method": "model",
+                    "expectDispute": false,
+                    "ms": 7577,
+                    "neurons": 78.1,
+                    "rawCites": {
+                        "seen": 10,
+                        "valid": 10
+                    },
+                    "cleaning": {
+                        "moved": 0,
+                        "promoted": 0
+                    },
+                    "shared": 1,
+                    "disputed": [],
+                    "claims": [
+                        {
+                            "kind": "brief",
+                            "text": "Spain's El Gordo lottery handed out nearly €2.9 billion in prizes",
+                            "cites": [
+                                "220",
+                                "249"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "The lottery is a cherished festive tradition",
+                            "cites": [
+                                "220"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "One town of 34,000 residents won an unprecedented share",
+                            "cites": [
+                                "249"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "brief",
+                            "text": "Spaniards spent around €75 per person on tickets",
+                            "cites": [
+                                "249"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        },
+                        {
+                            "kind": "shared",
+                            "text": "The El Gordo lottery awarded €2.9 billion",
+                            "cites": [
+                                "220",
+                                "249"
+                            ],
+                            "judge": "supported",
+                            "lexical": "supported"
+                        }
+                    ]
+                }
+            ],
+            "controls": [
+                {
+                    "expect": "supported",
+                    "text": "Russian missiles slam Ukraine before Christmas ceasefire",
+                    "cites": [
+                        "317"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Vampire novelist accused of inspiring woman's murder is arrested",
+                    "cites": [
+                        "87"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "SpaceX says it slowed Starlink in Ukraine over ‘unauthorized drone use’",
+                    "cites": [
+                        "156"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Kenya: Ebola outbreak over, says Health Ministry",
+                    "cites": [
+                        "86"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Eisenkot Strikes a New Tone to Reset Israel’s Relationship With the U.S.",
+                    "cites": [
+                        "263"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "A supermoon will light up the night sky on Christmas Eve – here’s the best time to view it in Australia",
+                    "cites": [
+                        "387"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Hollywood legends remember Clint Eastwood",
+                    "cites": [
+                        "321"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Three people killed after warehouse under construction in Texas collapses",
+                    "cites": [
+                        "217"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Trump signs $1.4 trillion farm bill into law",
+                    "cites": [
+                        "448"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "MLB says it has lost money 7 straight seasons in letter to Congress defending salary cap push",
+                    "cites": [
+                        "360"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Peru landslide death toll jumps as rescue efforts continue",
+                    "cites": [
+                        "443"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Trump says U.S., China agreed to 6-month extension of trade truce",
+                    "cites": [
+                        "179"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Cross-country storm threatens holiday travel with snow, heavy rain",
+                    "cites": [
+                        "314"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+                    "cites": [
+                        "181"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Ousted Bangladesh PM Sheikh Hasina plans to return home on Saturday, her aide says",
+                    "cites": [
+                        "96"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "AP source: Homeland Security has fired an ICE officer who fatally shot a man in Maine",
+                    "cites": [
+                        "216"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "US judge halts Trump administration’s bid to expel Somali refugees",
+                    "cites": [
+                        "157"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Serbia's Student List nominates economics professor as prime minister",
+                    "cites": [
+                        "358"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Protests Bring Beirut to Near Standstill as Hezbollah Supporters Escalate Government Standoff",
+                    "cites": [
+                        "265"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Singapore bus driver shot dead by police after dramatic expressway chase",
+                    "cites": [
+                        "213"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "UK Calls for Release of Jimmy Lai, the Hong Kong Pro-Democracy Media Tycoon",
+                    "cites": [
+                        "276"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Record El Nino unleashes deadly South American floods ahead of holidays",
+                    "cites": [
+                        "254"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                },
+                {
+                    "expect": "supported",
+                    "text": "Catherine Pollard becomes first woman to lead UN on interim basis",
+                    "cites": [
+                        "158"
+                    ],
+                    "judge": "supported",
+                    "lexical": "supported"
+                },
+                {
+                    "expect": "unsupported",
+                    "text": "Trump confirms deal to sell historic property near White House to his library foundation",
+                    "cites": [
+                        "232"
+                    ],
+                    "judge": "unsupported",
+                    "lexical": "unsupported"
+                }
+            ]
+        }
+    }
+}
