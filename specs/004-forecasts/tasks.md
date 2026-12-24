@@ -11,4 +11,5 @@
 - [x] Client: What's coming strip, forecast page, track record page (/awwwards, impeccable)
 - [x] Disclaimer component on every forecast view
 ## Phase 2–4
+- [x] Is X affected? server + worker (POST /api/news/affected)
 - [ ] See plan.md

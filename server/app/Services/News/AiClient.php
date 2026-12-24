@@ -151,6 +151,44 @@ class AiClient
                 : null;
     }
 
+    public function affected(string $subject, array $articles): ?array
+    {
+        if (!$this->enabled()) {
+            return null;
+        }
+
+        try {
+            $response = Http::withToken(config('novum.ai_secret'))
+                ->withUserAgent(config('novum.user_agent'))
+                ->acceptJson()
+                ->asJson()
+                ->timeout(config('novum.ai_timeout', 45))
+                ->connectTimeout(10)
+                ->post(rtrim(config('novum.ai_url'), '/') . '/affected', [
+                    'subject' => $subject,
+                    'articles' => array_values(array_map(fn ($article) => [
+                        'id' => (string) $article['id'],
+                        'outlet' => $article['outlet'],
+                        'title' => $article['title'],
+                        'description' => $article['description'],
+                        'publishedAt' => $article['publishedAt'],
+                    ], $articles)),
+                ]);
+        } catch (Throwable $e) {
+            Log::warning('novum:affected request failed', ['error' => $e->getMessage()]);
+            return null;
+        }
+
+        if (!$response->successful()) {
+            Log::warning('novum:affected request failed', ['status' => $response->status()]);
+            return null;
+        }
+
+        $decoded = json_decode($response->body(), true);
+
+        return is_array($decoded) ? $decoded : null;
+    }
+
     /**
      * Ask the endpoint's judge to label claims against only the sources they cite.
      * Returns the decoded response (['results' => [...], 'meta' => [...]]), or null on any failure.
