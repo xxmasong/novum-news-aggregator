@@ -12,4 +12,5 @@
 - [x] Disclaimer component on every forecast view
 ## Phase 2–4
 - [x] Is X affected? server + worker (POST /api/news/affected)
+- [x] Is X affected? screen (/affected)
 - [ ] See plan.md

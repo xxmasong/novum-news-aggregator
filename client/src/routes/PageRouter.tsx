@@ -31,6 +31,10 @@ const AskPage = configuredAsyncComponentLoader(
   () => import('@/components/pages/AskPage'),
   { fallback: <SearchTemplate><></></SearchTemplate> }
 );
+const AffectedPage = configuredAsyncComponentLoader(
+  () => import('@/components/pages/AffectedPage'),
+  { fallback: <SearchTemplate><></></SearchTemplate> }
+);
 const SettingPage = configuredAsyncComponentLoader(
   () => import('@/components/pages/SettingPage'), 
   { fallback: <SettingTemplate /> }
@@ -78,6 +82,7 @@ function PageRouter() {
       <Route path="/record" component={RecordPage} exact />
       <Route path="/search" component={SearchPage} />
       <Route path="/ask" component={AskPage} exact />
+      <Route path="/affected" component={AffectedPage} exact />
       <Route path={`/search/*`} render={() => <Redirect to="/search" />}/>
       <Route path="/saved" component={SavedPage} exact />
       <Route path="/status" component={StatusPage} exact />
