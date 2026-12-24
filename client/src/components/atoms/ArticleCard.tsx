@@ -13,17 +13,25 @@ import { cardDate } from '@/utils/date';
 import { agreementCounts, storyDek, storyPath } from '@/lib/stories';
 import { categoryLabel } from '@/lib/labels';
 import useNews from '@/hooks/useNews';
+import useReader from '@/hooks/useReader';
+import useOnlineStatus from '@/hooks/useOnlineStatus';
+import SaveButton from './SaveButton';
 
 export type ArticleCardProps = {
   story: StoryView;
   /** The front-page lead: bigger headline, image beside the text. */
   lead?: boolean;
-  /** Greyed out while offline when the story was not saved. */
+  /** Greyed out; by default while offline when the story was not saved. */
   unavailable?: boolean;
+  /** "Why you're seeing this", on personalized feeds. */
+  reason?: string | null;
 };
 
-function ArticleCard({ story, lead, unavailable }: ArticleCardProps) {
+function ArticleCard({ story, lead, unavailable, reason }: ArticleCardProps) {
   const { openStory } = useNews();
+  const { isSaved } = useReader();
+  const online = useOnlineStatus();
+  const greyed = unavailable ?? (!online && !isSaved(story.id));
   const to = storyPath(story);
   const dek = storyDek(story);
   const counts = agreementCounts(story);
@@ -33,7 +41,7 @@ function ArticleCard({ story, lead, unavailable }: ArticleCardProps) {
   const image = story.image && story.image !== broken ? story.image : null;
 
   return (
-    <Block lead={!!lead} unavailable={!!unavailable} textOnly={!image}>
+    <Block lead={!!lead} unavailable={greyed} textOnly={!image}>
       {image && (
         <Link to={to} onClick={onOpen} aria-label={story.title} tabIndex={-1} className="art">
           <RatioImage
@@ -46,12 +54,16 @@ function ArticleCard({ story, lead, unavailable }: ArticleCardProps) {
         </Link>
       )}
       <div className="body">
-        <div className="kick">
-          {lead && <em>Lead story</em>}
-          <span className={lead ? '' : 'cat'}>{categoryLabel(story.category)}</span>
-          {story.updatedAt && <span>{cardDate(story.updatedAt)}</span>}
-          {unavailable && <span className="offline">Not saved offline</span>}
+        <div className="top">
+          <div className="kick">
+            {lead && <em>Lead story</em>}
+            <span className={lead ? '' : 'cat'}>{categoryLabel(story.category)}</span>
+            {story.updatedAt && <span>{cardDate(story.updatedAt)}</span>}
+            {greyed && <span className="offline">Not saved for offline</span>}
+          </div>
+          <SaveButton story={story} className="save" />
         </div>
+        {reason && <p className="why">{reason}</p>}
         <Title>
           <Link to={to} onClick={onOpen}>
             {story.title}
@@ -111,6 +123,22 @@ const Block = styled.article<BlockProps>`
     display: grid;
     gap: 10px;
     align-content: start;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: -10px -10px -10px 0;
+  }
+  .top .save {
+    margin-left: auto;
+  }
+  .why {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: ${themedPalette.cite};
   }
   .kick {
     font-size: 13px;

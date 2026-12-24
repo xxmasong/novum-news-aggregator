@@ -10,6 +10,9 @@ import { themedPalette } from '@/styles/themes';
 import media from '@/styles/media';
 import { StoryView } from '@/types/story';
 import useNews from '@/hooks/useNews';
+import useReader from '@/hooks/useReader';
+import useOnlineStatus from '@/hooks/useOnlineStatus';
+import SaveButton from './SaveButton';
 import { cardDate } from '@/utils/date';
 import { agreementCounts, storyDek, storyPath } from '@/lib/stories';
 import { categoryLabel } from '@/lib/labels';
@@ -26,13 +29,20 @@ const FlatArticleCard = ({ story, showAgreement }: ArticleCardProps) => {
   const dek = storyDek(story);
   const counts = showAgreement ? agreementCounts(story) : null;
   const onOpen = useCallback(() => openStory(story), [openStory, story]);
+  const { isSaved } = useReader();
+  const online = useOnlineStatus();
+  const greyed = !online && !isSaved(story.id);
 
   return (
-    <ArticleCardBlock hasImage={!!story.image}>
+    <ArticleCardBlock hasImage={!!story.image} className={greyed ? 'greyed' : ''}>
       <div className="text">
-        <div className="kick">
-          <em>{categoryLabel(story.category)}</em>
-          {story.updatedAt && <span>{cardDate(story.updatedAt)}</span>}
+        <div className="top">
+          <div className="kick">
+            <em>{categoryLabel(story.category)}</em>
+            {story.updatedAt && <span>{cardDate(story.updatedAt)}</span>}
+            {greyed && <span className="offline">Not saved for offline</span>}
+          </div>
+          <SaveButton story={story} />
         </div>
         <h3>
           <Link to={to} onClick={onOpen}>
@@ -85,6 +95,21 @@ const ArticleCardBlock = styled.article<{ hasImage: boolean }>`
   border-bottom: 1px solid ${themedPalette.line};
   .text {
     min-width: 0;
+  }
+  transition: opacity 0.3s var(--ease), filter 0.3s var(--ease);
+  &.greyed {
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: -10px -10px -6px 0;
+  }
+  .offline {
+    color: ${themedPalette.partial};
   }
   .kick {
     font-size: 13px;

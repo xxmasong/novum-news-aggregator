@@ -9,6 +9,7 @@ import ThemeProvider from '@/providers/ThemeProvider';
 import configuredAsyncComponentLoader from '@/utils/loader';
 import NewsContextProvider from "./providers/NewsContextProvider";
 import OptionsContextProvider from "./providers/OptionsContextProvider";
+import ReaderContextProvider from "./providers/ReaderContextProvider";
 
 const Layout = configuredAsyncComponentLoader(
   () => import('@/components/templates/Layout')
@@ -25,7 +26,9 @@ function App() {
         <AuthContextProvider>
           <NewsContextProvider>
             <OptionsContextProvider>
-              <Layout />
+              <ReaderContextProvider>
+                <Layout />
+              </ReaderContextProvider>
             </OptionsContextProvider>
           </NewsContextProvider>
         </AuthContextProvider>

@@ -409,6 +409,13 @@ async function handle(req, res) {
     return redirect(res, '/', { 'set-cookie': sessionCookie(req, '', 0) });
   }
 
+  // Public status: the JSON from the app, and a plain page for visitors who
+  // are not signed in (signed-in visitors get the app's own /status page).
+  if (!session && (req.method === 'GET' || req.method === 'HEAD')) {
+    if (path === '/api/news/status' && UPSTREAM) return proxy(req, res, { name: '' });
+    if (path === '/status' && (await serveFile(res, PUBLIC_DIR, 'status.html'))) return;
+  }
+
   if (!session) {
     if (path === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
       if (await serveFile(res, PUBLIC_DIR, 'landing.html')) return;
