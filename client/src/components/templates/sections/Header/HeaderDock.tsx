@@ -10,6 +10,7 @@ import media from '@/styles/media';
 import HeaderLogo from './HeaderLogo';
 import HeaderTab from './HeaderTab';
 import HeaderSearchButton from './HeaderSearchButton';
+import HeaderAskButton from './HeaderAskButton';
 import HeaderThemeButton from './HeaderThemeButton';
 import HeaderUserIcon from './HeaderUserIcon';
 import HeaderUserMenu from './HeaderUserMenu';
@@ -48,6 +49,7 @@ function HeaderDock() {
       <HeaderLogo />
       <HeaderTab />
       <Right>
+        <HeaderAskButton />
         <HeaderSearchButton />
         {themeReady && <HeaderThemeButton />}
         {isAccount !== "" && (
