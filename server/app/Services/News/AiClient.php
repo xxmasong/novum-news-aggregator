@@ -112,6 +112,46 @@ class AiClient
     }
 
     /**
+     * Settle a forecast against later articles. Returns the decoded response, or null on failure.
+     */
+    public function resolve(array $forecast, array $articles): ?array
+    {
+        if (!$this->enabled()) {
+            return null;
+        }
+
+        try {
+            $response = Http::withToken(config('novum.ai_secret'))
+                ->withUserAgent(config('novum.user_agent'))
+                ->acceptJson()
+                ->asJson()
+                ->timeout(config('novum.ai_timeout', 45))
+                ->connectTimeout(10)
+                ->post(rtrim(config('novum.ai_url'), '/') . '/resolve', [
+                    'forecast' => $forecast,
+                    'articles' => array_values($articles),
+                ]);
+        } catch (Throwable $e) {
+            Log::warning('novum:resolve request failed', ['error' => $e->getMessage()]);
+            return null;
+        }
+
+        if (!$response->successful()) {
+            Log::warning('novum:resolve request failed', ['status' => $response->status()]);
+            return null;
+        }
+
+        $decoded = json_decode($response->body(), true);
+
+        return is_array($decoded)
+            && is_string($decoded['outcome'] ?? null)
+            && is_array($decoded['cites'] ?? null)
+            && is_string($decoded['note'] ?? null)
+                ? $decoded
+                : null;
+    }
+
+    /**
      * Ask the endpoint's judge to label claims against only the sources they cite.
      * Returns the decoded response (['results' => [...], 'meta' => [...]]), or null on any failure.
      *
