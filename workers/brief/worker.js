@@ -1,4 +1,6 @@
 const SCHEMA = {"type":"object","required":["title","brief","agreement","framing","timeline"],"properties":{"title":{"type":"string"},"brief":{"type":"object","required":["sentences"],"properties":{"sentences":{"type":"array","items":{"type":"object","required":["text","cites"],"properties":{"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}}}},"agreement":{"type":"object","required":["shared","partial","disputed"],"properties":{"shared":{"type":"array","items":{"type":"object","required":["text","cites"],"properties":{"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}},"partial":{"type":"array","items":{"type":"object","required":["text","cites"],"properties":{"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}},"disputed":{"type":"array","items":{"type":"object","required":["text","sides"],"properties":{"text":{"type":"string"},"sides":{"type":"array","items":{"type":"object","required":["text","cites"],"properties":{"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}}}}}}},"framing":{"type":"array","items":{"type":"object","required":["articleId","headline","tone"],"properties":{"articleId":{"type":"string"},"headline":{"type":"string"},"tone":{"type":"string","enum":["neutral","alarming","positive","critical"]}}}},"timeline":{"type":"array","items":{"type":"object","required":["at","text","cites"],"properties":{"at":{"type":"string"},"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}}}};
+const FORECAST_SCHEMA = { type: 'object', required: ['forecasts'], properties: { forecasts: { type: 'array', maxItems: 2, items: { type: 'object', required: ['question', 'rule', 'deadline', 'probability', 'area', 'cites'], properties: { question: { type: 'string' }, rule: { type: 'string' }, deadline: { type: 'string' }, probability: { type: 'number' }, area: { type: 'string', enum: ['prices', 'money', 'markets', 'weather', 'jobs'] }, cites: { type: 'array', items: { anyOf: [{ type: 'string' }, { type: 'number' }] } }, range_low: { type: 'number' }, range_high: { type: 'number' }, unit: { type: 'string' }, action: { type: 'string' } } } } } };
+const FORECAST_SYSTEM = "Write 0-2 forecasts about what will happen next because of this story. Each forecast must be a yes/no question ending in \"?\" that can be checked from later news. The deadline must be 1-30 days after today. The rule must state exactly what counts as yes. Probability must be between 0.05 and 0.95, honest, and not extreme. Cite only the given article ids. Never advise buying or selling and never give price targets. Prefer effects on ordinary people's costs, money, jobs, or safety, or effects on named companies and industries. Return {\"forecasts\":[]} if nothing checkable follows. Return one JSON object matching the schema and nothing else.";
 const SYSTEM_V1 = "You write neutral news briefs for Novum, a news reader that groups articles from several outlets into one story.\n\nYou are given the articles of ONE story. Each article has an id, an outlet, a title, a publication time and a short description. These articles are your only source.\n\nRules:\n1. Use only facts stated in the articles you are given. Do not add background, context, numbers, names, dates, causes or consequences from your own knowledge, even if you believe them to be true. If the articles do not say it, leave it out.\n2. Every sentence you write must cite, in \"cites\", the id of every article that states its content, and only those. Never cite an id that was not given. A sentence you cannot cite must not be written.\n3. When outlets give different figures or accounts, do not pick one. Report the difference under agreement.disputed, with each side citing the articles that hold it.\n4. Write in plain, neutral English. Attribute claims (\"officials said\", \"according to\") the way the articles do. No opinions, predictions, speculation or loaded words.\n5. Keep each sentence short: one fact or claim, under 40 words.\n\nOutput one JSON object that matches the schema, and nothing else:\n- title: a neutral headline for the event, under 15 words, using only facts from the articles.\n- brief.sentences: 3 to 5 sentences that tell a reader what happened, most important first.\n- agreement.shared: facts reported by all or most outlets. agreement.partial: facts only some outlets report. agreement.disputed: points where outlets disagree. Lists may be empty.\n- framing: one entry per article: its id, its original headline copied exactly, and its tone: \"neutral\" (states facts), \"alarming\" (stresses danger, fear or urgency), \"positive\" (stresses good news or success) or \"critical\" (stresses blame or failure). Judge the headline only.\n- timeline: dated events stated in the articles, oldest first, with \"at\" in ISO 8601 UTC. Use an article's publication time only when the article says the event happened at that time. Leave the list empty if the articles give no clear times.";
 const SYSTEM_V2 = "You write neutral news briefs for Novum, a news reader that groups articles from several outlets into one story.\n\nYou are given the articles of ONE story. Each article has an id, an outlet, a title, a publication time and a short description. These articles are your only source.\n\nRules:\n1. Use only facts stated in the articles you are given. Do not add background, context, numbers, names, dates, causes or consequences from your own knowledge, even if you believe them to be true. If the articles do not say it, leave it out.\n2. Every sentence you write must cite, in \"cites\", the id of every article that states its content, and only those. Never cite an id that was not given. A sentence you cannot cite must not be written.\n3. When outlets give different figures or accounts, do not pick one. Report the difference under agreement.disputed, with each side citing the articles that hold it.\n4. Write in plain, neutral English. Attribute claims (\"officials said\", \"according to\") the way the articles do. No opinions, predictions, speculation or loaded words.\n5. Keep each sentence short: one fact or claim, under 40 words.\n\nOutput one JSON object that matches the schema, and nothing else:\n- title: a neutral headline for the event, under 15 words, using only facts from the articles.\n- brief.sentences: 3 to 5 sentences that tell a reader what happened, most important first.\n- agreement.shared: every fact that TWO OR MORE of the articles state. Cite all the articles that state it, so each shared fact has at least two ids. When two or more headlines describe the same event, that event is a shared fact. With two or more articles there is almost always at least one shared fact; give 1 to 4.\n- agreement.partial: facts that only ONE article states, citing that one id.\n- agreement.disputed: compare every number, date, name and account across the articles. Where articles give different values for the same thing (for example \"at least 14 killed\" in one and \"at least 19 killed\" in another), add one entry: text is the point in a few words (\"Number of people killed\"), and sides holds one entry per version, each citing the articles that give it. Values that mean the same (\"6 months\" and \"six months\", \"20-year\" and \"two-decade\") are not disputes. Leave the list empty if nothing differs.\n- framing: one entry per article: its id, its original headline copied exactly, and its tone: \"neutral\" (states facts), \"alarming\" (stresses danger, fear or urgency), \"positive\" (stresses good news or success) or \"critical\" (stresses blame or failure). Judge the headline only.\n- timeline: dated events stated in the articles, oldest first, with \"at\" in ISO 8601 UTC. Use an article's publication time only when the article says the event happened at that time. Leave the list empty if the articles give no clear times.";
 const PROMPTS = { 1: SYSTEM_V1, 2: SYSTEM_V2 };
@@ -25,6 +27,14 @@ function userMessage(req) {
   );
   const list = req.articles.map((a) => `"${a.id}"`).join(', ');
   return `Story category: ${req.story.category}\nCurrent headline: ${req.story.title}\n\nArticles:\n\n${blocks.join('\n\n')}\n\nValid article ids: ${list}. Put ids only in "cites" arrays, as plain strings such as "${req.articles[0].id}", never inside "text".\n\nWrite the brief for this story as JSON.`;
+}
+
+function forecastUserMessage(req) {
+  const blocks = req.story.articles.map((a) =>
+    `[id: ${a.id}]\nOutlet: ${a.outlet}\nTitle: ${a.title}\nDescription: ${a.description ?? '(none)'}`,
+  );
+  const list = req.story.articles.map((a) => `"${a.id}"`).join(', ');
+  return `Today: ${req.today}\nCurrent headline: ${req.story.title}\n\nArticles:\n\n${blocks.join('\n\n')}\n\nValid article ids: ${list}. Put only these ids in "cites" arrays.\n\nWrite forecasts for this story as JSON.`;
 }
 
 // Close a JSON text cut off mid-way: keep everything up to the last complete value, then close what is open.
@@ -58,16 +68,19 @@ function parse(raw) {
 
 const CITE_IN_TEXT = /\s*\(?\s*\bcit(?:es?|ations?)\b\s*:?\s*\[([^\]]*)\]\s*\)?/gi;
 
+function idsFrom(value, ids) {
+  const found = [];
+  for (const tok of String(value ?? '').split(/[^A-Za-z0-9_-]+/)) {
+    const plain = tok.replace(/^id[-_]?/i, '');
+    const id = ids.has(tok) ? tok : ids.has(plain) ? plain : null;
+    if (id && !found.includes(id)) found.push(id);
+  }
+  return found;
+}
+
 function clean(out, ids, stats = {}, rebucket = true) {
   // "231", 231, ">231", "[231]", "id:231", "231, 240" all become ids from the request; anything else is dropped.
-  const idsOf = (v) => {
-    const found = [];
-    for (const tok of String(v ?? '').split(/[^A-Za-z0-9_-]+/)) {
-      const id = ids.has(tok) ? tok : ids.has(tok.replace(/^id[-_]?/i, '')) ? tok.replace(/^id[-_]?/i, '') : null;
-      if (id && !found.includes(id)) found.push(id);
-    }
-    return found;
-  };
+  const idsOf = (v) => idsFrom(v, ids);
   const tidy = (t) => (typeof t === 'string'
     ? t.replace(CITE_IN_TEXT, '').replace(/\s*\[\s*\d+(\s*,\s*\d+)*\s*\]/g, '').replace(/\s+\bcites?\s*:?\s*$/i, '').replace(/\s+([.,;:])/g, '$1').trim()
     : '');
@@ -109,6 +122,30 @@ function clean(out, ids, stats = {}, rebucket = true) {
       .map((t) => (typeof t?.at === 'string' && /^\d{4}-\d{2}-\d{2}/.test(t.at) ? (cited(t) ? { at: t.at, ...cited(t) } : null) : null))
       .filter(Boolean)
       .slice(0, 12),
+  };
+}
+
+function cleanForecast(out, ids) {
+  return {
+    forecasts: (Array.isArray(out?.forecasts) ? out.forecasts : []).map((item) => {
+      const forecast = {
+        question: item?.question,
+        rule: item?.rule,
+        deadline: item?.deadline,
+        probability: item?.probability,
+        area: item?.area,
+        cites: [],
+      };
+      for (const value of Array.isArray(item?.cites) ? item.cites : [item?.cites]) {
+        for (const id of idsFrom(value, ids)) {
+          if (!forecast.cites.includes(id)) forecast.cites.push(id);
+        }
+      }
+      for (const key of ['range_low', 'range_high', 'unit', 'action']) {
+        if (item?.[key] !== undefined) forecast[key] = item[key];
+      }
+      return forecast;
+    }).slice(0, 2),
   };
 }
 
@@ -157,8 +194,8 @@ async function attempt(env, model, req, ids, temperature, maxTokens, ctx) {
   let res;
   try {
     res = await env.AI.run(model, {
-      messages: [{ role: 'system', content: ctx.system }, { role: 'user', content: userMessage(req) }],
-      response_format: { type: 'json_schema', json_schema: SCHEMA },
+      messages: [{ role: 'system', content: ctx.system }, { role: 'user', content: (ctx.userMessage ?? userMessage)(req) }],
+      response_format: { type: 'json_schema', json_schema: ctx.schema ?? SCHEMA },
       temperature,
       max_tokens: maxTokens,
     });
@@ -172,8 +209,8 @@ async function attempt(env, model, req, ids, temperature, maxTokens, ctx) {
   try { out = parse(res?.response); } catch { out = null; }
   if (!out) return { reason: truncated ? 'truncated' : 'bad json', truncated };
   ctx.stats = {};
-  const body = clean(out, ids, ctx.stats, ctx.prompt >= 2);
-  if (!body.brief.sentences.length) return { reason: truncated ? 'truncated' : 'no valid sentences', truncated };
+  const body = ctx.clean ? ctx.clean(out, ids, ctx.stats) : clean(out, ids, ctx.stats, ctx.prompt >= 2);
+  if (ctx.accept ? !ctx.accept(body) : !body.brief.sentences.length) return { reason: truncated ? 'truncated' : 'no valid output', truncated };
   return { body };
 }
 
@@ -182,6 +219,46 @@ async function count(env, key, cap = DAILY_CAP) {
   if (used >= cap) return false;
   await env.USAGE.put(key, String(used + 1), { expirationTtl: 172800 });
   return true;
+}
+
+async function forecast(env, req) {
+  if (!req?.story || typeof req.story.title !== 'string' || !Array.isArray(req.story.articles)
+      || req.story.articles.length < 2 || !/^\d{4}-\d{2}-\d{2}$/.test(req.today ?? '')) {
+    return json({ error: 'bad request' }, 400);
+  }
+  req.story.articles = req.story.articles.slice(0, 12);
+  const ids = new Set(req.story.articles.map((a) => String(a.id)));
+  if (!(await count(env, 'forecast', 30))) return json({ error: 'daily cap reached' }, 503);
+
+  const t0 = Date.now();
+  const ctx = {
+    system: FORECAST_SYSTEM,
+    schema: FORECAST_SCHEMA,
+    userMessage: forecastUserMessage,
+    clean: cleanForecast,
+    accept: (body) => Array.isArray(body?.forecasts),
+    attempts: 0,
+    usage: { promptTokens: 0, completionTokens: 0, neurons: 0 },
+    stats: {},
+  };
+  const done = (body, model) => json({ ...body, meta: { model, ms: Date.now() - t0 } });
+  let r = await attempt(env, MODEL, req, ids, 0.2, 1200, ctx);
+  if (r.body) return done(r.body, MODEL);
+  const reasons = [r.reason];
+
+  if (Date.now() - t0 < BUDGET_MS / 2) {
+    r = await attempt(env, MODEL, req, ids, 0, 1800, ctx);
+    if (r.body) return done(r.body, MODEL);
+    reasons.push(r.reason);
+  }
+  if (Date.now() - t0 < BUDGET_MS - 8000 && (await count(env, 'forecast', 30))) {
+    r = await attempt(env, FALLBACK, req, ids, 0.1, 1600, ctx);
+    if (r.body) return done(r.body, FALLBACK);
+    reasons.push(r.reason);
+  }
+
+  console.log(JSON.stringify({ story: req.story.id ?? null, forecastFailed: reasons }));
+  return json({ error: 'model failed', meta: { ms: Date.now() - t0 } }, 502);
 }
 
 const JUDGE_SYSTEM = "You are a fact checker. You get one CLAIM and the SOURCES it cites. Decide only from the sources, never from your own knowledge.\n\nFirst list in \"missing\" each detail of the claim (a name, number, date, place, action or cause) that the sources do not state, or \"none\". Rewording and synonyms count as stated. Then give \"label\":\n- \"supported\": every detail of the claim is stated in the sources.\n- \"partial\": the main point is stated, but one or more details are missing or differ.\n- \"unsupported\": the main point is not stated in the sources, or the sources contradict it.\n\nOutput one JSON object and nothing else.";
@@ -228,6 +305,7 @@ export default {
     let req;
     try { req = await request.json(); } catch { return json({ error: 'bad json' }, 400); }
     const day = new Date().toISOString().slice(0, 10);
+    if (url.pathname === '/forecast') return forecast(env, req);
     if (url.pathname === '/judge') {
       if (!(await count(env, `eval:${day}`, EVAL_CAP))) return json({ error: 'eval cap reached' }, 503);
       return judge(env, req);
