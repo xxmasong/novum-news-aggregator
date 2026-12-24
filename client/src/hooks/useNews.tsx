@@ -1,7 +1,8 @@
 import { useCallback, useContext } from "react";
 import { NewsContext } from "@/providers/NewsContextProvider";
 import { NewsDataArticle } from "@/types/news";
-import { setNewsArticles, setNewsByCategory, setNewsReadArticle, setNextPage } from "@/store/news";
+import { setNewsArticles, setNewsByCategory, setNewsReadArticle, setNewsReadStory, setNextPage } from "@/store/news";
+import { StoryView } from "@/types/story";
 
 export default function useNews() {
   const [news, dispatch] = useContext(NewsContext);
@@ -24,6 +25,15 @@ export default function useNews() {
     }
   }, [dispatch]);
 
+  const openStory = useCallback((story: StoryView | null) => {
+    if (dispatch) {
+      dispatch(setNewsReadStory(story));
+      if (story?.feed?.[0]) {
+        dispatch({ type: setNewsReadArticle.type, payload: story.feed[0] });
+      }
+    }
+  }, [dispatch]);
+
   const keepNextPageKey = useCallback((page: string | null) => {
     if (dispatch) {
       dispatch(setNextPage(page));
@@ -35,10 +45,12 @@ export default function useNews() {
     articles: news?.articles,
     newsByCategory: news?.newsByCategory,
     article: news?.article,
+    story: news?.story,
     page: news?.nextPage,
     updateArticles,
     updateNewsByCategory,
     preFetchArticle,
+    openStory,
     keepNextPageKey,
   };
 }

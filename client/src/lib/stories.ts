@@ -8,6 +8,9 @@
 // story leads it. That is O(n^2) over a page, fine for the few dozen articles
 // a page holds.
 
+import type { NewsDataArticle } from '@/types/news';
+import type { StoryArticle as ApiArticle, Story as ApiStory, StoryView } from '@/types/story';
+
 export type StoryArticle = { title: string; link?: string | null; source_id: string };
 
 export type Story<T extends StoryArticle> = { lead: T; others: T[] };
@@ -56,3 +59,77 @@ export function groupStories<T extends StoryArticle>(articles: T[], threshold = 
   }
   return stories.map(({ lead, others }) => ({ lead, others }));
 }
+
+// ---- client story views ---------------------------------------------------
+// Turns article-endpoint results into the same story shape the stories
+// endpoint returns, so every card and page renders one model. Built stories
+// have no brief, agreement, framing or timeline: those come from the server.
+
+
+export const outletName = (id: string) =>
+  id ? id.charAt(0).toUpperCase() + id.slice(1) : '';
+
+const toApiArticle = (article: NewsDataArticle, index: number): ApiArticle => ({
+  id: `${article.source_id || 'source'}-${index}`,
+  title: article.title.trim(),
+  link: article.link || '',
+  outlet: outletName(article.source_id),
+  outletUrl: null,
+  publishedAt: article.pubDate,
+  description: article.description,
+  image: article.image_url,
+});
+
+export function storyFromArticles(group: NewsDataArticle[]): StoryView {
+  const [lead] = group;
+  return {
+    id: `feed:${lead.link || lead.title}`,
+    title: lead.title.trim(),
+    category: lead.category?.[0] || 'top',
+    image: group.find((a) => a.image_url)?.image_url || null,
+    updatedAt: lead.pubDate,
+    articles: group.map(toApiArticle),
+    brief: null,
+    agreement: null,
+    framing: [],
+    timeline: [],
+    origin: 'feed',
+    feed: group,
+  };
+}
+
+/** Article results to story views, grouped by event unless `group` is false. */
+export function storiesFromArticles(articles: NewsDataArticle[], group = true): StoryView[] {
+  const list = (articles || []).filter((a) => a && a.title);
+  const groups = group
+    ? groupStories(list).map(({ lead, others }) => [lead, ...others])
+    : list.map((a) => [a]);
+  return groups.map(storyFromArticles);
+}
+
+export const fromApi = (story: ApiStory): StoryView => ({ ...story, origin: 'api' });
+
+/** Where a story card leads: the story page, or the article page for built stories. */
+export const storyPath = (story: StoryView) =>
+  story.origin === 'api'
+    ? `/story/${encodeURIComponent(story.id)}`
+    : `/article/${encodeURI(story.title)}`;
+
+/** Text without markup; feed descriptions sometimes carry HTML. */
+export const plainText = (value: string | null | undefined) =>
+  (value || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+export const storyDek = (story: Pick<ApiStory, 'articles'>) =>
+  plainText(story.articles.find((a) => a.description)?.description);
+
+export const outletCount = (stories: Pick<ApiStory, 'articles'>[]) =>
+  new Set(stories.flatMap((s) => s.articles.map((a) => a.outlet))).size;
+
+export const agreementCounts = (story: Pick<ApiStory, 'agreement'>) =>
+  story.agreement
+    ? {
+        shared: story.agreement.shared.length,
+        partial: story.agreement.partial.length,
+        disputed: story.agreement.disputed.length,
+      }
+    : null;

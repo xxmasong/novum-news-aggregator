@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '.';
 import { NewsDataArticle, NewsDataSource } from '@/types/news';
+import { StoryView } from '@/types/story';
 
 export interface NewsState {
   sources: NewsDataSource[];
@@ -17,6 +18,7 @@ export interface NewsState {
     science: NewsDataArticle[];
   };
   article: NewsDataArticle | undefined | null;
+  story: StoryView | null;
   nextPage: string | null;
 }
 
@@ -35,6 +37,7 @@ export const initialNewsState: NewsState = {
     science: [],
   },
   article: undefined,
+  story: null,
   nextPage: null,
 };
 
@@ -55,6 +58,9 @@ const news = createSlice({
     setNewsReadArticle(state, action: PayloadAction<NewsDataArticle | undefined | null>) {
       state.article = action.payload;
     },
+    setNewsReadStory(state, action: PayloadAction<StoryView | null>) {
+      state.story = action.payload;
+    },
     setNextPage(state, action: PayloadAction<string | null>) {
       state.nextPage = action.payload;
     },
@@ -62,7 +68,7 @@ const news = createSlice({
 });
 
 export const { 
-    setNewsSources, setNewsArticles, setNewsByCategory, setNewsReadArticle, setNextPage 
+    setNewsSources, setNewsArticles, setNewsByCategory, setNewsReadArticle, setNewsReadStory, setNextPage 
   } = news.actions;
 export const newsSources = (state: RootState) => state.news.sources;
 export const newsArticles = (state: RootState) => state.news.articles;
