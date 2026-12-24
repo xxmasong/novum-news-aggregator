@@ -1,18 +1,36 @@
 import { ThemeOptions } from '@mui/material/styles';
 import { deepmerge } from '@mui/utils';
 import { Themes } from '@/enums/constants';
+import { fonts } from '@/styles/themes';
 
 const sharedTheme = {
   palette: {
     background: {
-      default: '#fafafa',
-      paper: '#fff',
+      default: '#F4F3EF',
+      paper: '#FDFDFB',
+    },
+  },
+  shape: {
+    borderRadius: 12,
+  },
+  typography: {
+    fontFamily: fonts.sans,
+    button: {
+      textTransform: 'none',
+      fontWeight: 600,
     },
   },
   components: {
     MuiButtonBase: {
       defaultProps: {
         disableRipple: true,
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          minHeight: 44,
+        },
       },
     },
     MuiDivider: {
@@ -36,11 +54,24 @@ const themes: Record<Themes, ThemeOptions> = {
     palette: {
       mode: 'light',
       background: {
-        default: '#fafafa',
-        paper: '#fff',
+        default: '#F4F3EF',
+        paper: '#FDFDFB',
       },
       primary: {
-        main: '#3f51b5',
+        main: '#1D47C9',
+      },
+      error: {
+        main: '#B8102B',
+      },
+      success: {
+        main: '#1D6B45',
+      },
+      warning: {
+        main: '#7A4B00',
+      },
+      text: {
+        primary: '#121416',
+        secondary: '#3D4249',
       },
     },
   }),
@@ -49,11 +80,24 @@ const themes: Record<Themes, ThemeOptions> = {
     palette: {
       mode: 'dark',
       background: {
-        default: '#111',
-        paper: '#171717',
+        default: '#0C0E11',
+        paper: '#14171B',
       },
       primary: {
-        main: '#333',
+        main: '#9DB6FF',
+      },
+      error: {
+        main: '#FF8595',
+      },
+      success: {
+        main: '#79D8A6',
+      },
+      warning: {
+        main: '#F2C46B',
+      },
+      text: {
+        primary: '#ECEEF0',
+        secondary: '#C3C8CE',
       },
     },
   }),

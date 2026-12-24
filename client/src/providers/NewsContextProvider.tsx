@@ -3,6 +3,7 @@ import { getBearerToken } from '@/services/ApiService';
 import { sources } from '@/services/NewsService';
 import news, { initialNewsState, NewsState, setNewsSources } from '@/store/news';
 import { NewsDataArticle } from '@/types/news';
+import { StoryView } from '@/types/story';
 import { PayloadAction } from '@reduxjs/toolkit';
 
 export const NewsContext = createContext<[ 
@@ -11,6 +12,7 @@ export const NewsContext = createContext<[
     | { category: string, articles: NewsDataArticle[] } 
     | NewsDataArticle[] 
     | NewsDataArticle 
+    | StoryView 
     | string 
     | null >
   > | null, 

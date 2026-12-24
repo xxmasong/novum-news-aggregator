@@ -1,4 +1,19 @@
 type ThemeVariables = {
+  bg: string;
+  paper: string;
+  ink: string;
+  ink2: string;
+  mute: string;
+  line: string;
+  soft: string;
+  cite: string;
+  cite_bg: string;
+  agree: string;
+  agree_bg: string;
+  partial: string;
+  partial_bg: string;
+  clash: string;
+  clash_bg: string;
   bg_page1: string;
   bg_page2: string;
   bg_element1: string;
@@ -52,37 +67,53 @@ type ThemedPalette = Record<VariableKey, string>;
 
 const themeVariableSets: Record<Theme, ThemeVariables> = {
   light: {
-    bg_page1: '#F8F9FA',
-    bg_page2: '#FFFFFF',
-    bg_element1: '#FFFFFF',
-    bg_element2: '#F8F9FA',
-    bg_element3: '#E9ECEF',
-    bg_element4: '#DEE2E6',
-    bg_element5: '#212529',
-    bg_element6: '#343A40',
-    bg_element7: '#FFFFFF',
-    bg_element8: '#FBFDFC',
-    bg_invert: '#1E1E1E',
-    bg_inline_code: '#E9ECEF',
-    bg_tag: '#F8F9FA',
+    bg: '#F4F3EF',
+    paper: '#FDFDFB',
+    ink: '#121416',
+    ink2: '#3D4249',
+    mute: '#585E66',
+    line: 'rgba(18,20,22,0.12)',
+    soft: '#EFEEE9',
+    cite: '#1D47C9',
+    cite_bg: '#E6ECFC',
+    agree: '#1D6B45',
+    agree_bg: '#E3F3EA',
+    partial: '#7A4B00',
+    partial_bg: '#FBF0D9',
+    clash: '#B8102B',
+    clash_bg: '#FBE7EA',
 
-    text1: '#212529',
-    text2: '#495057',
-    text3: '#868E96',
-    text4: '#CED4DA',
-    border1: '#343A40',
-    border2: '#ADB5BD',
-    border3: '#DEE2E6',
-    border4: '#F1F3F5',
-    primary1: '#12B886',
-    primary2: '#20C997',
-    destructive1: '#FF6B6B',
-    destructive2: '#FF8787',
-    button_text: '#FFFFFF',
+    bg_page1: '#F4F3EF',
+    bg_page2: '#FDFDFB',
+    bg_element1: '#FDFDFB',
+    bg_element2: '#EFEEE9',
+    bg_element3: '#E6E5DF',
+    bg_element4: '#DEDDD6',
+    bg_element5: '#121416',
+    bg_element6: '#3D4249',
+    bg_element7: '#FDFDFB',
+    bg_element8: '#FDFDFB',
+    bg_invert: '#121416',
+    bg_inline_code: '#EFEEE9',
+    bg_tag: '#EFEEE9',
 
-    slight_layer: 'rgba(0,0,0,0.05)',
-    opaque_layer: 'rgba(249,249,249,0.85)',
-    editor_footer: '#FFFFFF',
+    text1: '#121416',
+    text2: '#3D4249',
+    text3: '#585E66',
+    text4: '#8A9098',
+    border1: '#121416',
+    border2: 'rgba(18,20,22,0.28)',
+    border3: 'rgba(18,20,22,0.12)',
+    border4: 'rgba(18,20,22,0.12)',
+    primary1: '#1D47C9',
+    primary2: '#1D47C9',
+    destructive1: '#B8102B',
+    destructive2: '#9A0D24',
+    button_text: '#FDFDFB',
+
+    slight_layer: 'rgba(18,20,22,0.05)',
+    opaque_layer: 'rgba(244,243,239,0.85)',
+    editor_footer: '#FDFDFB',
 
     prism_bg: '#fbfcfd',
     prism_default_text: '#24292e',
@@ -100,36 +131,52 @@ const themeVariableSets: Record<Theme, ThemeVariables> = {
     prism_line_number: '#585c63',
   },
   dark: {
-    bg_page1: '#121212',
-    bg_page2: '#121212',
-    bg_element1: '#1E1E1E',
-    bg_element2: '#1E1E1E',
-    bg_element3: '#252525',
-    bg_element4: '#2E2E2E',
-    bg_element5: '#F1F3F5',
-    bg_element6: '#F8F9FA',
-    bg_element7: '#252525',
-    bg_element8: '#0c0c0c',
-    bg_invert: '#FFFFFF',
-    bg_inline_code: '#363636',
-    bg_tag: '#252525',
-    text1: '#ECECEC',
-    text2: '#D9D9D9',
-    text3: '#ACACAC',
-    text4: '#595959',
-    border1: '#E0E0E0',
-    border2: '#A0A0A0',
-    border3: '#4D4D4D',
-    border4: '#2A2A2A',
-    primary1: '#96F2D7',
-    primary2: '#63E6BE',
-    destructive1: '#FFC9C9',
-    destructive2: '#FFA8A8',
-    button_text: '#121212',
+    bg: '#0C0E11',
+    paper: '#14171B',
+    ink: '#ECEEF0',
+    ink2: '#C3C8CE',
+    mute: '#9AA1AA',
+    line: 'rgba(236,238,240,0.12)',
+    soft: '#1C2026',
+    cite: '#9DB6FF',
+    cite_bg: '#1D2740',
+    agree: '#79D8A6',
+    agree_bg: '#14301F',
+    partial: '#F2C46B',
+    partial_bg: '#33270F',
+    clash: '#FF8595',
+    clash_bg: '#3A1820',
 
-    slight_layer: 'rgba(255,255,255,0.1)',
-    opaque_layer: 'rgba(0, 0, 0, 0.85)',
-    editor_footer: '#2E2E2E',
+    bg_page1: '#0C0E11',
+    bg_page2: '#14171B',
+    bg_element1: '#14171B',
+    bg_element2: '#1C2026',
+    bg_element3: '#232830',
+    bg_element4: '#2A3039',
+    bg_element5: '#ECEEF0',
+    bg_element6: '#C3C8CE',
+    bg_element7: '#1C2026',
+    bg_element8: '#0C0E11',
+    bg_invert: '#ECEEF0',
+    bg_inline_code: '#1C2026',
+    bg_tag: '#1C2026',
+    text1: '#ECEEF0',
+    text2: '#C3C8CE',
+    text3: '#9AA1AA',
+    text4: '#6B727B',
+    border1: '#ECEEF0',
+    border2: 'rgba(236,238,240,0.28)',
+    border3: 'rgba(236,238,240,0.12)',
+    border4: 'rgba(236,238,240,0.12)',
+    primary1: '#9DB6FF',
+    primary2: '#9DB6FF',
+    destructive1: '#FF8595',
+    destructive2: '#FFA3AF',
+    button_text: '#14171B',
+
+    slight_layer: 'rgba(236,238,240,0.08)',
+    opaque_layer: 'rgba(12,14,17,0.85)',
+    editor_footer: '#1C2026',
 
     prism_bg: '#1E1E1E',
     prism_default_text: '#e0e6f1',
@@ -173,3 +220,16 @@ export const themedPalette: Record<VariableKey, string> = variableKeys.reduce(
   },
   {} as ThemedPalette,
 );
+
+export const fonts = {
+  serif: `'Newsreader', Georgia, 'Times New Roman', serif`,
+  sans: `'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif`,
+};
+
+export const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+/** Browser chrome colour per theme, kept in step with the manifest. */
+export const themeColor = {
+  light: '#FDFDFB',
+  dark: '#14171B',
+};

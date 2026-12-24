@@ -1,6 +1,13 @@
 import { themedPalette } from './themes';
 
 const palette = {
+  /* editorial */
+  paper: '#FDFDFB',
+  ink: '#121416',
+  cite: '#1D47C9',
+  agree: '#1D6B45',
+  partial: '#7A4B00',
+  clash: '#B8102B',
   /* teal */
   teal0: '#F3FFFB',
   teal1: '#C3FAE8',
@@ -44,9 +51,9 @@ export const buttonColorMap: {
   };
 } = {
   teal: {
-    background: themedPalette.primary1,
-    color: themedPalette.button_text,
-    hoverBackground: themedPalette.primary2,
+    background: themedPalette.ink,
+    color: themedPalette.paper,
+    hoverBackground: themedPalette.ink2,
   },
   lightGray: {
     background: themedPalette.bg_element4,
@@ -74,5 +81,31 @@ export const buttonColorMap: {
     hoverBackground: themedPalette.destructive2,
   },
 };
+
+/**
+ * Outlet chip colours. Each one carries white initials at AA contrast; an
+ * outlet always gets the same colour from its name.
+ */
+export const outletColors = [
+  '#1D47C9', '#0F766E', '#9A3412', '#6D28D9',
+  '#BE123C', '#334155', '#166534', '#854D0E',
+];
+
+export const outletColor = (name: string) => {
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) {
+    hash = (hash * 31 + name.charCodeAt(i)) | 0;
+  }
+  return outletColors[Math.abs(hash) % outletColors.length];
+};
+
+export const outletInitials = (name: string) =>
+  name
+    .replace(/^the\s+/i, '')
+    .split(/[\s.-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('') || '?';
 
 export default palette;
