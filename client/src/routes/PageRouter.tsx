@@ -31,6 +31,10 @@ const SettingPage = configuredAsyncComponentLoader(
   () => import('@/components/pages/SettingPage'), 
   { fallback: <SettingTemplate /> }
 );
+const QualityPage = configuredAsyncComponentLoader(
+  () => import('@/components/pages/QualityPage'), 
+  { fallback: <PageTemplate /> }
+);
 const NotFound = configuredAsyncComponentLoader(
   () => import('@/components/pages/NotFound'), 
   { fallback: <PageTemplate />} 
@@ -49,6 +53,7 @@ function PageRouter() {
       <Route path="/story/:id" component={StoryPage} exact />
       <Route path="/article/:urlTitle" component={ArticlePage} />
       <Route path={`/article/*`} render={() => <Redirect to="/" />}/>
+      <Route path="/quality" component={QualityPage} exact />
       <Route path="/search" component={SearchPage} />
       <Route path={`/search/*`} render={() => <Redirect to="/search" />}/>
       {user &&

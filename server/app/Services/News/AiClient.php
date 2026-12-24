@@ -36,9 +36,10 @@ class AiClient
      *
      * @param  array  $story  ['id' => string, 'title' => string, 'category' => string]
      * @param  array  $articles  each ['id', 'outlet', 'title', 'description', 'publishedAt', 'link']
+     * @param  array  $extra  more body fields, e.g. ['eval' => true, 'prompt' => 1] for eval runs
      * @return array|null
      */
-    public function brief(array $story, array $articles)
+    public function brief(array $story, array $articles, array $extra = [])
     {
         if (!$this->enabled()) {
             return null;
@@ -52,6 +53,7 @@ class AiClient
                 ->timeout(config('novum.ai_timeout', 45))
                 ->connectTimeout(10)
                 ->post(config('novum.ai_url'), [
+                    ...$extra,
                     'version' => self::VERSION,
                     'story' => $story,
                     'articles' => array_values($articles),
@@ -69,5 +71,38 @@ class AiClient
         $decoded = json_decode($response->body(), true);
 
         return is_array($decoded) ? $decoded : null;
+    }
+
+    /**
+     * Ask the endpoint's judge to label claims against only the sources they cite.
+     * Returns the decoded response (['results' => [...], 'meta' => [...]]), or null on any failure.
+     *
+     * @param  array  $items  each ['id' => string, 'text' => string, 'sources' => [['outlet', 'title', 'description']]]
+     * @return array|null
+     */
+    public function judge(array $items)
+    {
+        if (!$this->enabled() || empty($items)) {
+            return null;
+        }
+
+        try {
+            $response = Http::withToken(config('novum.ai_secret'))
+                ->withUserAgent(config('novum.user_agent'))
+                ->acceptJson()
+                ->asJson()
+                ->timeout(config('novum.ai_timeout', 45))
+                ->connectTimeout(10)
+                ->post(rtrim(config('novum.ai_url'), '/') . '/judge', ['items' => array_values($items)]);
+        } catch (Throwable $e) {
+            Log::warning('novum:judge request failed', ['error' => $e->getMessage()]);
+            return null;
+        }
+        if (!$response->successful()) {
+            return null;
+        }
+        $decoded = json_decode($response->body(), true);
+
+        return is_array($decoded) && is_array($decoded['results'] ?? null) ? $decoded : null;
     }
 }

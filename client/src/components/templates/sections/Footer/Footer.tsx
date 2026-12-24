@@ -21,6 +21,7 @@ function Footer() {
           <Link to="/">Feed</Link>
           <Link to="/category/top">Categories</Link>
           <Link to="/search">Search</Link>
+          <Link to="/quality">How we check briefs</Link>
           {user && <Link to="/account">Settings</Link>}
         </nav>
       </Row>

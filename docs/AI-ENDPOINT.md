@@ -77,6 +77,7 @@ Any other status, a body that is not JSON, or a brief with no valid sentence cou
 - A disputed point is kept only with a `text` and at least 2 valid sides.
 - `framing` entries need an `articleId` from the request, a `headline` and a `tone` of `neutral`, `alarming`, `positive` or `critical`. One entry per article.
 - `timeline[].at` must be an ISO 8601 time (`YYYY-MM-DD...`). Entries are sorted by time.
+- `agreement.shared` items need 2 or more cites and `agreement.partial` items exactly 1; items in the wrong list are moved.
 - `title`, when present (at most 200 characters), replaces the story's headline.
 - `brief.method` is always set to `"model"` by the server.
 - If no brief sentence survives, the whole reply is discarded and the extractive brief is used.
@@ -220,3 +221,13 @@ Write the brief for this story as JSON.
 - Ask the model for structured output with the schema above and a low temperature (0 to 0.3).
 - Before replying, drop any sentence that cites an id not in the request. The server does this too, but cleaning it at the source keeps the logs clear.
 - Return 502 if the model call fails, so the server falls back to the extractive brief.
+
+## Eval mode and the judge (Novum's Worker)
+
+These are extensions of the Cloudflare Worker in `workers/brief/`, used by `php artisan novum:eval` ([EVALS.md](EVALS.md)). The production server does not send them.
+
+- Request fields `"eval": true` and `"prompt": 1 | 2` (default 2). Eval requests count against a separate daily counter (150), never the live cap of 60. Prompt 1 is the original prompt, kept so before/after runs can be repeated; it also skips the shared/partial re-bucketing.
+- Every reply has `meta`: `{ model, ms, prompt, attempts, usage: { promptTokens, completionTokens, neurons }, agreement: { citesSeen, citesValid, moved, modelShared, promoted } }`. `neurons` is estimated from token counts and the Workers AI price list. `citesSeen/citesValid` count cite values the model wrote before cleaning.
+- Cleaning (prompt 2): items with 2+ cites go to `shared`, 1 cite to `partial`; if `shared` is still empty, brief sentences that cite 2+ articles are copied into it (`promoted`).
+- `POST /judge` with `{ "items": [{ "id", "text", "sources": [{ "outlet", "title", "description" }] }] }` (at most 16) labels each claim `supported`, `partial` or `unsupported` against only its sources, with `@cf/meta/llama-3.1-8b-instruct-fast` at temperature 0. Reply: `{ "results": [{ "id", "label", "missing" }], "meta": { "model", "ms", "usage" } }`. Same bearer secret; counts against the eval counter.
+

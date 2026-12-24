@@ -24,6 +24,7 @@ class RoutesTable extends RouteProps
             NewsRouteProps::SOURCES,
             NewsRouteProps::STORIES,
             NewsRouteProps::STORY,
+            NewsRouteProps::QUALITY,
             AccountRouteProps::UPDATE_USER,
             AccountRouteProps::UPDATE_COUNTRY,
             AccountRouteProps::UPDATE_CATEGORY,

@@ -1,8 +1,13 @@
 const SCHEMA = {"type":"object","required":["title","brief","agreement","framing","timeline"],"properties":{"title":{"type":"string"},"brief":{"type":"object","required":["sentences"],"properties":{"sentences":{"type":"array","items":{"type":"object","required":["text","cites"],"properties":{"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}}}},"agreement":{"type":"object","required":["shared","partial","disputed"],"properties":{"shared":{"type":"array","items":{"type":"object","required":["text","cites"],"properties":{"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}},"partial":{"type":"array","items":{"type":"object","required":["text","cites"],"properties":{"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}},"disputed":{"type":"array","items":{"type":"object","required":["text","sides"],"properties":{"text":{"type":"string"},"sides":{"type":"array","items":{"type":"object","required":["text","cites"],"properties":{"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}}}}}}},"framing":{"type":"array","items":{"type":"object","required":["articleId","headline","tone"],"properties":{"articleId":{"type":"string"},"headline":{"type":"string"},"tone":{"type":"string","enum":["neutral","alarming","positive","critical"]}}}},"timeline":{"type":"array","items":{"type":"object","required":["at","text","cites"],"properties":{"at":{"type":"string"},"text":{"type":"string"},"cites":{"type":"array","items":{"type":"string"}}}}}}};
-const SYSTEM = "You write neutral news briefs for Novum, a news reader that groups articles from several outlets into one story.\n\nYou are given the articles of ONE story. Each article has an id, an outlet, a title, a publication time and a short description. These articles are your only source.\n\nRules:\n1. Use only facts stated in the articles you are given. Do not add background, context, numbers, names, dates, causes or consequences from your own knowledge, even if you believe them to be true. If the articles do not say it, leave it out.\n2. Every sentence you write must cite, in \"cites\", the id of every article that states its content, and only those. Never cite an id that was not given. A sentence you cannot cite must not be written.\n3. When outlets give different figures or accounts, do not pick one. Report the difference under agreement.disputed, with each side citing the articles that hold it.\n4. Write in plain, neutral English. Attribute claims (\"officials said\", \"according to\") the way the articles do. No opinions, predictions, speculation or loaded words.\n5. Keep each sentence short: one fact or claim, under 40 words.\n\nOutput one JSON object that matches the schema, and nothing else:\n- title: a neutral headline for the event, under 15 words, using only facts from the articles.\n- brief.sentences: 3 to 5 sentences that tell a reader what happened, most important first.\n- agreement.shared: facts reported by all or most outlets. agreement.partial: facts only some outlets report. agreement.disputed: points where outlets disagree. Lists may be empty.\n- framing: one entry per article: its id, its original headline copied exactly, and its tone: \"neutral\" (states facts), \"alarming\" (stresses danger, fear or urgency), \"positive\" (stresses good news or success) or \"critical\" (stresses blame or failure). Judge the headline only.\n- timeline: dated events stated in the articles, oldest first, with \"at\" in ISO 8601 UTC. Use an article's publication time only when the article says the event happened at that time. Leave the list empty if the articles give no clear times.";
+const SYSTEM_V1 = "You write neutral news briefs for Novum, a news reader that groups articles from several outlets into one story.\n\nYou are given the articles of ONE story. Each article has an id, an outlet, a title, a publication time and a short description. These articles are your only source.\n\nRules:\n1. Use only facts stated in the articles you are given. Do not add background, context, numbers, names, dates, causes or consequences from your own knowledge, even if you believe them to be true. If the articles do not say it, leave it out.\n2. Every sentence you write must cite, in \"cites\", the id of every article that states its content, and only those. Never cite an id that was not given. A sentence you cannot cite must not be written.\n3. When outlets give different figures or accounts, do not pick one. Report the difference under agreement.disputed, with each side citing the articles that hold it.\n4. Write in plain, neutral English. Attribute claims (\"officials said\", \"according to\") the way the articles do. No opinions, predictions, speculation or loaded words.\n5. Keep each sentence short: one fact or claim, under 40 words.\n\nOutput one JSON object that matches the schema, and nothing else:\n- title: a neutral headline for the event, under 15 words, using only facts from the articles.\n- brief.sentences: 3 to 5 sentences that tell a reader what happened, most important first.\n- agreement.shared: facts reported by all or most outlets. agreement.partial: facts only some outlets report. agreement.disputed: points where outlets disagree. Lists may be empty.\n- framing: one entry per article: its id, its original headline copied exactly, and its tone: \"neutral\" (states facts), \"alarming\" (stresses danger, fear or urgency), \"positive\" (stresses good news or success) or \"critical\" (stresses blame or failure). Judge the headline only.\n- timeline: dated events stated in the articles, oldest first, with \"at\" in ISO 8601 UTC. Use an article's publication time only when the article says the event happened at that time. Leave the list empty if the articles give no clear times.";
+const SYSTEM_V2 = "You write neutral news briefs for Novum, a news reader that groups articles from several outlets into one story.\n\nYou are given the articles of ONE story. Each article has an id, an outlet, a title, a publication time and a short description. These articles are your only source.\n\nRules:\n1. Use only facts stated in the articles you are given. Do not add background, context, numbers, names, dates, causes or consequences from your own knowledge, even if you believe them to be true. If the articles do not say it, leave it out.\n2. Every sentence you write must cite, in \"cites\", the id of every article that states its content, and only those. Never cite an id that was not given. A sentence you cannot cite must not be written.\n3. When outlets give different figures or accounts, do not pick one. Report the difference under agreement.disputed, with each side citing the articles that hold it.\n4. Write in plain, neutral English. Attribute claims (\"officials said\", \"according to\") the way the articles do. No opinions, predictions, speculation or loaded words.\n5. Keep each sentence short: one fact or claim, under 40 words.\n\nOutput one JSON object that matches the schema, and nothing else:\n- title: a neutral headline for the event, under 15 words, using only facts from the articles.\n- brief.sentences: 3 to 5 sentences that tell a reader what happened, most important first.\n- agreement.shared: every fact that TWO OR MORE of the articles state. Cite all the articles that state it, so each shared fact has at least two ids. When two or more headlines describe the same event, that event is a shared fact. With two or more articles there is almost always at least one shared fact; give 1 to 4.\n- agreement.partial: facts that only ONE article states, citing that one id.\n- agreement.disputed: compare every number, date, name and account across the articles. Where articles give different values for the same thing (for example \"at least 14 killed\" in one and \"at least 19 killed\" in another), add one entry: text is the point in a few words (\"Number of people killed\"), and sides holds one entry per version, each citing the articles that give it. Values that mean the same (\"6 months\" and \"six months\", \"20-year\" and \"two-decade\") are not disputes. Leave the list empty if nothing differs.\n- framing: one entry per article: its id, its original headline copied exactly, and its tone: \"neutral\" (states facts), \"alarming\" (stresses danger, fear or urgency), \"positive\" (stresses good news or success) or \"critical\" (stresses blame or failure). Judge the headline only.\n- timeline: dated events stated in the articles, oldest first, with \"at\" in ISO 8601 UTC. Use an article's publication time only when the article says the event happened at that time. Leave the list empty if the articles give no clear times.";
+const PROMPTS = { 1: SYSTEM_V1, 2: SYSTEM_V2 };
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const FALLBACK = '@cf/meta/llama-3.1-8b-instruct-fast';
 const DAILY_CAP = 60;
+const EVAL_CAP = 150; // eval runs (brief + judge requests) have their own daily counter
+// Workers AI neurons per million tokens (input, output), from the Workers AI price list.
+const NEURONS = { [MODEL]: [26668, 204805], [FALLBACK]: [4119, 34868] };
 const BUDGET_MS = 40000; // the server waits 45 s
 
 const json = (body, status = 200) =>
@@ -53,7 +58,7 @@ function parse(raw) {
 
 const CITE_IN_TEXT = /\s*\(?\s*\bcit(?:es?|ations?)\b\s*:?\s*\[([^\]]*)\]\s*\)?/gi;
 
-function clean(out, ids) {
+function clean(out, ids, stats = {}, rebucket = true) {
   // "231", 231, ">231", "[231]", "id:231", "231, 240" all become ids from the request; anything else is dropped.
   const idsOf = (v) => {
     const found = [];
@@ -71,7 +76,12 @@ function clean(out, ids) {
     const text = typeof c.text === 'string' ? c.text : '';
     const cites = [];
     const add = (id) => { if (!cites.includes(id)) cites.push(id); };
-    (Array.isArray(c.cites) ? c.cites : [c.cites]).forEach((v) => idsOf(v).forEach(add));
+    (Array.isArray(c.cites) ? c.cites : [c.cites]).forEach((v) => {
+      const found = idsOf(v);
+      // Raw citation validity for evals: how many cite values the model wrote, and how many name a real article.
+      if (v !== undefined && v !== null) { stats.citesSeen = (stats.citesSeen ?? 0) + 1; if (found.length) stats.citesValid = (stats.citesValid ?? 0) + 1; }
+      found.forEach(add);
+    });
     if (!cites.length) for (const m of text.matchAll(CITE_IN_TEXT)) idsOf(m[1]).forEach(add);
     const clean = tidy(text).slice(0, 600);
     return clean && cites.length ? { text: clean, cites } : null;
@@ -79,12 +89,14 @@ function clean(out, ids) {
   const list = (v, max = 12) => (Array.isArray(v) ? v.map(cited).filter(Boolean).slice(0, max) : []);
   const ag = out.agreement && typeof out.agreement === 'object' ? out.agreement : {};
   const seen = new Set();
+  const sentences = list(out.brief?.sentences ?? out.sentences, 8);
+  // Prompt 1 is kept as it shipped (no re-bucketing) so before/after evals can be re-run.
+  const agreement = rebucket ? shareOut(list(ag.shared), list(ag.partial), sentences, stats) : { shared: list(ag.shared), partial: list(ag.partial) };
   return {
     title: typeof out.title === 'string' && out.title.trim() ? tidy(out.title).slice(0, 200) : undefined,
-    brief: { sentences: list(out.brief?.sentences ?? out.sentences, 8) },
+    brief: { sentences },
     agreement: {
-      shared: list(ag.shared),
-      partial: list(ag.partial),
+      ...agreement,
       disputed: (Array.isArray(ag.disputed) ? ag.disputed : [])
         .map((d) => ({ text: tidy(d?.text), sides: list(d?.sides) }))
         .filter((d) => d.text && d.sides.length >= 2)
@@ -100,11 +112,52 @@ function clean(out, ids) {
   };
 }
 
-async function attempt(env, model, req, ids, temperature, maxTokens) {
+const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+// Shared means two or more outlets (each article in a request is a different outlet), partial means one.
+// Items the model put in the wrong list are moved; if shared is still empty, brief sentences that cite
+// two or more articles are copied into it, since they already claim that those outlets state them.
+function shareOut(shared, partial, sentences, stats) {
+  const out = { shared: [], partial: [] };
+  const seen = new Set();
+  const put = (item, from) => {
+    const key = norm(item.text);
+    if (seen.has(key)) return;
+    seen.add(key);
+    const to = item.cites.length >= 2 ? 'shared' : 'partial';
+    if (to !== from) stats.moved = (stats.moved ?? 0) + 1;
+    out[to].push(item);
+  };
+  shared.forEach((i) => put(i, 'shared'));
+  partial.forEach((i) => put(i, 'partial'));
+  stats.modelShared = out.shared.length;
+  if (!out.shared.length) {
+    for (const s of sentences) {
+      if (s.cites.length >= 2 && !seen.has(norm(s.text))) {
+        seen.add(norm(s.text));
+        out.shared.push(s);
+        stats.promoted = (stats.promoted ?? 0) + 1;
+      }
+    }
+  }
+  out.shared = out.shared.slice(0, 12);
+  out.partial = out.partial.slice(0, 12);
+  return out;
+}
+
+const addUsage = (usage, model, res) => {
+  const p = res?.usage?.prompt_tokens ?? 0, c = res?.usage?.completion_tokens ?? 0;
+  const [pi, po] = NEURONS[model] ?? [0, 0];
+  usage.promptTokens += p;
+  usage.completionTokens += c;
+  usage.neurons += (p * pi + c * po) / 1e6;
+};
+
+async function attempt(env, model, req, ids, temperature, maxTokens, ctx) {
   let res;
   try {
     res = await env.AI.run(model, {
-      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: userMessage(req) }],
+      messages: [{ role: 'system', content: ctx.system }, { role: 'user', content: userMessage(req) }],
       response_format: { type: 'json_schema', json_schema: SCHEMA },
       temperature,
       max_tokens: maxTokens,
@@ -112,20 +165,55 @@ async function attempt(env, model, req, ids, temperature, maxTokens) {
   } catch (e) {
     return { reason: 'ai: ' + String(e?.message ?? e).slice(0, 200) };
   }
+  ctx.attempts++;
+  addUsage(ctx.usage, model, res);
   const truncated = (res?.usage?.completion_tokens ?? 0) >= maxTokens;
   let out;
   try { out = parse(res?.response); } catch { out = null; }
   if (!out) return { reason: truncated ? 'truncated' : 'bad json', truncated };
-  const body = clean(out, ids);
+  ctx.stats = {};
+  const body = clean(out, ids, ctx.stats, ctx.prompt >= 2);
   if (!body.brief.sentences.length) return { reason: truncated ? 'truncated' : 'no valid sentences', truncated };
   return { body };
 }
 
-async function count(env, key) {
+async function count(env, key, cap = DAILY_CAP) {
   const used = Number((await env.USAGE.get(key)) ?? 0);
-  if (used >= DAILY_CAP) return false;
+  if (used >= cap) return false;
   await env.USAGE.put(key, String(used + 1), { expirationTtl: 172800 });
   return true;
+}
+
+const JUDGE_SYSTEM = "You are a fact checker. You get one CLAIM and the SOURCES it cites. Decide only from the sources, never from your own knowledge.\n\nFirst list in \"missing\" each detail of the claim (a name, number, date, place, action or cause) that the sources do not state, or \"none\". Rewording and synonyms count as stated. Then give \"label\":\n- \"supported\": every detail of the claim is stated in the sources.\n- \"partial\": the main point is stated, but one or more details are missing or differ.\n- \"unsupported\": the main point is not stated in the sources, or the sources contradict it.\n\nOutput one JSON object and nothing else.";
+const JUDGE_SCHEMA = { type: 'object', required: ['missing', 'label'], properties: { missing: { type: 'string' }, label: { type: 'string', enum: ['supported', 'partial', 'unsupported'] } } };
+const LABELS = ['supported', 'partial', 'unsupported'];
+
+// Labels each claim against only the sources it cites. Body: { items: [{ id, text, sources: [{ outlet, title, description }] }] }.
+async function judge(env, req) {
+  const items = Array.isArray(req?.items) ? req.items.slice(0, 16) : [];
+  if (!items.length) return json({ error: 'bad request' }, 400);
+  const usage = { promptTokens: 0, completionTokens: 0, neurons: 0 };
+  const t0 = Date.now();
+  const results = await Promise.all(items.map(async (item) => {
+    const sources = (Array.isArray(item?.sources) ? item.sources : []).slice(0, 12)
+      .map((s, i) => `Source ${i + 1} (${s?.outlet ?? 'unknown'})\nTitle: ${s?.title ?? ''}\nText: ${s?.description ?? '(none)'}`);
+    if (typeof item?.text !== 'string' || !item.text.trim() || !sources.length) return { id: item?.id ?? null, label: null, error: 'bad item' };
+    try {
+      const res = await env.AI.run(FALLBACK, {
+        messages: [{ role: 'system', content: JUDGE_SYSTEM }, { role: 'user', content: `SOURCES:\n\n${sources.join('\n\n')}\n\nCLAIM: ${item.text.slice(0, 600)}` }],
+        response_format: { type: 'json_schema', json_schema: JUDGE_SCHEMA },
+        temperature: 0,
+        max_tokens: 160,
+      });
+      addUsage(usage, FALLBACK, res);
+      const out = parse(res?.response);
+      const label = LABELS.includes(out?.label) ? out.label : null;
+      return { id: item.id ?? null, label, missing: typeof out?.missing === 'string' ? out.missing.slice(0, 300) : null };
+    } catch (e) {
+      return { id: item.id ?? null, label: null, error: String(e?.message ?? e).slice(0, 200) };
+    }
+  }));
+  return json({ results, meta: { model: FALLBACK, ms: Date.now() - t0, usage: { ...usage, neurons: Math.round(usage.neurons * 10) / 10 } } });
 }
 
 export default {
@@ -139,35 +227,47 @@ export default {
 
     let req;
     try { req = await request.json(); } catch { return json({ error: 'bad json' }, 400); }
+    const day = new Date().toISOString().slice(0, 10);
+    if (url.pathname === '/judge') {
+      if (!(await count(env, `eval:${day}`, EVAL_CAP))) return json({ error: 'eval cap reached' }, 503);
+      return judge(env, req);
+    }
     if (!req?.story || !Array.isArray(req.articles) || req.articles.length < 2) return json({ error: 'bad request' }, 400);
     req.articles = req.articles.slice(0, 12);
     const ids = new Set(req.articles.map((a) => String(a.id)));
 
     // One count per request; the fallback model is a second, separate call and counts once more. Retries of the main model do not.
-    const key = `calls:${new Date().toISOString().slice(0, 10)}`;
-    if (!(await count(env, key))) return json({ error: 'daily cap reached' }, 503);
+    // Eval runs (req.eval) use their own counter so they never eat into the live cap.
+    const key = req.eval ? `eval:${day}` : `calls:${day}`;
+    const cap = req.eval ? EVAL_CAP : DAILY_CAP;
+    if (!(await count(env, key, cap))) return json({ error: 'daily cap reached' }, 503);
+    const prompt = PROMPTS[req.prompt] ? Number(req.prompt) : 2;
+    const ctx = { prompt, system: PROMPTS[prompt], attempts: 0, usage: { promptTokens: 0, completionTokens: 0, neurons: 0 }, stats: {} };
 
     const t0 = Date.now();
-    const done = (body, model) => json({ ...body, meta: { model, ms: Date.now() - t0 } });
+    const done = (body, model) => json({
+      ...body,
+      meta: { model, ms: Date.now() - t0, prompt, attempts: ctx.attempts, usage: { ...ctx.usage, neurons: Math.round(ctx.usage.neurons * 10) / 10 }, agreement: ctx.stats },
+    });
     let maxTokens = 2400;
-    let r = await attempt(env, MODEL, req, ids, 0.2, maxTokens);
+    let r = await attempt(env, MODEL, req, ids, 0.2, maxTokens, ctx);
     if (r.body) return done(r.body, MODEL);
     const reasons = [r.reason];
 
     if (Date.now() - t0 < BUDGET_MS / 2) {
       if (r.truncated) maxTokens = 3600;
-      r = await attempt(env, MODEL, req, ids, 0, maxTokens);
+      r = await attempt(env, MODEL, req, ids, 0, maxTokens, ctx);
       if (r.body) return done(r.body, MODEL);
       reasons.push(r.reason);
     }
 
-    if (Date.now() - t0 < BUDGET_MS - 8000 && (await count(env, key))) {
-      r = await attempt(env, FALLBACK, req, ids, 0.1, 3000);
+    if (Date.now() - t0 < BUDGET_MS - 8000 && (await count(env, key, cap))) {
+      r = await attempt(env, FALLBACK, req, ids, 0.1, 3000, ctx);
       if (r.body) return done(r.body, FALLBACK);
       reasons.push(r.reason);
     }
 
     console.log(JSON.stringify({ story: req.story.id, failed: reasons }));
-    return json({ error: 'model failed' }, 502);
+    return json({ error: 'model failed', meta: { ms: Date.now() - t0, prompt, attempts: ctx.attempts, usage: ctx.usage } }, 502);
   },
 };
