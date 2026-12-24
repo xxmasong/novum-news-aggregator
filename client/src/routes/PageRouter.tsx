@@ -37,6 +37,8 @@ const AffectedPage = configuredAsyncComponentLoader(
 );
 const BoardPage = configuredAsyncComponentLoader(
   () => import('@/components/pages/BoardPage'),
+  { fallback: <PageTemplate /> }
+);
 const DataPage = configuredAsyncComponentLoader(
   () => import('@/components/pages/DataPage'),
   { fallback: <PageTemplate /> }
