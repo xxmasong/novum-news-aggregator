@@ -11,6 +11,7 @@ use App\Http\Props\Routes\CommonRouteProps;
 use App\Http\Props\Routes\ForecastRouteProps;
 use App\Http\Props\Routes\NewsRouteProps;
 use App\Http\Props\Routes\ReaderRouteProps;
+use App\Http\Props\Routes\SeriesRouteProps;
 
 class RoutesTable extends RouteProps
 {
@@ -33,6 +34,8 @@ class RoutesTable extends RouteProps
             ForecastRouteProps::FORECASTS,
             ForecastRouteProps::RECORD,
             ForecastRouteProps::SHOW,
+            SeriesRouteProps::SERIES,
+            SeriesRouteProps::SHOW,
             NewsRouteProps::QUALITY,
             AccountRouteProps::UPDATE_USER,
             AccountRouteProps::UPDATE_COUNTRY,
