@@ -47,6 +47,14 @@ const QualityPage = configuredAsyncComponentLoader(
   () => import('@/components/pages/QualityPage'), 
   { fallback: <PageTemplate /> }
 );
+const ForecastPage = configuredAsyncComponentLoader(
+  () => import('@/components/pages/ForecastPage'),
+  { fallback: <PageTemplate /> }
+);
+const RecordPage = configuredAsyncComponentLoader(
+  () => import('@/components/pages/RecordPage'),
+  { fallback: <PageTemplate /> }
+);
 const NotFound = configuredAsyncComponentLoader(
   () => import('@/components/pages/NotFound'), 
   { fallback: <PageTemplate />} 
@@ -66,6 +74,8 @@ function PageRouter() {
       <Route path="/article/:urlTitle" component={ArticlePage} />
       <Route path={`/article/*`} render={() => <Redirect to="/" />}/>
       <Route path="/quality" component={QualityPage} exact />
+      <Route path="/forecast/:id" component={ForecastPage} exact />
+      <Route path="/record" component={RecordPage} exact />
       <Route path="/search" component={SearchPage} />
       <Route path="/ask" component={AskPage} exact />
       <Route path={`/search/*`} render={() => <Redirect to="/search" />}/>

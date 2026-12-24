@@ -8,7 +8,7 @@
 - [ ] novum:resolve command + Brier scoring + feature test
 - [x] Daily ledger fingerprint (SHA-256 over the day's rows in id order) + test
 - [x] API endpoints + feature tests
-- [ ] Client: What's coming strip, forecast page, track record page (/awwwards, impeccable)
-- [ ] Disclaimer component on every forecast view
+- [x] Client: What's coming strip, forecast page, track record page (/awwwards, impeccable)
+- [x] Disclaimer component on every forecast view
 ## Phase 2–4
 - [ ] See plan.md
