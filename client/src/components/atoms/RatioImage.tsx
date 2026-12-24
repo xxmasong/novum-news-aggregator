@@ -21,6 +21,8 @@ export interface RatioImageProps {
   src: string;
   alt?: string;
   className?: string;
+  /** Called when the image fails to load, so the caller can drop it. */
+  onError?: () => void;
 }
 
 const RatioImage: React.FC<RatioImageProps> = ({
@@ -29,6 +31,7 @@ const RatioImage: React.FC<RatioImageProps> = ({
   src,
   alt,
   className,
+  onError,
 }) => {
   const paddingTop = `${(heightRatio / widthRatio) * 100}%`;
 
@@ -39,7 +42,7 @@ const RatioImage: React.FC<RatioImageProps> = ({
       }}
       className={className}
     >
-      <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" />
+      <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" onError={onError} />
     </RatioImageBlock>
   );
 };

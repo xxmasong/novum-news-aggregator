@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import styled, { css } from 'styled-components';
 import { Link } from 'react-router-dom';
 import RatioImage from './RatioImage';
@@ -29,12 +29,20 @@ function ArticleCard({ story, lead, unavailable }: ArticleCardProps) {
   const counts = agreementCounts(story);
   const onOpen = useCallback(() => openStory(story), [openStory, story]);
   const Title = lead ? 'h2' : 'h3';
+  const [broken, setBroken] = useState<string | null>(null);
+  const image = story.image && story.image !== broken ? story.image : null;
 
   return (
-    <Block lead={!!lead} unavailable={!!unavailable}>
-      {story.image && (
+    <Block lead={!!lead} unavailable={!!unavailable} textOnly={!image}>
+      {image && (
         <Link to={to} onClick={onOpen} aria-label={story.title} tabIndex={-1} className="art">
-          <RatioImage widthRatio={1.9} heightRatio={1} src={story.image} alt="" />
+          <RatioImage
+            widthRatio={1.9}
+            heightRatio={1}
+            src={image}
+            alt=""
+            onError={() => setBroken(image)}
+          />
         </Link>
       )}
       <div className="body">
@@ -59,7 +67,7 @@ function ArticleCard({ story, lead, unavailable }: ArticleCardProps) {
 
 export function ArticleCardSkeleton({ lead }: { lead?: boolean }) {
   return (
-    <SkeletonBlock lead={!!lead} unavailable={false} aria-hidden="true">
+    <SkeletonBlock lead={!!lead} unavailable={false} textOnly={false} aria-hidden="true">
       <div className="art">
         <div className="skeleton-thumbnail-wrapper">
           <Skeleton className="skeleton-thumbnail" />
@@ -86,7 +94,7 @@ export function ArticleCardSkeleton({ lead }: { lead?: boolean }) {
   );
 }
 
-type BlockProps = { lead: boolean; unavailable: boolean };
+type BlockProps = { lead: boolean; unavailable: boolean; textOnly: boolean };
 
 const Block = styled.article<BlockProps>`
   display: grid;
@@ -155,24 +163,60 @@ const Block = styled.article<BlockProps>`
       .body:only-child {
         grid-column: 1 / -1;
       }
+      .art {
+        align-self: start;
+      }
       h2 {
-        font-size: 42px;
+        font-size: clamp(28px, 1.2rem + 1.6vw, 40px);
+        line-height: 1.08;
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
       .dek {
         font-size: 17px;
         -webkit-line-clamp: 4;
       }
-      ${media.tablet} {
-        h2 {
-          font-size: 36px;
-        }
-      }
       ${media.phone} {
         grid-template-columns: minmax(0, 1fr);
         gap: 14px;
-        h2 {
-          font-size: 30px;
+      }
+    `}
+
+  ${(props: BlockProps) =>
+    props.textOnly &&
+    !props.lead &&
+    css`
+      /* No picture: a rule on top, a bigger headline and a longer excerpt,
+         so the card reads as a text story rather than a missing image. */
+      padding-top: 14px;
+      border-top: 3px solid ${themedPalette.ink};
+      h3 {
+        font-size: 26px;
+        line-height: 1.15;
+      }
+      .dek {
+        font-size: 16px;
+        -webkit-line-clamp: 6;
+      }
+      ${media.phone} {
+        h3 {
+          font-size: 24px;
         }
+      }
+    `}
+
+  ${(props: BlockProps) =>
+    props.textOnly &&
+    props.lead &&
+    css`
+      h2 {
+        font-size: clamp(30px, 1.2rem + 2vw, 48px);
+        max-width: 22ch;
+      }
+      .dek {
+        max-width: 60ch;
       }
     `}
 
