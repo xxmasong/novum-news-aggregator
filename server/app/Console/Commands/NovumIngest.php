@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\NewsFeedStatus;
 use App\Services\News\BriefGenerator;
 use App\Services\News\FeedIngestor;
 use App\Services\News\StoryBuilder;
@@ -37,7 +38,9 @@ class NovumIngest extends Command
     public function handle(FeedIngestor $ingestor, StoryBuilder $builder, BriefGenerator $briefs)
     {
         if (!$this->option('no-fetch')) {
-            $summary = $ingestor->ingest(function (string $url, int $stored, ?string $error) {
+            $feeds = collect(config('novum.feeds', []))->keyBy('url');
+            $summary = $ingestor->ingest(function (string $url, int $stored, ?string $error) use ($feeds) {
+                NewsFeedStatus::record($feeds->get($url, ['url' => $url]), $stored, $error);
                 if ($error !== null) {
                     $this->warn("  {$url}: {$error}");
                 } elseif ($this->output->isVerbose()) {
