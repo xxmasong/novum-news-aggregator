@@ -53,7 +53,7 @@ class BriefValidatorTest extends TestCase
                 'disputed' => [
                     ['text' => 'Number of injured', 'sides' => [
                         ['text' => 'At least 12 injured.', 'cites' => ['11']],
-                        ['text' => 'Dozens injured.', 'cites' => ['12']],
+                        ['text' => 'Thirteen injured.', 'cites' => ['12']],
                     ]],
                     ['text' => 'One-sided', 'sides' => [['text' => 'Only one side.', 'cites' => ['11']]]],
                 ],
