@@ -42,8 +42,8 @@ function SettingRow({
 }
 
 const Row = styled.div`
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-top: 18px;
+  padding-bottom: 18px;
   & > .wrapper {
     display: flex;
     ${media.small} {
@@ -52,14 +52,14 @@ const Row = styled.div`
   }
   .title-wrapper {
     display: flex;
-    width: 8rem;
+    width: 10rem;
     flex-shrink: 0;
     align-items: center; 
     h3 {
-      line-height: 1.5;
-      color: ${themedPalette.text1};
+      line-height: 1.3;
+      color: ${themedPalette.ink};
       margin: 0;
-      font-size: 1.125rem;
+      font-size: 20px;
       ${media.small} {
         margin-bottom: 0.5rem;
       }

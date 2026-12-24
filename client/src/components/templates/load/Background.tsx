@@ -1,41 +1,15 @@
-import React from 'react';
-import { useMemo } from 'react';
-import { matchPath, useLocation } from 'react-router-dom';
 import { createGlobalStyle } from 'styled-components';
 import { themedPalette } from '@/styles/themes';
 
-interface Props {}
-
-const GrayBackground = createGlobalStyle`
+/** Every page sits on paper; panels use the soft tone on top of it. */
+const PaperBackground = createGlobalStyle`
   body {
-    background: ${themedPalette.bg_page1};
+    background: ${themedPalette.paper};
   }
 `;
 
-const WhiteBackground = createGlobalStyle`
-  body {
-    background: ${themedPalette.bg_page2};
-  }
-`;
-
-/**
- * Bacgkround should be gray on following paths
- * - /
- * - /recent
- * - /lists
- */
-function Background(props: Props) {
-  const location = useLocation();
-
-  const isGray = useMemo(
-    () => [
-      { path: '/', exact: true }, '/category'].some((path) =>
-        matchPath(location.pathname, path),
-      ),
-    [location],
-  );
-
-  return isGray ? <GrayBackground /> : <WhiteBackground />;
+function Background() {
+  return <PaperBackground />;
 }
 
 export default Background;

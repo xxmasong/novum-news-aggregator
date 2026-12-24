@@ -33,7 +33,9 @@ const ButtonBlock = styled.button<{
   &:focus {
     background: ${(props) => buttonColorMap[props.color].hoverBackground};
   }
-  border-radius: 4px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 600;
   padding-top: 0;
   padding-bottom: 0;
   ${(props) =>
@@ -48,26 +50,26 @@ const ButtonBlock = styled.button<{
     props.responsive &&
     css`
       ${media.small} {
-        height: 1.5rem;
+        height: 2.5rem;
         padding-left: 0.9375rem;
         padding-right: 0.9375rem;
-        font-size: 0.75rem;
+        font-size: 0.875rem;
       }
     `}
 
   ${(props) =>
     props.size === 'medium' &&
     css`
-      height: 2rem;
-      padding-left: 1.25rem;
-      padding-right: 1.25rem;
-      font-size: 1rem;
+      min-height: 44px;
+      padding-left: 1.125rem;
+      padding-right: 1.125rem;
+      font-size: 15px;
     `}
 
     ${(props) =>
     props.size === 'large' &&
     css`
-      height: 2.5rem;
+      min-height: 48px;
       padding-left: 1.125rem;
       padding-right: 1.125rem;
       & + & {

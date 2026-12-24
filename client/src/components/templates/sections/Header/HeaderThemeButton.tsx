@@ -1,14 +1,10 @@
-import { animated, useTransition } from 'react-spring';
 import styled from 'styled-components';
-import { themedPalette } from '@/styles/themes';
-import { MoonIcon, SunIcon } from '@/static/svg';
-import { FlexBox } from '@/styles/styled';
-import { Tooltip } from '@mui/material';
 import { useDispatch } from 'react-redux';
+import { useCookies } from 'react-cookie';
+import { themedPalette } from '@/styles/themes';
 import { useTheme } from '@/hooks/useTheme';
 import storage from '@/utils/storage';
-import { useCookies } from 'react-cookie';
-import {enableLightMode, enableTheme} from '@/store/theme';
+import { enableLightMode, enableTheme } from '@/store/theme';
 
 function HeaderThemeButton() {
   const [, setCookie] = useCookies(['theme']);
@@ -17,7 +13,7 @@ function HeaderThemeButton() {
 
   const saveToStorage = (value: 'light' | 'dark') => {
     storage.setItem('theme', value); // For CSR
-    setCookie('theme', value, {path: '/'}); // For SSR
+    setCookie('theme', value, { path: '/' }); // For SSR
   };
 
   const toggle = () => {
@@ -32,82 +28,54 @@ function HeaderThemeButton() {
   };
 
   const isDark = theme === 'dark';
-  const transitions = useTransition(isDark, {
-    initial: {
-      transform: 'scale(1) rotate(0deg)',
-      opacity: 1,
-    },
-    from: {
-      transform: 'scale(0) rotate(-180deg)',
-      opacity: 0,
-    },
-    enter: {
-      transform: 'scale(1) rotate(0deg)',
-      opacity: 1,
-    },
-    leave: {
-      transform: 'scale(0) rotate(180deg)',
-      opacity: 0,
-    },
-
-    reverse: true,
-  });
+  const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
-    <FlexBox>
-      <Tooltip title={isDark ? "Dark Mode" : "Light Mode"} arrow>
-        <IconButton onClick={toggle}>
-          {transitions((style, item) =>
-            item ? (
-              <Positioner>
-                <AnimatedSVGWrapper style={style}>
-                  <MoonIcon />
-                </AnimatedSVGWrapper>
-              </Positioner>
-            ) : (
-              <Positioner>
-                <AnimatedSVGWrapper style={style}>
-                  <SunIcon />
-                </AnimatedSVGWrapper>
-              </Positioner>
-            ),
-          )}
-        </IconButton>
-      </Tooltip>
-    </FlexBox>
+    <IconButton type="button" onClick={toggle} aria-label={label} title={label}>
+      {isDark ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true" key="sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true" key="moon">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+        </svg>
+      )}
+    </IconButton>
   );
 }
 
-const IconButton = styled.button`
+export const IconButton = styled.button`
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
   background: none;
-  border: none;
+  border-radius: 12px;
+  color: ${themedPalette.ink};
   cursor: pointer;
-  border-radius: 50%;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-right: 0.5rem;
-  color: white;
-  position: relative;
-
   &:hover {
-    background: ${themedPalette.slight_layer};
+    background: ${themedPalette.soft};
   }
-`;
-
-const Positioner = styled.div`
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-`;
-
-const SVGWrapper = styled.div`
-  color: ${themedPalette.text1};
   svg {
-    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: spin-in 0.4s var(--ease);
+  }
+  @keyframes spin-in {
+    from {
+      transform: rotate(-90deg) scale(0.6);
+      opacity: 0;
+    }
   }
 `;
-
-const AnimatedSVGWrapper = animated(SVGWrapper);
 
 export default HeaderThemeButton;

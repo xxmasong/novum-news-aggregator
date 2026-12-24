@@ -1,284 +1,193 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback } from 'react';
 import styled, { css } from 'styled-components';
+import { Link } from 'react-router-dom';
 import RatioImage from './RatioImage';
-import { themedPalette } from '@/styles/themes';
 import SkeletonTexts from './SkeletonTexts';
 import Skeleton from './Skeleton';
-import { mediaQuery } from '@/styles/media';
-import { Link, useHistory } from 'react-router-dom';
-import { NewsDataArticle } from '@/types/news';
+import AgreementBar from './AgreementBar';
+import { OutletSources } from './OutletChip';
+import { themedPalette } from '@/styles/themes';
+import media from '@/styles/media';
+import { StoryView } from '@/types/story';
 import { cardDate } from '@/utils/date';
-import useHTML from '@/hooks/useHTML';
+import { agreementCounts, storyDek, storyPath } from '@/lib/stories';
+import { categoryLabel } from '@/lib/labels';
 import useNews from '@/hooks/useNews';
 
 export type ArticleCardProps = {
-  article: NewsDataArticle;
-  forHome?: boolean;
-  forArticle?: boolean;
-  /** Other outlets that ran the same story, shown under the source. */
-  alsoCoveredBy?: string[];
+  story: StoryView;
+  /** The front-page lead: bigger headline, image beside the text. */
+  lead?: boolean;
+  /** Greyed out while offline when the story was not saved. */
+  unavailable?: boolean;
 };
 
-const outlet = (id: string) => id.charAt(0).toUpperCase() + id.slice(1);
-
-function ArticleCard({ article, forHome, forArticle, alsoCoveredBy = [] }: ArticleCardProps) {
-  const history = useHistory();
-  const {preFetchArticle} = useNews();
-  const [title, setTitle] = useState('');
-  const [date, setDate] = useState('');
-  const [source, setSource] = useState('');
-  const [image, setImage] = useState('');
-  const [author, setAuthor] = useState('');
-  const [description, textToHTML] = useHTML();
-
-  const handleClick = useCallback(() => {
-    preFetchArticle(article);
-    history.push(`/article/${encodeURI(title)}`);
-  }, [title]);
-
-  useEffect(() => {
-    setTitle(article.title.trim());
-    setDate(article.pubDate ? cardDate(article.pubDate) : '');
-    setSource(
-      article?.source_id
-        ? article?.source_id.charAt(0).toUpperCase() + article?.source_id.slice(1)
-        : ''
-    );
-    setImage(article?.image_url || '');
-    setAuthor(article?.creator ? article?.creator.join(', ') : '');
-    textToHTML(article?.description || '');
-  }, [article, description, textToHTML]);
+function ArticleCard({ story, lead, unavailable }: ArticleCardProps) {
+  const { openStory } = useNews();
+  const to = storyPath(story);
+  const dek = storyDek(story);
+  const counts = agreementCounts(story);
+  const onOpen = useCallback(() => openStory(story), [openStory, story]);
+  const Title = lead ? 'h2' : 'h3';
 
   return (
-    <Block
-      forHome={!!forHome}
-      forArticle={!!forArticle}
-    >
-      {image && (
-        <StyledLink 
-          to={`/article/${encodeURI(title)}`} 
-          onClick={handleClick}
-        >
-          <RatioImage
-            widthRatio={1.916}
-            heightRatio={1}
-            src={image}
-          />
-        </StyledLink>
+    <Block lead={!!lead} unavailable={!!unavailable}>
+      {story.image && (
+        <Link to={to} onClick={onOpen} aria-label={story.title} tabIndex={-1} className="art">
+          <RatioImage widthRatio={1.9} heightRatio={1} src={story.image} alt="" />
+        </Link>
       )}
-      <Content hasImage={!!image}>
-        <StyledLink 
-          to={`/article/${encodeURI(title)}`} 
-          onClick={handleClick}
-        >
-          <h4>{title}</h4>
-          <div className="description-wrapper" 
-            dangerouslySetInnerHTML={{
-            __html: `${description}`
-          }} />
-        </StyledLink>
-        <div className="sub-info">
-          <span>{date}</span>
+      <div className="body">
+        <div className="kick">
+          {lead && <em>Lead story</em>}
+          <span className={lead ? '' : 'cat'}>{categoryLabel(story.category)}</span>
+          {story.updatedAt && <span>{cardDate(story.updatedAt)}</span>}
+          {unavailable && <span className="offline">Not saved offline</span>}
         </div>
-      </Content>
-      {(author || source) &&
-        <Author>
-          <div className="userinfo">
-            {author &&
-              <span>{author}</span>
-            }
-          </div>
-          <div className="sub-info"> 
-            {source &&
-              <span><b>{source}</b></span>
-            }
-            {alsoCoveredBy.length > 0 &&
-              <span
-                className="also"
-                title={`Also covered by ${alsoCoveredBy.map(outlet).join(', ')}`}
-              >
-                {` +${alsoCoveredBy.length} source${alsoCoveredBy.length === 1 ? '' : 's'}`}
-              </span>
-            }
-          </div>
-        </Author>
-      }
+        <Title>
+          <Link to={to} onClick={onOpen}>
+            {story.title}
+          </Link>
+        </Title>
+        {dek && <p className="dek">{dek}</p>}
+        <OutletSources articles={story.articles} show={lead ? 3 : 2} to={to} onOpen={onOpen} />
+        {counts && <AgreementBar {...counts} />}
+      </div>
     </Block>
   );
 }
 
-export function ArticleCardSkeleton({
-  forHome,
-  forArticle,
-}: {
-  forHome?: boolean;
-  forArticle?: boolean;
-}) {
+export function ArticleCardSkeleton({ lead }: { lead?: boolean }) {
   return (
-    <SkeletonBlock forHome={!!forHome} forArticle={!!forArticle}>
-      <div className="skeleton-thumbnail-wrapper">
-        <Skeleton className="skeleton-thumbnail"></Skeleton>
+    <SkeletonBlock lead={!!lead} unavailable={false} aria-hidden="true">
+      <div className="art">
+        <div className="skeleton-thumbnail-wrapper">
+          <Skeleton className="skeleton-thumbnail" />
+        </div>
       </div>
-      <Content hasImage isSkeleton>
-        <h4>
+      <div className="body">
+        <div className="kick">
+          <Skeleton width="5rem" />
+        </div>
+        <h3>
           <SkeletonTexts wordLengths={[2, 4, 3, 6, 5]} />
-        </h4>
-        <div className="description-wrapper">
-          <div className="lines">
-            <div className="line">
-              <SkeletonTexts wordLengths={[2, 4, 3, 6, 2, 7]} useFlex />
-            </div>
-            <div className="line">
-              <SkeletonTexts wordLengths={[3, 2]} />
-            </div>
+        </h3>
+        <div className="lines">
+          <div className="line">
+            <SkeletonTexts wordLengths={[2, 4, 3, 6, 2, 7]} useFlex />
+          </div>
+          <div className="line">
+            <SkeletonTexts wordLengths={[3, 2]} />
           </div>
         </div>
-        <div className="sub-info">
-          <span>
-            <Skeleton width="3rem" />
-          </span>
-        </div>
-      </Content>
-      <Author>
-        <div className="userinfo">
-          <span>
-            <Skeleton width="6rem" />
-          </span>
-        </div>
-        <div className="sub-info">
-          <span>
-            <Skeleton width="6rem" />
-          </span>
-        </div>
-      </Author>
+        <Skeleton width="9rem" height="2rem" borderRadius="99px" />
+      </div>
     </SkeletonBlock>
   );
 }
 
-const StyledLink = styled(Link)`
-  display: block;
-  color: inherit;
-  text-decoration: none;
-`;
+type BlockProps = { lead: boolean; unavailable: boolean };
 
-const Block = styled.div<{ forHome: boolean; forArticle: boolean }>`
-  width: 25rem;
-  background: ${themedPalette.bg_element1};
-  border-radius: 4px;
-  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.04);
-  transition: 0.25s box-shadow ease-in, 0.25s transform ease-in;
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 20px 0 rgba(0, 0, 0, 0.08);
-    ${mediaQuery(1024)} {
-      transform: none;
-    }
-  }
-  margin: 1rem;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-
-  ${(props) =>
-    !props.forHome &&
-    !props.forArticle &&
-    css`
-      ${mediaQuery(1440)} {
-        width: calc(25% - 2rem);
-      }
-      ${mediaQuery(1312)} {
-        width: calc(33% - 1.8125rem);
-      }
-    `}
-
-  ${mediaQuery(1056)} {
-    width: calc(50% - 2rem);
-  }
-  ${mediaQuery(767)} {
-    margin: 0;
-    width: 100%;
-    & + & {
-      margin-top: 1rem;
-    }
-  }
-`;
-
-const Content = styled.div<{ hasImage: boolean; isSkeleton?: boolean; }>`
-  padding: 1rem;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  h4 {
-    font-size: 1rem;
-    margin: 0;
-    margin-bottom: 0.5rem;
-    line-height: 1.5;
-    ${(props) =>
-      props.isSkeleton &&
-      css`
-        text-overflow: initial;
-      `}
-    color: ${themedPalette.text1};
-    ${mediaQuery(767)} {
-      white-space: initial;
-    }
-  }
-  .description-wrapper {
-    flex: 1;
-  }
-  p {
-    margin: 0;
-    word-break: break-word;
-    overflow-wrap: break-word;
-    font-size: 0.875rem;
-    line-height: 1.5;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    ${(props) => props.hasImage ? css`
-      height: 6.5625rem;
-      -webkit-line-clamp: 5;
-    ` : css`
-      height: 13.125rem;
-      -webkit-line-clamp: 10;
-    `}
+const Block = styled.article<BlockProps>`
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  transition: opacity 0.3s var(--ease), filter 0.3s var(--ease);
+  .art {
+    display: block;
+    border-radius: 6px;
     overflow: hidden;
-    text-overflow: ellipsis;  
-    color: ${themedPalette.text2};
-    margin-bottom: 0.5rem;
+    background: ${themedPalette.soft};
   }
-  .sub-info {
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: ${themedPalette.text3};
+  .body {
+    display: grid;
+    gap: 10px;
+    align-content: start;
   }
-`;
-
-const Author = styled.div`
-  padding: 0.625rem 1rem;
-  border-top: 1px solid ${themedPalette.border4};
-  display: flex;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  justify-content: space-between;
-  .userinfo {
-    text-decoration: none;
-    color: inherit;
+  .kick {
+    font-size: 13px;
+    font-weight: 600;
+    color: ${themedPalette.mute};
     display: flex;
-    align-items: center;
-    span {
-      color: ${themedPalette.text1};
+    gap: 8px;
+    flex-wrap: wrap;
+    em,
+    .cat {
+      font-style: normal;
+      color: ${themedPalette.ink};
+    }
+    .offline {
+      color: ${themedPalette.partial};
     }
   }
-  .also {
-    color: ${themedPalette.text3};
-    white-space: nowrap;
+  h2,
+  h3 {
+    margin: 0;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+    a {
+      transition: color 0.2s var(--ease);
+    }
+    ${media.hover} {
+      a:hover {
+        color: ${themedPalette.cite};
+      }
+    }
   }
+  .dek {
+    margin: 0;
+    color: ${themedPalette.ink2};
+    font-size: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  ${(props: BlockProps) =>
+    props.lead &&
+    css`
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid ${themedPalette.line};
+      .art:only-child,
+      .body:only-child {
+        grid-column: 1 / -1;
+      }
+      h2 {
+        font-size: 42px;
+      }
+      .dek {
+        font-size: 17px;
+        -webkit-line-clamp: 4;
+      }
+      ${media.tablet} {
+        h2 {
+          font-size: 36px;
+        }
+      }
+      ${media.phone} {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        h2 {
+          font-size: 30px;
+        }
+      }
+    `}
+
+  ${(props: BlockProps) =>
+    props.unavailable &&
+    css`
+      opacity: 0.45;
+      filter: grayscale(1);
+    `}
 `;
 
 const SkeletonBlock = styled(Block)`
   .skeleton-thumbnail-wrapper {
     width: 100%;
-    padding-top: 52.19%;
+    padding-top: 52.6%;
     position: relative;
     .skeleton-thumbnail {
       position: absolute;
@@ -289,9 +198,7 @@ const SkeletonBlock = styled(Block)`
     }
   }
   .lines {
-    height: 3.9375rem;
-    font-size: 0.875rem;
-    margin-bottom: 1.5rem;
+    font-size: 15px;
     .line {
       display: flex;
     }

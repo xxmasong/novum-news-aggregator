@@ -1,34 +1,38 @@
 import React from 'react';
-import { themedPalette } from '@/styles/themes';
 import styled from 'styled-components';
-import media from '@/styles/media';
+import { themedPalette } from '@/styles/themes';
 
 export interface SearchResultInfoProps {
   count: number;
+  keyword?: string;
+  noun?: 'story' | 'article';
 }
 
-function SearchResultInfo({ count }: SearchResultInfoProps) {
+function SearchResultInfo({ count, keyword, noun = 'story' }: SearchResultInfoProps) {
+  const many = noun === 'story' ? 'stories' : 'articles';
   if (count === 0) {
-    return <Info>No news article found.</Info>;
+    return (
+      <Info role="status">
+        No {many} found{keyword ? <> for <b>{keyword}</b></> : null}. Try fewer or different words.
+      </Info>
+    );
   }
   return (
-    <Info>
-      <b>{count}</b> news articles found.
+    <Info role="status">
+      <b>{count}</b> {count === 1 ? noun : many} found{keyword ? <> for <b>{keyword}</b></> : null}.
     </Info>
   );
 }
 
 const Info = styled.p`
-  margin-bottom: 4rem;
-  font-size: 1.125rem;
+  margin: 0 0 4px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid ${themedPalette.ink};
+  font-size: 15px;
   line-height: 1.5;
-  ${media.small} {
-    font-size: 1rem;
-    margin-bottom: 1rem;
-  }
-  color: ${themedPalette.text2};
+  color: ${themedPalette.mute};
   b {
-    color: ${themedPalette.text1};
+    color: ${themedPalette.ink};
   }
 `;
 

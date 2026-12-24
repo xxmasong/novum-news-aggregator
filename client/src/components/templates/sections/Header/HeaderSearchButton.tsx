@@ -1,44 +1,42 @@
 import styled from 'styled-components';
-import { SearchIcon2 } from '@/static/svg';
 import { Link } from 'react-router-dom';
 import { themedPalette } from '@/styles/themes';
-import { Tooltip } from '@mui/material';
-import { FlexBox } from '@/styles/styled';
 
-function HeaderSearchButton() {
-  const urlForSearch = '/search';
-
-  return (
-    <FlexBox>
-      <Tooltip title="Search" arrow>
-        <SearchButton to={urlForSearch}>
-          <SearchIcon2 />
-        </SearchButton>
-      </Tooltip>
-    </FlexBox>
-  );
-}
-
-const SearchButton = styled(Link)`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  outline: none;
-  border-radius: 50%;
-  color: ${themedPalette.text1};
-  cursor: pointer;
+export const IconLink = styled(Link)`
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: ${themedPalette.ink};
+  &:hover,
+  &:visited {
+    color: ${themedPalette.ink};
+  }
   &:hover {
-    background: ${themedPalette.slight_layer};
+    background: ${themedPalette.soft};
   }
   svg {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
-  margin-right: 1rem;
 `;
+
+function HeaderSearchButton() {
+  return (
+    <IconLink to="/search" aria-label="Search" title="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+    </IconLink>
+  );
+}
 
 export default HeaderSearchButton;

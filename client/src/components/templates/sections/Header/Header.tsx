@@ -1,100 +1,64 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import styled from 'styled-components';
 import HeaderDock from './HeaderDock';
 import OpaqueLayer from '@/components/atoms/OpaqueLayer';
 import AuthModalContainer from '@/components/organisms/auth/AuthModalContainer';
 import { RootState } from '@/store';
-import { useSelector } from 'react-redux';
-import HeaderTab from './HeaderTab';
-import { useEffect, useCallback, useRef, useState } from 'react';
-import styled from 'styled-components';
 import { getScrollTop } from '@/utils/utils';
 import { themedPalette } from '@/styles/themes';
 
 function Header() {
   const layer = useSelector((state: RootState) => state.core.layer);
-  const [visible, setVisible] = useState(false);
-  const blockRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
-  const [marginTop, setMarginTop] = useState(0);
-  
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
+
+  // Slides away while reading down the page and comes back on the way up,
+  // so the phone screen stays content first.
   useEffect(() => {
-    if (!blockRef.current) return;
-    setHeight(blockRef.current.clientHeight);
-    setMarginTop(-1 * blockRef.current.clientHeight);
-  }, []);
-
-  const prevScrollTop = useRef(0);
-  const direction = useRef<'UP' | 'DOWN'>('DOWN');
-  const transitionPoint = useRef(0);
-
-  const onScroll = useCallback(() => {
-    const scrollTop = getScrollTop();
-    const nextDirection = prevScrollTop.current > scrollTop ? 'UP' : 'DOWN';
-
-    if (
-      direction.current === 'DOWN' &&
-      nextDirection === 'UP' &&
-      transitionPoint.current - scrollTop < 0
-    ) {
-      setVisible(true);
-      transitionPoint.current = scrollTop;
-    }
-
-    if (
-      direction.current === 'UP' &&
-      nextDirection === 'DOWN' &&
-      scrollTop - transitionPoint.current < -1 * height
-    ) {
-      transitionPoint.current = scrollTop + height;
-    }
-
-    if (scrollTop < 64) {
-      setVisible(false);
-    }
-
-    setMarginTop(
-      Math.min(0, -1 * height + transitionPoint.current - scrollTop),
-    );
-
-    direction.current = nextDirection;
-    prevScrollTop.current = scrollTop;
-  }, [height]);
-
-  useEffect(() => {
-    document.addEventListener('scroll', onScroll);
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const top = getScrollTop();
+        const delta = top - last.current;
+        if (top < 64) setHidden(false);
+        else if (delta > 6) setHidden(true);
+        else if (delta < -6) setHidden(false);
+        last.current = top;
+      });
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       document.removeEventListener('scroll', onScroll);
     };
-  }, [onScroll]);
+  }, []);
 
   return (
     <Fragment>
       <OpaqueLayer visible={layer} />
       <AuthModalContainer />
-      <HeaderDock/>
-      <HeaderTab/>
-      <FloatingBlock
-        style={
-          visible
-            ? { marginTop: marginTop, display: 'block' }
-            : { display: 'none', }
-        }
-        ref={blockRef}
+      <Sticky
+        className={hidden ? 'is-hidden' : ''}
+        onFocusCapture={() => setHidden(false)}
       >
-        <HeaderDock/>
-        <HeaderTab />
-      </FloatingBlock>
+        <HeaderDock />
+      </Sticky>
     </Fragment>
   );
 }
 
-const FloatingBlock = styled.div`
-  position: fixed;
+const Sticky = styled.header`
+  position: sticky;
   top: 0;
-  background: ${themedPalette.bg_element1};
-  width: 100%;
   z-index: 10;
-  box-shadow: 0px 0 8px rgba(0, 0, 0, 0.08);
+  background: ${themedPalette.paper};
+  border-bottom: 1px solid ${themedPalette.ink};
+  transition: transform 0.35s var(--ease);
+  &.is-hidden {
+    transform: translateY(-100%);
+  }
 `;
 
 export default Header;

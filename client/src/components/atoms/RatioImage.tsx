@@ -39,7 +39,7 @@ const RatioImage: React.FC<RatioImageProps> = ({
       }}
       className={className}
     >
-      <img src={src} alt={alt} />
+      <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" />
     </RatioImageBlock>
   );
 };

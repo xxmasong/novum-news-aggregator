@@ -1,28 +1,29 @@
-import React, { useEffect } from 'react';
-import ArticleHead from '@/components/molecules/article/ArticleHead';
+import React, { useEffect, useMemo } from 'react';
+import { useHistory } from 'react-router-dom';
+import ArticleHead, { useArticleStory } from '@/components/molecules/article/ArticleHead';
 import ArticleContent from '@/components/molecules/article/ArticleContent';
-import { RouteComponentProps, useHistory } from 'react-router-dom';
 import ArticleSkeleton from '@/components/molecules/article/ArticleSkeleton';
+import { StoryLayout } from '@/components/molecules/story/StoryParts';
+import AppBanners from '@/components/molecules/banner/AppBanners';
+import MainResponsive from '@/components/atoms/MainResponsive';
 import RelatedArticle from './RelatedArticle';
 import useArticle from '@/hooks/useArticle';
-import Button from '@/components/atoms/Button';
-import styled from 'styled-components';
-import media from '@/styles/media';
-import { themedPalette } from '@/styles/themes';
-import { MdHome } from 'react-icons/md';
+import useRelatedNews from '@/hooks/useRelatedNews';
+import { storiesFromArticles } from '@/lib/stories';
 
-export interface ArticleViewerOwnProps {
+export interface ArticleViewerProps {
   urlTitle: string;
 }
-export interface ArticleViewerProps
-  extends ArticleViewerOwnProps,
-    RouteComponentProps {}
 
+/** Article page, used for stories built from the article endpoints. */
 const ArticleViewer: React.FC<ArticleViewerProps> = ({
   urlTitle,
 }) => {
   const history = useHistory();
   const { article, loading } = useArticle(urlTitle);
+  const story = useArticleStory();
+  const { articles: relatedArticles, loading: relatedLoading } = useRelatedNews();
+  const related = useMemo(() => storiesFromArticles(relatedArticles), [relatedArticles]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -35,42 +36,25 @@ const ArticleViewer: React.FC<ArticleViewerProps> = ({
   }, [article, history, loading]);
 
   return (
-    <>{loading ? (
-      <ArticleSkeleton />
-    ):(
-      <>
-        <ArticleHead />
-        <ArticleContent />
-        {article && 
-          <ArticleReturn>
-            <Button 
-              color='transparent' 
-              size='large' 
-              onClick={() => history.push('/')}
-            >
-              <MdHome />Back
-            </Button>
-          </ArticleReturn>
-        }        
-        {!loading && article && <RelatedArticle />}
-      </>      
-    )}</>    
+    <MainResponsive>
+      {loading || !story ? (
+        <ArticleSkeleton />
+      ) : (
+        <StoryLayout>
+          <article>
+            <AppBanners offerInstall={false} />
+            <ArticleHead />
+            <ArticleContent />
+          </article>
+          <RelatedArticle
+            story={story}
+            related={related}
+            relatedLoading={relatedLoading}
+          />
+        </StoryLayout>
+      )}
+    </MainResponsive>
   );
 };
-
-const ArticleReturn = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: ${themedPalette.text3};
-  margin-top: 1rem;
-  svg {
-    font-size: 1.5rem;
-    margin-right: 0.5rem;
-  }
-  ${media.small} {
-    margin-top: 0.5rem;
-  }
-`;
 
 export default React.memo(ArticleViewer);

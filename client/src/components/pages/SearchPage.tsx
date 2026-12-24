@@ -16,6 +16,8 @@ function SearchPage({ location }: RouteComponentProps) {
 
   return (
     <SearchTemplate>
+      <h1>Search</h1>
+      <p className="lede">Find a story by topic, place or outlet. Put words in quotes to search headlines only.</p>
       <LargeSearchInput initialKeyword={query.q} />
       <SearchResult keyword={query.q} />
     </SearchTemplate>

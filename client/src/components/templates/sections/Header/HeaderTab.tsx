@@ -1,169 +1,97 @@
+import { useEffect, useMemo, useRef } from 'react';
 import styled from 'styled-components';
 import { useLocation } from 'react-router-dom';
-import { themedPalette } from '@/styles/themes';
-import { MdArrowDropDown } from 'react-icons/md';
-import { useSpring, animated } from 'react-spring';
-import media from '@/styles/media';
 import PlainNavLink from '@/components/atoms/PlainNavLink';
-import MainResponsive from '@/components/atoms/MainResponsive';
-import useToggle from '@/hooks/useToggle';
-import CategoryPicker from '../../../atoms/CategoryPicker';
-import { Stack } from '@mui/system';
 import useAuth from '@/hooks/useAuth';
-import { useEffect, useState } from 'react';
+import useOptions from '@/hooks/useOptions';
+import { themedPalette } from '@/styles/themes';
+import media from '@/styles/media';
+import { categoryLabel } from '@/lib/labels';
 
+/**
+ * Category tabs. Signed-in readers see the categories they follow; everyone
+ * else sees all of them. On a phone the row scrolls sideways under the logo.
+ */
 function HeaderTab() {
   const location = useLocation();
-  const [isAccount, setHasAccount] = useState(""); 
-  const {isAuthorized, validating} = useAuth();
-  const [categoryPicker, toggleCategoryPicker] = useToggle(false);
-  const springStyle = useSpring({
-    left: 
-      location.pathname === '/' ? '0%' : '50%',
-        config: {
-          friction: 0,
-          tension: 0,
-          duration: 0
-        },
-  });
+  const { user } = useAuth();
+  const { categories } = useOptions();
+  const row = useRef<HTMLElement>(null);
 
-  const categoryMatch = location.pathname.match(/^\/category\/(.*)$/);
-  const isArticle = /^\/article\/(.*)$/.test(location.pathname);
-  const isSearch = /^\/search/.test(location.pathname);
-  const isSettings = /^\/account/.test(location.pathname);
-  const isCategory = !!categoryMatch;
-  const category = isCategory ? categoryMatch[1] : "";
+  const tabs = useMemo(() => {
+    const followed = user?.categories
+      ? Object.entries(user.categories)
+          .filter(([, on]) => on === true)
+          .map(([name]) => name)
+      : [];
+    const all = (categories || []).map(({ name }) => name);
+    return (followed.length ? followed : all).filter((name) => name && name !== 'top');
+  }, [user, categories]);
 
-  const onCloseCategoryPicker = () => {
-    toggleCategoryPicker();
-  };
-
+  // Keep the current tab in view when the row scrolls.
   useEffect(() => {
-    if (!validating) {
-      setHasAccount(isAuthorized ? "has": "none");
-    }    
-  }, [validating]);
+    const active = row.current?.querySelector<HTMLElement>('.active');
+    active?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }, [location.pathname, tabs.length]);
 
-  if (isArticle || isSettings || isSearch) 
-    return null;
-    
   return (
-    <MainResponsive>     
-      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between"> 
-        <CategoryWrapper>
-          <TabItem exact to={"/"}>
-            {isAccount !== "" && "Headlines"}
-          </TabItem>
-          <TabItem exact to={"/category/top"}>
-            {isAccount === "none" && "Top News"}
-            {isAccount === "has" && "Categories"}
-          </TabItem>      
-          {!validating && <Indicator style={springStyle} />}
-        </CategoryWrapper>   
-        {(isAccount === "has" && isCategory &&
-          (<OptionWrapper>
-            <Selector onClick={toggleCategoryPicker}>
-              {category.toLowerCase().charAt(0).toUpperCase() + category.slice(1)}
-              <MdArrowDropDown />
-            </Selector>
-            <CategoryPicker
-              category={category}
-              visible={categoryPicker}
-              onClose={onCloseCategoryPicker}
-            />
-          </OptionWrapper>)
-        )}
-      </Stack>
-    </MainResponsive>
+    <Tabs ref={row} aria-label="Categories">
+      <TabItem exact to="/">
+        {categoryLabel('top')}
+      </TabItem>
+      {tabs.map((name) => (
+        <TabItem key={name} exact to={`/category/${name}`}>
+          {categoryLabel(name)}
+        </TabItem>
+      ))}
+    </Tabs>
   );
 }
 
-const CategoryWrapper = styled.div`
+const Tabs = styled.nav`
   display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  position: relative;
-  margin-bottom: 1rem;
-  ${media.xsmall} {
-    width: 100%;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  ${media.phone} {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0 -16px;
+    padding: 0 10px;
+    scroll-padding: 0 10px;
   }
 `;
 
 const TabItem = styled(PlainNavLink)`
+  flex: none;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 6rem;
-  height: 3rem;
-  color: ${themedPalette.text2};
-  text-decoration: none;
-  transition: 0.25s color ease-in-out;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
   font-weight: 600;
-  svg {
-    font-size: 1.5rem;
-    margin-right: 0.5rem;
-  }
-  &.active {
-    color: ${themedPalette.primary2};
-  }
-  ${media.small} {
-    flex: 1;
-    font-size: 1rem;
-    height: 2.5rem;
-  }
-`;
-
-const Indicator = styled(animated.div)`
-  width: 50%;
-  height: 2px;
-  background: ${themedPalette.primary2};
-  position: absolute;
-  bottom: -2px;
-  transition: 0.25s left ease-in-out;
-  ${media.small} {
-    width: 50%;
-  }
-`;
-
-const OptionWrapper = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  position: relative;
-  ${media.small} {
-    justify-content: center;
-  }
-`;
-
-const Selector = styled.div`
-  background: ${themedPalette.bg_element1};
-  height: 2rem;
-  width: 8rem;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  font-weight: 600;
-  color: ${themedPalette.text2};
-  font-size: 0.875rem;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.05);
-  svg {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-  cursor: pointer;
-  @media (hover: hover) and (pointer: fine) {
+  font-size: 14px;
+  color: ${themedPalette.ink2};
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  ${media.hover} {
     &:hover {
-      opacity: 0.75;
+      background: ${themedPalette.soft};
+      color: ${themedPalette.ink};
     }
   }
-  ${media.xsmall} {
-    width: 75%;
-    justify-content: center;
-    margin-bottom: 1rem;
-    font-size: 0.75rem;
+  &.active {
+    color: ${themedPalette.ink};
+    box-shadow: inset 0 -2px 0 ${themedPalette.ink};
+    border-radius: 0;
+  }
+  ${media.tablet} {
+    padding: 0 10px;
   }
 `;
 

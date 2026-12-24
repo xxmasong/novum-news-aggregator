@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import styled, { css } from 'styled-components';
 import { themedPalette } from '@/styles/themes';
-import palette from '@/styles/palette';
 import { useSpring, animated } from 'react-spring';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
@@ -57,18 +56,24 @@ function ToggleSwitch({ value, name, onChange }: ToggleSwitchProps) {
 
 const Block = styled.div<{ active: boolean }>`
   cursor: pointer;
+  position: relative;
   display: flex;
   align-items: center;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -10px -4px;
+  }
   width: 2.875rem;
   height: 1.5rem;
-  background: ${palette.gray6};
+  background: ${themedPalette.border2};
   transition: 0.125s all ease-in;
   border-radius: 1.125rem;
   padding: 0.125rem;
   ${(props) =>
     props.active &&
     css`
-      background: ${themedPalette.primary2};
+      background: ${themedPalette.agree};
     `}
   .circle {
     width: 1.25rem;

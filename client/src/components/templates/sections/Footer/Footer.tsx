@@ -1,40 +1,70 @@
 import styled from 'styled-components';
+import { Link } from 'react-router-dom';
+import MainResponsive from '@/components/atoms/MainResponsive';
+import useAuth from '@/hooks/useAuth';
 import { themedPalette } from '@/styles/themes';
-import { Link } from '@mui/material';
-import { Stack } from '@mui/system';
-import { useState, useEffect } from 'react';
-
-interface FooterContainerProps {
-  isVisible: boolean;
-}
+import media from '@/styles/media';
 
 function Footer() {
-  const [isVisible, setIsVisible] = useState(false);
+  const { user } = useAuth();
 
   return (
-    <FooterContainer isVisible={isVisible}>
-      <Stack alignItems={'center'}>
-        <Link 
-          href="https://linkedin.com/in/zenmasong" 
-          style={{
-            color: themedPalette.text3,
-            textDecoration: 'none',
-          }}
-        >
-          &copy; 2023 by Xeno Masong
-        </Link>
-      </Stack>
+    <FooterContainer>
+      <Row>
+        <span>
+          <b>Novum</b> · a project by{' '}
+          <a href="https://xenitsystems.com" target="_blank" rel="noopener noreferrer">
+            <b>Xen IT Systems</b>
+          </a>
+        </span>
+        <nav aria-label="Footer">
+          <Link to="/">Feed</Link>
+          <Link to="/category/top">Categories</Link>
+          <Link to="/search">Search</Link>
+          {user && <Link to="/account">Settings</Link>}
+        </nav>
+      </Row>
     </FooterContainer>
   );
 };
 
-const FooterContainer = styled.footer<FooterContainerProps>`
-  display: ${props => (props.isVisible ? 'block' : 'none')};
-  background-color: ${themedPalette.bg_page1};
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-  padding: 2em 0;
+const FooterContainer = styled.footer`
+  border-top: 1px solid ${themedPalette.line};
+  background: ${themedPalette.paper};
+  font-size: 13px;
+  color: ${themedPalette.mute};
+`;
+
+const Row = styled(MainResponsive)`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  b {
+    color: ${themedPalette.ink};
+    font-weight: 700;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 -8px;
+  }
+  nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    color: ${themedPalette.ink2};
+    font-weight: 600;
+  }
+  ${media.phone} {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
 `;
 
 export default Footer;

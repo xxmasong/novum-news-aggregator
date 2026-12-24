@@ -19,6 +19,10 @@ const ArticlePage = configuredAsyncComponentLoader(
   () => import('@/components/pages/ArticlePage'), 
   { fallback: <PageTemplate /> }
 );
+const StoryPage = configuredAsyncComponentLoader(
+  () => import('@/components/pages/StoryPage'), 
+  { fallback: <PageTemplate /> }
+);
 const SearchPage = configuredAsyncComponentLoader(
   () => import('@/components/pages/SearchPage'), 
   {fallback: <SearchTemplate><></></SearchTemplate>}
@@ -42,6 +46,7 @@ function PageRouter() {
       <Route path="/" component={HomePage} exact />
       <Route path={`/category/:category(top|${categoryRoutes})`} component={CategoryPage} exact />
       <Route path={`/category/*`} render={() => <Redirect to="/category/top" />}/>
+      <Route path="/story/:id" component={StoryPage} exact />
       <Route path="/article/:urlTitle" component={ArticlePage} />
       <Route path={`/article/*`} render={() => <Redirect to="/" />}/>
       <Route path="/search" component={SearchPage} />

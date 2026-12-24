@@ -1,8 +1,6 @@
 import React, { useRef, useMemo, useEffect } from 'react';
 import styled, { css } from 'styled-components';
 import { themedPalette } from '@/styles/themes';
-import palette from '@/styles/palette';
-import { SearchIcon2 } from '@/static/svg';
 import useToggle from '@/hooks/useToggle';
 import useInput from '@/hooks/useInput';
 import { debounce } from 'throttle-debounce';
@@ -62,9 +60,15 @@ function SearchInput({
       onClick={onClick}
       large={large}
     >
-      <SearchIcon2 />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
       <input
-        placeholder="Search news here ..."
+        type="search"
+        enterKeyHint="search"
+        aria-label="Search stories"
+        placeholder="Search stories, outlets or topics"
         onFocus={toggleFocus}
         onBlur={toggleFocus}
         onKeyPress={onKeyPress}
@@ -77,82 +81,84 @@ function SearchInput({
   );
 }
 
-const SearchInputBlock = styled.div<{ focus: boolean; large?: boolean }>`
+type BlockProps = { focus: boolean; large?: boolean };
+
+const SearchInputBlock = styled.div<BlockProps>`
   display: flex;
-  height: 2.25rem;
+  min-height: 44px;
   border: 1px solid ${themedPalette.border2};
-  padding-left: 0.625rem;
-  padding-right: 0.625rem;
+  border-radius: 12px;
+  background: ${themedPalette.paper};
+  padding-left: 14px;
+  padding-right: 14px;
   align-items: center;
-  transition: all 0.125s ease-in;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
   cursor: text;
   svg {
-    transition: all 0.125s ease-in;
-    margin-right: 0.5rem;
-    width: 1rem;
-    height: 1rem;
-    fill: ${palette.gray5};
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: ${themedPalette.mute};
+    stroke-width: 1.8;
+    stroke-linecap: round;
     flex-shrink: 0;
   }
   input {
-    transition: all 0.125s ease-in;
-    font-size: 0.875rem;
+    font: inherit;
+    font-size: 16px;
     flex: 1;
     display: block;
-    line-height: 1rem;
-    height: 1rem;
+    min-height: 40px;
     padding: 0;
     border: none;
     outline: 0;
     background: transparent;
-    color: ${themedPalette.text2};
+    color: ${themedPalette.ink};
     min-width: 0;
     &::placeholder {
-      color: ${themedPalette.text3};
+      color: ${themedPalette.mute};
+    }
+    &::-webkit-search-cancel-button {
+      cursor: pointer;
     }
   }
 
-  ${(props) =>
+  ${(props: BlockProps) =>
     props.focus &&
     css`
-      border: 1px solid ${themedPalette.border1};
+      border-color: ${themedPalette.ink};
+      box-shadow: 0 0 0 3px ${themedPalette.cite_bg};
       svg {
-        fill: ${palette.gray9};
-      }
-      input {
-        color: ${themedPalette.text1};
+        stroke: ${themedPalette.ink};
       }
     `}
 
-  ${(props) =>
+  ${(props: BlockProps) =>
     props.large &&
     css`
-      height: 4rem;
-      padding: 0 1.5rem;
+      min-height: 60px;
+      padding: 0 20px;
+      border-radius: 16px;
       svg {
-        width: 1.5rem;
-        height: 1.5rem;
-        margin-right: 1.25rem;
+        width: 24px;
+        height: 24px;
+        margin-right: 14px;
       }
       input {
-        font-size: 1.5rem;
-        line-height: 2rem;
-        height: 2rem;
+        font-size: 22px;
       }
-      ${media.small} {
-        height: 2.25rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+      ${media.phone} {
+        min-height: 48px;
+        padding: 0 14px;
+        border-radius: 12px;
         svg {
-          width: 1rem;
-          height: 1rem;
-          margin-right: 0.75rem;
+          width: 20px;
+          height: 20px;
+          margin-right: 10px;
         }
         input {
-          flex: 1;
-          font-size: 1.125rem;
-          line-height: 1.5;
-          height: auto;
+          font-size: 17px;
         }
       }
     `}

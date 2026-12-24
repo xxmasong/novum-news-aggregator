@@ -13,7 +13,7 @@ const ArticlePage: React.FC<ArticlePageProps> = ({ match }) => {
 
   return (
     <PageTemplate>
-      <ArticleViewer urlTitle={urlTitle} />;
+      <ArticleViewer urlTitle={urlTitle} />
     </PageTemplate>
   );
 };

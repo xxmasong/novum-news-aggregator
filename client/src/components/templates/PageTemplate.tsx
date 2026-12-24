@@ -8,6 +8,7 @@ const PageTemplateBlock = styled.div`
 interface PageTemplateProps {
   style?: React.CSSProperties;
   className?: string;
+  children?: React.ReactNode;
 }
 
 const PageTemplate: React.FC<PageTemplateProps> = ({

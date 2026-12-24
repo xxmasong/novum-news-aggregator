@@ -1,17 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import SearchResultInfo from '@/components/molecules/search/SearchResultInfo';
 import ArticleCardList from '@/components/atoms/FlatArticleCardList';
 import useScrollPagination from '@/hooks/useScrollPagination';
+import useStoryFeed from '@/hooks/useStoryFeed';
 import { searchArticles } from '@/services/NewsService';
 import useAuth from '@/hooks/useAuth';
-import Loading from '@/components/molecules/Loading/Loading';
+import { storiesFromArticles } from '@/lib/stories';
 import { NewsDataArticle } from '@/types/news';
 
 export interface SearchResultProps {
   keyword: string;
 }
 
-function SearchResult({ keyword }: SearchResultProps) {
+/** Article search, for when the stories endpoint is unavailable. */
+function FallbackSearchResult({ keyword }: SearchResultProps) {
   const {user} = useAuth();
   const [loading, setLoading] = useState(false);
   const [articles, setArticles] = useState<NewsDataArticle[]>([]);
@@ -27,37 +29,49 @@ function SearchResult({ keyword }: SearchResultProps) {
     if (search.length > 0) {
       const data = await searchArticles(search, country, page, /^".*"$/.test(keyword));
       if (data?.status === 'success') {
-        setArticles([...articles!, ...data.results]);
+        setArticles((prev) => [...prev, ...data.results]);
         setPage(data?.nextPage);
       }  
     }    
     setLoading(false);
-  }, [user, keyword]);
+  }, [user, keyword, page]);
 
   useEffect(() => {
     setArticles([]);
+    setPage("");
     onLoadMoreByOffset();
   }, [keyword]);
 
   useScrollPagination({
     offset: articles?.length,
+    stop: !page,
     onLoadMoreByOffset,
   });
 
-  if (!articles) 
-    return null;
-
-  if (!articles.length && loading)
-    return (<Loading />);
+  const stories = useMemo(() => storiesFromArticles(articles, false), [articles]);
 
   return (
     <>
-      <SearchResultInfo count={articles.length} />
-      <ArticleCardList articles={articles} />
-      {loading && !!articles.length && <Loading />}
+      {!loading && <SearchResultInfo count={stories.length} keyword={keyword} noun="article" />}
+      <ArticleCardList stories={stories} loading={loading} />
     </>
   );
 }
 
+function SearchResult({ keyword }: SearchResultProps) {
+  const q = keyword?.trim() || '';
+  const feed = useStoryFeed({ q, skip: !q });
+
+  if (!q) return null;
+  if (feed.mode === 'fallback') return <FallbackSearchResult keyword={q} />;
+
+  const loading = feed.mode === 'pending' || feed.loading;
+  return (
+    <>
+      {!loading && <SearchResultInfo count={feed.stories.length} keyword={q} noun="story" />}
+      <ArticleCardList stories={feed.stories} loading={loading} showAgreement />
+    </>
+  );
+}
 
 export default SearchResult;

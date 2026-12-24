@@ -1,7 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
 import { themedPalette } from '@/styles/themes';
-import palette from '@/styles/palette';
 
 export type SettingEditButtonProps = {
   onClick?: () => void;
@@ -17,19 +16,19 @@ SettingEditButton.defaultProps = {
 };
 
 const StyledButton = styled.button`
-  outline: none;
-  padding: 0;
+  min-height: 44px;
+  padding: 0 4px;
   border: none;
-  display: inline;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: ${themedPalette.primary1};
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: ${themedPalette.cite};
   background: none;
   cursor: pointer;
-  &:hover,
-  &:focus {
-    color: ${palette.teal4};
+  &:hover {
+    color: ${themedPalette.ink};
   }
 `;
 

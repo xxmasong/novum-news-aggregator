@@ -109,7 +109,7 @@ function SettingUserProfile({
                   Cancel
                 </Button>
                 <Button type="submit">Update</Button>
-                <IconButton onClick={() => setCrypt(!crypt)} sx={{width:32, height:32}}>
+                <IconButton onClick={() => setCrypt(!crypt)} sx={{width:44, height:44}} aria-label={crypt ? 'Show passwords' : 'Hide passwords'}>
                   {crypt ? <MdVisibility /> : <MdVisibilityOff />}
                 </IconButton>
               </div>
@@ -138,9 +138,9 @@ const Section = styled.section`
     h2 {
       margin-top: 1rem;
       margin-bottom: 0;
-      font-size: 1.5rem;
-      line-height: 1.5;
-      color: ${themedPalette.text1};
+      font-size: 30px;
+      line-height: 1.2;
+      color: ${themedPalette.ink};
     }
     p {
       margin-top: 0.25rem;
@@ -150,7 +150,7 @@ const Section = styled.section`
       color: ${themedPalette.text3};
     }
     span {
-      color: ${themedPalette.primary1};
+      color: ${themedPalette.mute};
       font-weight: bold;
     }
     ${media.small} {

@@ -1,230 +1,152 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Link, useHistory } from 'react-router-dom';
+import React, { useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import styled from 'styled-components';
-import { themedPalette } from '../../styles/themes';
 import Skeleton from './Skeleton';
 import SkeletonTexts from './SkeletonTexts';
 import RatioImage from './RatioImage';
-import media from '../../styles/media';
-import { NewsDataArticle } from '@/types/news';
+import AgreementBar from './AgreementBar';
+import { OutletSources } from './OutletChip';
+import { themedPalette } from '@/styles/themes';
+import media from '@/styles/media';
+import { StoryView } from '@/types/story';
 import useNews from '@/hooks/useNews';
-import useHTML from '@/hooks/useHTML';
 import { cardDate } from '@/utils/date';
+import { agreementCounts, storyDek, storyPath } from '@/lib/stories';
+import { categoryLabel } from '@/lib/labels';
 
 interface ArticleCardProps {
-  article: NewsDataArticle;
+  story: StoryView;
+  showAgreement?: boolean;
 }
 
-const FlatArticleCard = ({ article }: ArticleCardProps) => {
-  const history = useHistory();
-  const {preFetchArticle} = useNews();
-  const [title, setTitle] = useState('');
-  const [date, setDate] = useState('');
-  const [source, setSource] = useState('');
-  const [image, setImage] = useState('');
-  const [author, setAuthor] = useState('');
-  const [description, textToHTML] = useHTML();
-  
-  const handleClick = useCallback(() => {
-    preFetchArticle(article);
-    history.push(`/article/${encodeURI(title)}`);
-  }, [title]);
-
-  useEffect(() => {
-    setTitle(article.title.trim());
-    setDate(article.pubDate ? cardDate(article.pubDate) : '');
-    setSource(
-      article?.source_id
-        ? article?.source_id.charAt(0).toUpperCase() + article?.source_id.slice(1)
-        : ''
-    );
-    setImage(article?.image_url || '');
-    setAuthor(article?.creator ? article?.creator.join(', ') : '');
-    textToHTML(article?.description || '');
-  }, [article, description, textToHTML]);
+/** A story as a list row: text on the left, image on the right. */
+const FlatArticleCard = ({ story, showAgreement }: ArticleCardProps) => {
+  const { openStory } = useNews();
+  const to = storyPath(story);
+  const dek = storyDek(story);
+  const counts = showAgreement ? agreementCounts(story) : null;
+  const onOpen = useCallback(() => openStory(story), [openStory, story]);
 
   return (
-    <ArticleCardBlock>
-      <div className="source">
-        {source}
+    <ArticleCardBlock hasImage={!!story.image}>
+      <div className="text">
+        <div className="kick">
+          <em>{categoryLabel(story.category)}</em>
+          {story.updatedAt && <span>{cardDate(story.updatedAt)}</span>}
+        </div>
+        <h3>
+          <Link to={to} onClick={onOpen}>
+            {story.title}
+          </Link>
+        </h3>
+        {dek && <p className="dek">{dek}</p>}
+        <div className="sources">
+          <OutletSources articles={story.articles} show={2} to={to} onOpen={onOpen} />
+        </div>
+        {counts && <AgreementBar {...counts} />}
       </div>
-      {!!image && (
-        <Link 
-          to={`/article/${encodeURI(title)}`} 
-          onClick={handleClick}
-        >
-          <RatioImage
-            widthRatio={1.916}
-            heightRatio={1}
-            src={image}
-            className="article-thumbnail"
-          />
+      {story.image && (
+        <Link to={to} onClick={onOpen} aria-label={story.title} tabIndex={-1} className="art">
+          <RatioImage widthRatio={1.4} heightRatio={1} src={story.image} alt="" />
         </Link>
       )}
-      <Link
-        to={`/article/${encodeURI(title)}`} 
-        onClick={handleClick}
-      >
-        <h2>{title}</h2>
-      </Link>
-      <p>{description}</p>
-      <div className="subinfo">
-        <span>{date}</span>
-        <div className="separator">·</div>
-        <span className="author">
-          <b>{author}</b>
-        </span>
-      </div>
     </ArticleCardBlock>
   );
 };
 
 export function ArticleCardSkeleton() {
   return (
-    <SkeletonBlock>
-      <div className="source">
-        <Skeleton width="5rem" />
-      </div>
-      <div className="article-thumbnail">
-        <div className="thumbnail-skeleton-wrapper">
-          <Skeleton className="skeleton" />
+    <SkeletonBlock hasImage aria-hidden="true">
+      <div className="text">
+        <div className="kick">
+          <Skeleton width="5rem" />
         </div>
-      </div>
-      <h2>
-        <SkeletonTexts wordLengths={[4, 3, 2, 5, 3, 6]} useFlex />
-      </h2>
-      <div className="short-description">
+        <h3>
+          <SkeletonTexts wordLengths={[4, 3, 2, 5, 3, 6]} useFlex />
+        </h3>
         <div className="line">
           <SkeletonTexts wordLengths={[2, 4, 3, 6, 2, 7]} useFlex />
         </div>
-        <div className="line">
-          <SkeletonTexts wordLengths={[3, 2, 3, 4, 7, 3]} useFlex />
-        </div>
-        <div className="line">
-          <SkeletonTexts wordLengths={[4, 3, 3]} />
-        </div>
       </div>
-      <div className="subinfo">
-        <Skeleton width="3em" marginRight="1rem" />
-        <Skeleton width="6em" noSpacing />
+      <div className="art">
+        <div className="thumbnail-skeleton-wrapper">
+          <Skeleton className="skeleton" />
+        </div>
       </div>
     </SkeletonBlock>
   );
 }
 
-const ArticleCardBlock = styled.div`
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-  ${media.small} {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+const ArticleCardBlock = styled.article<{ hasImage: boolean }>`
+  display: grid;
+  grid-template-columns: ${(p: { hasImage: boolean }) => (p.hasImage ? 'minmax(0, 1fr) 180px' : 'minmax(0, 1fr)')};
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid ${themedPalette.line};
+  .text {
+    min-width: 0;
   }
-
-  & > a {
-    color: inherit;
-    text-decoration: none;
-  }
-  &:first-child {
-    padding-top: 0;
-  }
-  .source {
+  .kick {
+    font-size: 13px;
+    font-weight: 600;
+    color: ${themedPalette.mute};
     display: flex;
-    align-items: center;
-    font-size: 0.875rem;
-    color: ${themedPalette.text1};
-    font-weight: bold;
-    a {
-      color: inherit;
-      text-decoration: none;
-      &:hover {
-        color: ${themedPalette.text1};
+    gap: 8px;
+    flex-wrap: wrap;
+    em {
+      font-style: normal;
+      color: ${themedPalette.ink};
+    }
+  }
+  h3 {
+    font-size: 22px;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+    ${media.hover} {
+      a:hover {
+        color: ${themedPalette.cite};
       }
     }
-    margin-bottom: 1.5rem;
-    ${media.small} {
-      margin-bottom: 0.75rem;
-    }
   }
-  .article-thumbnail {
-    margin-bottom: 1rem;
-    ${media.small} {
-    }
-  }
-  line-height: 1.5;
-  h2 {
-    font-size: 1.5rem;
+  .dek {
     margin: 0;
-    color: ${themedPalette.text1};
-    word-break: keep-all;
-    ${media.small} {
-      font-size: 1rem;
-    }
+    color: ${themedPalette.ink2};
+    font-size: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
-  p {
-    margin-bottom: 2rem;
-    margin-top: 0.5rem;
-    font-size: 1rem;
-    color: ${themedPalette.text2};
-    word-break: keep-all;
-    overflow-wrap: break-word;
-    ${media.small} {
-      font-size: 0.875rem;
-      margin-bottom: 1.5rem;
-    }
+  .sources {
+    margin: 10px 0 8px;
   }
-  .subinfo {
-    display: flex;
-    align-items: center;
-    margin-top: 1rem;
-    font-size: 0.875rem;
-    ${media.small} {
-      font-size: 0.75rem;
-    }
-    span {
-    }
-    .separator {
-      margin-left: 0.5rem;
-      margin-right: 0.5rem;
-    }
-    .source {
-      display: flex;
-      align-items: center;
-      color: ${themedPalette.text1};
-      font-weight: bold;
-      &:hover {
-        color: ${themedPalette.text1};
-      }
-    }
+  .art {
+    display: block;
+    border-radius: 6px;
+    overflow: hidden;
+    background: ${themedPalette.soft};
+    align-self: start;
   }
-  .tags-wrapper {
-    margin-bottom: -0.875rem;
-    ${media.small} {
-      margin-bottom: -0.5rem;
+  ${media.phone} {
+    grid-template-columns: ${(p: { hasImage: boolean }) => (p.hasImage ? 'minmax(0, 1fr) 96px' : 'minmax(0, 1fr)')};
+    gap: 14px;
+    h3 {
+      font-size: 19px;
     }
-  }
-
-  & + & {
-    border-top: 1px solid ${themedPalette.border4};
+    .dek {
+      display: none;
+    }
   }
 `;
 
 const SkeletonBlock = styled(ArticleCardBlock)`
-  h2 {
+  .line {
     display: flex;
-    margin-top: 1.375rem;
-    margin-bottom: 0.375rem;
-  }
-  .user-thumbnail-skeleton {
-    width: 3rem;
-    height: 3rem;
-    ${media.small} {
-      width: 2rem;
-      height: 2rem;
-    }
+    font-size: 15px;
   }
   .thumbnail-skeleton-wrapper {
     width: 100%;
-    padding-top: 52.35%;
+    padding-top: 71.4%;
     position: relative;
     .skeleton {
       position: absolute;
@@ -232,24 +154,6 @@ const SkeletonBlock = styled(ArticleCardBlock)`
       left: 0;
       width: 100%;
       height: 100%;
-    }
-  }
-  .short-description {
-    margin-bottom: 2rem;
-    margin-top: 1rem;
-    font-size: 1rem;
-    .line {
-      display: flex;
-    }
-    .line + .line {
-      margin-top: 0.5rem;
-    }
-  }
-  .tags-skeleton {
-    line-height: 1;
-    font-size: 2rem;
-    ${media.small} {
-      font-size: 1.25rem;
     }
   }
 `;

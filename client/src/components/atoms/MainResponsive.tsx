@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { mediaQuery } from '@/styles/media';
+import media from '@/styles/media';
 
 export type MainResponsiveProps = {
   className?: string;
@@ -12,17 +12,15 @@ function MainResponsive({ className, children }: MainResponsiveProps) {
 }
 
 const Block = styled.div`
-  width: 1728px;
+  width: 100%;
+  max-width: 1296px;
   margin-left: auto;
   margin-right: auto;
-  ${mediaQuery(1919)} {
-    width: 1376px;
-  }
-  ${mediaQuery(1440)} {
-    width: 1024px;
-  }
-  ${mediaQuery(1056)} {
-    width: calc(100% - 2rem);
+  padding-left: 28px;
+  padding-right: 28px;
+  ${media.phone} {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 `;
 

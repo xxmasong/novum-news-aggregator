@@ -1,21 +1,25 @@
 import * as React from 'react';
 import styled from 'styled-components';
 import ArticleCard, { ArticleCardSkeleton } from './FlatArticleCard';
-import { themedPalette } from '../../styles/themes';
-import { NewsDataArticle } from '@/types/news';
+import { StoryView } from '@/types/story';
 
-const ArticleCardListBlock = styled.div``;
+const ArticleCardListBlock = styled.div`
+  display: grid;
+`;
 
 interface ArticleCardListProps {
-  articles: NewsDataArticle[];
+  stories: StoryView[];
+  showAgreement?: boolean;
+  loading?: boolean;
 }
 
-const ArticleCardList: React.FC<ArticleCardListProps> = ({ articles }) => {
+const ArticleCardList: React.FC<ArticleCardListProps> = ({ stories, showAgreement, loading }) => {
   return (
     <ArticleCardListBlock>
-      {articles.map((article, id) => (
-        <ArticleCard key={id} article={article} />
+      {stories.map((story) => (
+        <ArticleCard key={story.id} story={story} showAgreement={showAgreement} />
       ))}
+      {loading && <ArticleCardListSkeleton forLoading={!!stories.length} />}
     </ArticleCardListBlock>
   );
 };
@@ -28,17 +32,12 @@ export function ArticleCardListSkeleton({
   forLoading,
 }: ArticleCardListSkeletonProps) {
   return (
-    <ArticleCardListBlock>
-      {forLoading && <Separator />}
-      {Array.from({ length: forLoading ? 1 : 3 }).map((_, i) => (
+    <>
+      {Array.from({ length: forLoading ? 1 : 4 }).map((_, i) => (
         <ArticleCardSkeleton key={i} />
       ))}
-    </ArticleCardListBlock>
+    </>
   );
 }
-
-const Separator = styled.div`
-  border-top: 1px solid ${themedPalette.border4};
-`;
 
 export default ArticleCardList;

@@ -1,49 +1,57 @@
 import * as React from 'react';
 import styled from 'styled-components';
-import { Tooltip } from '@mui/material';
-import { UserIcon } from '@/static/svg';
 import { AuthUser } from '@/types/user';
 import { themedPalette } from '@/styles/themes';
 
 export interface HeaderUserIconProps {
   user: AuthUser|null|undefined;
   onClick: (e: React.MouseEvent) => void;
+  expanded?: boolean;
 }
 
-const HeaderUserIcon: React.FC<HeaderUserIconProps> = ({ user, onClick }) => {
+const initials = (user: AuthUser | null | undefined) => {
+  const source = (user?.name || user?.email || '').trim();
+  if (!source) return '?';
+  const parts = source.split(/[\s@._-]+/).filter(Boolean);
+  return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join('');
+};
+
+const HeaderUserIcon: React.FC<HeaderUserIconProps> = ({ user, onClick, expanded }) => {
   return (
-    <Tooltip title={user?.name || "My Account"} arrow>
-      <HeaderUserIconBlock onClick={onClick}>
-        <UserIcon />
-      </HeaderUserIconBlock>
-    </Tooltip>  
+    <HeaderUserIconBlock
+      type="button"
+      onClick={onClick}
+      aria-label={`Account${user?.name ? `: ${user.name}` : ''}`}
+      aria-haspopup="menu"
+      aria-expanded={!!expanded}
+    >
+      <span aria-hidden="true">{initials(user)}</span>
+    </HeaderUserIconBlock>
   );
 };
 
-const HeaderUserIconBlock = styled.div`
+const HeaderUserIconBlock = styled.button`
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  border-radius: 12px;
   cursor: pointer;
-  svg {
-    display: block;
-    height: 2rem;
-    width: 2rem;
-    box-shadow: 0px 0 8px rgba(0, 0, 0, 0.085);
-    transition: 0.125s all ease-in;
-    border-radius: 50%;
-    object-fit: cover;
-    font-size: 1.5rem;
-    color: ${themedPalette.text3};
-    margin-left: 0.25rem;
-    margin-right: -0.4375rem;
-  }
-  display: flex;
-  align-items: center;
   &:hover {
-    img {
-      box-shadow: 0px 0 12px rgba(0, 0, 0, 0.1);
-    }
-    svg {
-      color: ${themedPalette.text1};
-    }
+    background: ${themedPalette.soft};
+  }
+  span {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: ${themedPalette.ink};
+    color: ${themedPalette.paper};
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
   }
 `;
 

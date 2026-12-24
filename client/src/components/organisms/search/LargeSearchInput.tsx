@@ -5,7 +5,7 @@ import qs from 'qs';
 import { useHistory } from 'react-router-dom';
 
 const StyledSearchInput = styled(SearchInput)`
-  margin-bottom: 1.5rem;
+  margin-bottom: 20px;
 `;
 
 function LargeSearchInput({
