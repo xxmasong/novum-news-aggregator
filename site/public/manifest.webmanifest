@@ -1,12 +1,12 @@
 {
   "name": "Novum",
   "short_name": "Novum",
-  "description": "Pick a country and the categories you follow. Novum builds your home feed from them and keeps the choice with your account.",
+  "description": "Every story, every side, with sources. Novum groups the same event from every outlet into one story.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "hsl(10 14% 7%)",
-  "theme_color": "hsl(10 14% 7%)",
+  "background_color": "#F4F3EF",
+  "theme_color": "#FDFDFB",
   "icons": [
     {
       "src": "/site/icon-192.png",

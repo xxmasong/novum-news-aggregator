@@ -3,120 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Novum · News reader</title>
-<meta name="description" content="Pick a country and the categories you follow. Novum builds your home feed from them and keeps the choice with your account.">
-<meta name="theme-color" content="hsl(10 14% 7%)" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="hsl(10 14% 96%)" media="(prefers-color-scheme: light)">
+<title>Novum · Every story, every side, with sources</title>
+<meta name="description" content="Novum groups the same event from every outlet into one story, writes a short brief where every line links back to its source, and shows where reports agree or clash.">
+<meta name="theme-color" content="#14171B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDFDFB" media="(prefers-color-scheme: light)">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/site/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/site/landing.css">
 <script src="/site/theme.js"></script>
 </head>
-<body class="hero-editorial feat-rows" id="top">
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="wrap header-row">
-    <a class="brand" href="/" aria-label="Novum by Xen IT Systems">
-      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M24 1L45 12V36L24 47L3 36V12ZM9 15L16 11L24 19L32 11L39 15L30 24L39 33L32 37L24 29L16 37L9 33L18 24Z" fill="currentColor" fill-rule="evenodd"/></svg>
-      <span class="brand-text"><span class="brand-company">Xen IT Systems</span><span class="brand-product">Novum</span></span>
+    <a class="logo" href="/" aria-label="Novum, home">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 23V9l14 14V9" class="logo-n" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Novum
     </a>
     <nav class="header-nav" aria-label="Main">
-      <a href="#features">Features</a><a href="#how">How it works</a><a href="#stack">Stack</a>
+      <a href="#features">How it works</a><a href="#install">Install</a>
     </nav>
     <div class="header-actions">
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" data-theme-toggle>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="icon-sun"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="icon-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <button class="icon-button" type="button" aria-label="Switch between light and dark mode" data-theme-toggle>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="icon-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="icon-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       </button>
-      <a class="btn btn-primary" href="/login">Sign in</a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-sheet" data-menu>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span class="sr-only">Menu</span>
-      </button>
+      <a class="btn btn-primary" href="/login">Open feed</a>
     </div>
   </div>
-  <div class="menu-sheet" id="menu-sheet" hidden>
-    <a href="#features">Features</a><a href="#how">How it works</a><a href="#stack">Stack</a><a href="/login">Sign in</a>
-  </div>
 </header>
+
 <main id="main">
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">News reader</p>
-        <h1>Your country, your categories, one feed.</h1>
-        <p class="lead">Pick a country and the categories you follow. Novum builds your home feed from them and keeps the choice with your account.</p>
+        <h1>Every story, every side, with sources.</h1>
+        <p class="lead">Novum groups the same event from every outlet into one story, writes a short brief where every line links back to its source, and shows where reports agree or clash.</p>
         <div class="actions">
-          <a class="btn btn-primary btn-lg" href="/login">Sign in</a>
-          <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+          <a class="btn btn-primary btn-lg" href="/login">Read today’s stories</a>
+          <button class="btn btn-ghost btn-lg" type="button" data-install hidden>Install the app</button>
+          <a class="btn btn-ghost btn-lg" href="#features" data-install-alt>See how it works</a>
         </div>
       </div>
-      <figure class="hero-visual" data-shot>
-        <div class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i><span>novum</span></div>
-        <img src="/site/screen.png" width="1280" height="800" alt="Novum running, signed in to the demo account" loading="eager" onerror="this.closest('[data-shot]').classList.add('no-shot')">
-        <ul class="shot-fallback"><li>React</li><li>Redux Toolkit</li><li>Material UI</li><li>Laravel</li><li>Sanctum</li></ul>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="features" data-reveal>
-    <div class="wrap">
-      <p class="eyebrow">Features</p>
-      <h2>What Novum does</h2>
-      <div class="feats">
-      <article class="feat"><span class="feat-n">01</span><h3>Personal home feed</h3><p>Your country and categories shape the headlines you see first.</p></article>
-      <article class="feat"><span class="feat-n">02</span><h3>Browse, search, keep scrolling</h3><p>Open a category or search a topic; more stories load as you scroll.</p></article>
-      <article class="feat"><span class="feat-n">03</span><h3>Related stories</h3><p>Each article shows related coverage next to it, in light or dark mode.</p></article>
+      <div class="stack3" aria-label="What a story looks like in Novum" role="img">
+        <div class="mini">
+          <div class="kick"><em>One card</em><span>4 sources</span></div>
+          <span class="bar bar-lg"></span><span class="bar bar-md"></span>
+          <div class="chips"><span class="chip"><i style="background:#1D47C9">A</i>Outlet A</span><span class="chip"><i style="background:#0F766E">B</i>Outlet B</span><span class="more">+2 sources</span></div>
+        </div>
+        <div class="mini">
+          <div class="kick"><em>Story brief</em></div>
+          <p class="brief"><span class="bar bar-in"></span> <span class="cite">1</span><span class="cite">2</span> <span class="bar bar-in short"></span> <span class="cite">3</span></p>
+        </div>
+        <div class="mini">
+          <div class="kick"><em>Agree vs. disagree</em></div>
+          <div class="agree" aria-hidden="true"><span style="flex:6;background:var(--ok)"></span><span style="flex:3;background:var(--amber)"></span><span style="flex:2;background:var(--red)"></span></div>
+          <small>Facts shared · partial · in dispute</small>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-how" id="how" data-reveal>
-    <div class="wrap how-grid">
-      <div>
-        <p class="eyebrow">How it works</p>
-        <h2>From sign-in to result</h2>
-      </div>
-      <p class="how-text">A React client talks to a Laravel API. Laravel signs you in with Sanctum and fetches articles from NewsData.io.</p>
+  <section class="feat" id="features" aria-label="How it works">
+    <div class="wrap feat-grid">
+      <div><span class="big">1 card</span><h2>per event</h2><p>Many rewrites of one wire story become one card, with every outlet that ran it shown as a chip.</p></div>
+      <div><span class="big">Every line</span><h2>has a source</h2><p>The story brief is three to five sentences. Tap any number to see which outlet said it, then open the original.</p></div>
+      <div><span class="big">3 columns</span><h2>agree, partial, clash</h2><p>See what most outlets report, what only some do, and where their numbers or dates disagree.</p></div>
     </div>
   </section>
 
-  <section class="section" id="stack" data-reveal>
-    <div class="wrap">
-      <p class="eyebrow">Built with</p>
-      <ul class="stack"><li>React</li><li>Redux Toolkit</li><li>Material UI</li><li>Laravel</li><li>Sanctum</li></ul>
-    </div>
+  <section class="wrap stack-row" aria-label="Built with">
+    <p>A React and Redux Toolkit client, installable as a PWA, on a Laravel API that groups articles into stories.</p>
+    <ul class="stack"><li>React</li><li>Redux Toolkit</li><li>styled-components</li><li>Material UI</li><li>Laravel</li><li>Sanctum</li></ul>
   </section>
 
-  <section class="cta" data-reveal>
-    <div class="wrap cta-box">
-      <h2>Build the front page you actually read.</h2>
-      <a class="btn btn-primary btn-lg" href="/login">Sign in to Novum</a>
+  <section class="wrap" id="install">
+    <div class="pwa">
+      <div><h2>Take Novum with you</h2><p>Install it on your phone or desktop. Stories you have opened stay readable offline.</p></div>
+      <button class="btn btn-invert btn-lg" type="button" data-install hidden>Install Novum</button>
+      <p class="pwa-hint" data-install-hint>In your browser menu, choose <b>Install app</b> or <b>Add to Home Screen</b>.</p>
     </div>
   </section>
 </main>
+
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="#top" aria-label="Novum by Xen IT Systems">
-      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M24 1L45 12V36L24 47L3 36V12ZM9 15L16 11L24 19L32 11L39 15L30 24L39 33L32 37L24 29L16 37L9 33L18 24Z" fill="currentColor" fill-rule="evenodd"/></svg>
-      <span class="brand-text"><span class="brand-company">Xen IT Systems</span><span class="brand-product">Novum</span></span>
-    </a>
-      <p>News reader. Build the front page you actually read.</p>
-    </div>
-    <nav aria-label="Novum"><h2>Novum</h2><a href="#features">Features</a><a href="#how">How it works</a><a href="#stack">Stack</a><a href="/login">Sign in</a></nav>
-    <nav aria-label="Xen IT Systems"><h2>Xen IT Systems</h2><a href="https://xenitsystems.com">Company site</a><a href="https://projects.xenitsystems.com">All projects</a><a href="https://profile.xenitsystems.com">Xeno Masong, founder</a></nav>
-  </div>
-  <div class="wrap footer-bottom">
-    <p>© 2026 Novum. <span>A product of Xen IT Systems.</span></p>
-    <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" data-theme-toggle>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="icon-sun"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="icon-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      </button>
+  <div class="wrap footer-row">
+    <span><b>Novum</b> · a project by <b>Xen IT Systems</b></span>
+    <nav aria-label="Xen IT Systems">
+      <a href="https://xenitsystems.com">Company site</a>
+      <a href="https://projects.xenitsystems.com">All projects</a>
+      <a href="https://profile.xenitsystems.com">Xeno Masong, founder</a>
+    </nav>
   </div>
 </footer>
 <script src="/site/landing.js" defer></script>

@@ -1,20 +1,37 @@
 (function () {
-  var header = document.querySelector('[data-header]');
-  var onScroll = function () { header.classList.toggle('is-scrolled', scrollY > 8); };
-  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+  // Install: the browser's prompt when it offers one, otherwise a short hint.
+  var deferred = null;
+  var buttons = document.querySelectorAll('[data-install]');
+  var alts = document.querySelectorAll('[data-install-alt]');
+  var hints = document.querySelectorAll('[data-install-hint]');
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var show = function (on) {
+    buttons.forEach(function (b) { b.hidden = !on; });
+    alts.forEach(function (a) { a.hidden = on; });
+    hints.forEach(function (h) { h.hidden = on || standalone; });
+  };
+  show(false);
+  if (standalone) hints.forEach(function (h) { h.textContent = 'Novum is installed on this device.'; h.hidden = false; });
 
-  var button = document.querySelector('[data-menu]'), sheet = document.getElementById('menu-sheet');
-  var setMenu = function (open) { button.setAttribute('aria-expanded', String(open)); sheet.hidden = !open; };
-  button.addEventListener('click', function () { setMenu(sheet.hidden); });
-  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { setMenu(false); button.focus(); } });
-
-  var sections = document.querySelectorAll('[data-reveal]');
-  if (!('IntersectionObserver' in window)) { sections.forEach(function (s) { s.classList.add('is-in'); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -12% 0px' });
-  sections.forEach(function (s) { io.observe(s); });
+  addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    show(true);
+  });
+  addEventListener('appinstalled', function () {
+    deferred = null;
+    show(false);
+    hints.forEach(function (h) { h.textContent = 'Novum is installed. Open it from your home screen.'; h.hidden = false; });
+  });
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!deferred) return;
+      var event = deferred;
+      deferred = null;
+      event.prompt();
+      event.userChoice.finally(function () { show(false); });
+    });
+  });
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
 })();
