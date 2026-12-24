@@ -105,6 +105,7 @@ The method uses a fixed golden set of real RSS headlines and summaries, a source
 - On the live demo, model answers for Ask are switched off; Ask shows the most relevant cited articles instead.
 - Forecasts are new, so the track record has no settled results yet.
 - Forecasts are estimates, not financial advice.
+- Philippine data covers peso rates, weather and yearly inflation only; fuel prices and the stock exchange are left out (PDF-only or paid sources).
 
 ## Tech stack
 
@@ -130,6 +131,8 @@ php artisan serve
 ```
 
 The seed builds the demo research board from articles already in the database. On a fresh database, run `php artisan novum:ingest` and then `php artisan db:seed --class=BoardDemoSeeder`.
+
+To fill the Philippine data page once (about two years of history; the scheduler keeps it current daily), run `php artisan novum:series`. Until it has run, each series shows "No data yet".
 
 Set `APP_URL`, `DB_CONNECTION`, and `DB_DATABASE`. Model-backed briefs are optional. To enable them, set `NOVUM_AI_URL`, `NOVUM_AI_SECRET`, and `NOVUM_AI_TIMEOUT`. Ask also uses `NOVUM_ASK_URL` and `NOVUM_ASK_SECRET`. Never commit either environment file.
 

@@ -19,6 +19,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('novum:forecast')->dailyAt('23:00')->withoutOverlapping();
         $schedule->command('novum:resolve')->dailyAt('22:30')->withoutOverlapping();
         $schedule->command('novum:ledger')->dailyAt('00:05');
+        $schedule->command('novum:series')->dailyAt('16:30')->withoutOverlapping();
     }
 
     /**
