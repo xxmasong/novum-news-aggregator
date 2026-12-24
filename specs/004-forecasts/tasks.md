@@ -13,4 +13,6 @@
 ## Phase 2–4
 - [x] Is X affected? server + worker (POST /api/news/affected)
 - [x] Is X affected? screen (/affected)
+- [x] Phase 3: research board (Dealflow merge): boards, roles (owner, member, viewer), stages, notes, facts with sources, history, demo seed (GET/POST/PATCH/DELETE /api/news/board/*)
+- [x] Research board screen (/board) with a header link
 - [ ] See plan.md

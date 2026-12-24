@@ -32,6 +32,10 @@ One event can produce many articles with different headlines, details, and empha
   - After the deadline, a daily job checks cited later news. It settles the forecast or marks it “couldn’t be checked.”
   - The public track record shows Brier score, skill against a coin flip, and “of our last N likely calls, H happened.”
   - Probabilities appear as “7 in 10” plus a likelihood word. They are estimates, never advice.
+- **Research board** (`/board`)
+  - A team board moves companies and subjects through Watching, Researching, Affected and Prediction.
+  - Each item has notes, facts that must cite a Novum article, related open forecasts, the “Is it affected?” result and an append-only history that survives deletes.
+  - Owners and members can change the board; viewers and visitors can only read it.
 
 ## How it works
 
@@ -125,6 +129,8 @@ php artisan migrate --seed
 php artisan serve
 ```
 
+The seed builds the demo research board from articles already in the database. On a fresh database, run `php artisan novum:ingest` and then `php artisan db:seed --class=BoardDemoSeeder`.
+
 Set `APP_URL`, `DB_CONNECTION`, and `DB_DATABASE`. Model-backed briefs are optional. To enable them, set `NOVUM_AI_URL`, `NOVUM_AI_SECRET`, and `NOVUM_AI_TIMEOUT`. Ask also uses `NOVUM_ASK_URL` and `NOVUM_ASK_SECRET`. Never commit either environment file.
 
 Start the client in another terminal:
@@ -161,5 +167,4 @@ Vitest covers forecast wording and date labels, follows, personal-feed reasons, 
 ## What's next
 
 - Add “Is X affected?” with cited exposure chains for companies, products, and places.
-- Add shared research boards with sourced company facts and history.
 - Add public Philippine fuel, inflation, foreign-exchange, market, and weather data series.
