@@ -16,6 +16,8 @@ class Kernel extends ConsoleKernel
             ->everyFifteenMinutes()
             ->withoutOverlapping(30)
             ->runInBackground();
+        $schedule->command('novum:forecast')->dailyAt('23:00')->withoutOverlapping();
+        $schedule->command('novum:ledger')->dailyAt('00:05');
     }
 
     /**

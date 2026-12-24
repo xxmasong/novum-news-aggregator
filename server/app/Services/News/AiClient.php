@@ -74,6 +74,44 @@ class AiClient
     }
 
     /**
+     * Request forecasts for a story. Returns the forecast list, or null on failure.
+     */
+    public function forecast(array $story, array $articles, string $today): ?array
+    {
+        if (!$this->enabled()) {
+            return null;
+        }
+
+        try {
+            $response = Http::withToken(config('novum.ai_secret'))
+                ->withUserAgent(config('novum.user_agent'))
+                ->acceptJson()
+                ->asJson()
+                ->timeout(config('novum.ai_timeout', 45))
+                ->connectTimeout(10)
+                ->post(rtrim(config('novum.ai_url'), '/') . '/forecast', [
+                    'story' => [
+                        ...$story,
+                        'articles' => array_values($articles),
+                    ],
+                    'today' => $today,
+                ]);
+        } catch (Throwable $e) {
+            Log::warning('novum:forecast request failed', ['story' => $story['id'] ?? null, 'error' => $e->getMessage()]);
+            return null;
+        }
+
+        if (!$response->successful()) {
+            Log::warning('novum:forecast request failed', ['story' => $story['id'] ?? null, 'status' => $response->status()]);
+            return null;
+        }
+
+        $decoded = json_decode($response->body(), true);
+
+        return is_array($decoded) && is_array($decoded['forecasts'] ?? null) ? $decoded['forecasts'] : null;
+    }
+
+    /**
      * Ask the endpoint's judge to label claims against only the sources they cite.
      * Returns the decoded response (['results' => [...], 'meta' => [...]]), or null on any failure.
      *

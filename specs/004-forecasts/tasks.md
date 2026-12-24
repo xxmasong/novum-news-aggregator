@@ -3,8 +3,8 @@
 ## Phase 1
 - [x] Migration + models: forecasts, forecast_sources, ledger_days
 - [x] ForecastValidator (rules above) + unit tests
-- [ ] Worker route /forecast with inlined json_schema + cleaning (same approach as /brief)
-- [ ] novum:forecast command + feature test with Http::fake
+- [x] Worker route /forecast with inlined json_schema + cleaning (same approach as /brief)
+- [x] novum:forecast command + feature test with Http::fake
 - [ ] novum:resolve command + Brier scoring + feature test
 - [x] Daily ledger fingerprint (SHA-256 over the day's rows in id order) + test
 - [x] API endpoints + feature tests
