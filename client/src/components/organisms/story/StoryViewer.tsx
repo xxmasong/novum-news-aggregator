@@ -6,6 +6,7 @@ import StoryBrief from '@/components/molecules/story/StoryBrief';
 import AgreeDisagree from '@/components/molecules/story/AgreeDisagree';
 import FramingStrip from '@/components/molecules/story/FramingStrip';
 import Timeline from '@/components/molecules/story/Timeline';
+import SourceCoverage from '@/components/molecules/story/SourceCoverage';
 import { StoryLayout } from '@/components/molecules/story/StoryParts';
 import ArticleSkeleton from '@/components/molecules/article/ArticleSkeleton';
 import AppBanners from '@/components/molecules/banner/AppBanners';
@@ -56,6 +57,8 @@ function StoryViewer({ id }: StoryViewerProps) {
     );
   }
 
+  const hasBrief = !!story.brief?.sentences.some((s) => s.text);
+
   return (
     <MainResponsive>
       <StoryLayout>
@@ -63,6 +66,7 @@ function StoryViewer({ id }: StoryViewerProps) {
           <AppBanners offerInstall={false} />
           <StoryHead story={story} />
           <StoryBrief story={story} active={active} onCite={onCite} />
+          {!hasBrief && <SourceCoverage story={story} />}
           <AgreeDisagree story={story} active={active} onCite={onCite} />
           <FramingStrip story={story} />
           <Timeline story={story} active={active} onCite={onCite} />

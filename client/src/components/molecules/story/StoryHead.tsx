@@ -46,7 +46,7 @@ function StoryHead({ story, dek }: StoryHeadProps) {
 
 const Head = styled.div`
   h1 {
-    font-size: 48px;
+    font-size: clamp(30px, 1.1rem + 2.2vw, 48px);
     line-height: 1.04;
     margin: 10px 0 14px;
     overflow-wrap: anywhere;
@@ -65,15 +65,7 @@ const Head = styled.div`
     overflow: hidden;
     background: ${themedPalette.soft};
   }
-  ${media.tablet} {
-    h1 {
-      font-size: 42px;
-    }
-  }
   ${media.phone} {
-    h1 {
-      font-size: 32px;
-    }
     .dek {
       font-size: 17px;
     }
