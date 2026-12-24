@@ -5,6 +5,7 @@ namespace App\Http\Tables;
 use App\Http\Props\RouteProps;
 use App\Http\Props\Routes\AuthenticationRouteProps;
 use App\Http\Props\Routes\AccountRouteProps;
+use App\Http\Props\Routes\AskRouteProps;
 use App\Http\Props\Routes\CommonRouteProps;
 use App\Http\Props\Routes\NewsRouteProps;
 
@@ -24,6 +25,7 @@ class RoutesTable extends RouteProps
             NewsRouteProps::SOURCES,
             NewsRouteProps::STORIES,
             NewsRouteProps::STORY,
+            AskRouteProps::ASK,
             AccountRouteProps::UPDATE_USER,
             AccountRouteProps::UPDATE_COUNTRY,
             AccountRouteProps::UPDATE_CATEGORY,
