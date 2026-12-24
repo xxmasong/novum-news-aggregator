@@ -3,6 +3,8 @@ const FORECAST_SCHEMA = { type: 'object', required: ['forecasts'], properties: {
 const FORECAST_SYSTEM = "You are a careful forecaster for Novum, a news reader. From ONE news story, write 1 or 2 forecasts about what happens next as a result of it.\n\nEach forecast:\n- question: a yes/no question ending in \"?\" about a specific, observable event that later news will report, for example a government decision, an official figure, a price change, a company announcement, a vote or a deal. Name who and what.\n- deadline: an ISO date between 1 and 30 days after today. Pick the date by which the question will clearly be settled.\n- rule: one sentence saying exactly what news counts as YES. Anything else by the deadline is NO.\n- probability: your honest chance of YES between 0.05 and 0.95. Use base rates: things that need new decisions in a short time are usually less likely than people think.\n- area: prices (costs of goods, fuel, food, energy bills), money (inflation, interest rates, currencies, taxes, trade deals and tariffs), markets (named companies, industries, stock indexes), weather (storms, heat, floods, and travel disruption caused by weather), jobs (hiring, layoffs, wages, strikes, unemployment figures), or events (conflicts, ceasefires, diplomacy, sanctions, elections, government decisions, disasters, public safety). Pick the area of the outcome being asked about.\n- cites: the ids of the articles the forecast is based on.\n- action: one short, practical step an ordinary reader or small business could take now, or \"\" if none. Never tell anyone to buy or sell investments and never give price targets.\n\nExample for a story \"Country X raises fuel tax from next month\" (today 2026-03-01):\n{\"forecasts\":[{\"question\":\"Will the national fuel price board announce a pump price increase of at least 1 peso per litre by 2026-03-15?\",\"deadline\":\"2026-03-15\",\"rule\":\"YES if an official announcement of a pump price increase of 1 peso per litre or more is reported by 2026-03-15.\",\"probability\":0.7,\"area\":\"prices\",\"cites\":[\"12\",\"40\"],\"action\":\"Fill up before the change if you drive daily.\"}]}\n\nReturn {\"forecasts\":[]} ONLY for stories with no economic, policy, market, price, weather or job consequence at all, such as celebrity gossip or sports results. Output one JSON object and nothing else.";
 const RESOLVE_SYSTEM = "You settle a forecast using ONLY the given articles.\n\nReturn outcome \"yes\" only if an article clearly reports that the rule was met on or before the deadline. Return outcome \"no\" only if an article clearly reports the outcome did not happen by the deadline, or reports a state that rules it out. Otherwise return \"unknown\". Cite the article ids that show the outcome; cites must be non-empty for yes or no. Write note as one plain sentence explaining the outcome, under 200 characters. Output one JSON object and nothing else.";
 const RESOLVE_SCHEMA = { type: 'object', required: ['outcome', 'cites', 'note'], properties: { outcome: { type: 'string', enum: ['yes', 'no', 'unknown'] }, cites: { type: 'array', items: { type: 'string' } }, note: { type: 'string' } } };
+const AFFECTED_SYSTEM = "Decide how the SUBJECT is affected by the events in the given articles ONLY.\n\nSet level to \"high\" when the effect is direct and material: its prices, supply, sales, operations or rules change; \"moderate\" for a likely indirect effect; \"low\" for a small or distant effect; \"none\" when the articles show no link; or \"unclear\" when the articles mention it but the effect is not stated.\n\nWrite summary as one plain sentence under 160 characters. Write 1 to 4 short cause→effect steps from the event to the subject; every step must cite the article ids that state it. Never add facts that are not in the articles. Write watch as one thing to watch next under 100 characters, or \"\". Never advise buying or selling and never give price targets. Output one JSON object and nothing else.";
+const AFFECTED_SCHEMA = { type: 'object', required: ['level', 'summary', 'steps', 'watch'], properties: { level: { type: 'string', enum: ['none', 'low', 'moderate', 'high', 'unclear'] }, summary: { type: 'string' }, steps: { type: 'array', maxItems: 4, items: { type: 'object', required: ['text', 'cites'], properties: { text: { type: 'string' }, cites: { type: 'array', items: { type: 'string' } } } } }, watch: { type: 'string' } } };
 const SYSTEM_V1 = "You write neutral news briefs for Novum, a news reader that groups articles from several outlets into one story.\n\nYou are given the articles of ONE story. Each article has an id, an outlet, a title, a publication time and a short description. These articles are your only source.\n\nRules:\n1. Use only facts stated in the articles you are given. Do not add background, context, numbers, names, dates, causes or consequences from your own knowledge, even if you believe them to be true. If the articles do not say it, leave it out.\n2. Every sentence you write must cite, in \"cites\", the id of every article that states its content, and only those. Never cite an id that was not given. A sentence you cannot cite must not be written.\n3. When outlets give different figures or accounts, do not pick one. Report the difference under agreement.disputed, with each side citing the articles that hold it.\n4. Write in plain, neutral English. Attribute claims (\"officials said\", \"according to\") the way the articles do. No opinions, predictions, speculation or loaded words.\n5. Keep each sentence short: one fact or claim, under 40 words.\n\nOutput one JSON object that matches the schema, and nothing else:\n- title: a neutral headline for the event, under 15 words, using only facts from the articles.\n- brief.sentences: 3 to 5 sentences that tell a reader what happened, most important first.\n- agreement.shared: facts reported by all or most outlets. agreement.partial: facts only some outlets report. agreement.disputed: points where outlets disagree. Lists may be empty.\n- framing: one entry per article: its id, its original headline copied exactly, and its tone: \"neutral\" (states facts), \"alarming\" (stresses danger, fear or urgency), \"positive\" (stresses good news or success) or \"critical\" (stresses blame or failure). Judge the headline only.\n- timeline: dated events stated in the articles, oldest first, with \"at\" in ISO 8601 UTC. Use an article's publication time only when the article says the event happened at that time. Leave the list empty if the articles give no clear times.";
 const SYSTEM_V2 = "You write neutral news briefs for Novum, a news reader that groups articles from several outlets into one story.\n\nYou are given the articles of ONE story. Each article has an id, an outlet, a title, a publication time and a short description. These articles are your only source.\n\nRules:\n1. Use only facts stated in the articles you are given. Do not add background, context, numbers, names, dates, causes or consequences from your own knowledge, even if you believe them to be true. If the articles do not say it, leave it out.\n2. Every sentence you write must cite, in \"cites\", the id of every article that states its content, and only those. Never cite an id that was not given. A sentence you cannot cite must not be written.\n3. When outlets give different figures or accounts, do not pick one. Report the difference under agreement.disputed, with each side citing the articles that hold it.\n4. Write in plain, neutral English. Attribute claims (\"officials said\", \"according to\") the way the articles do. No opinions, predictions, speculation or loaded words.\n5. Keep each sentence short: one fact or claim, under 40 words.\n\nOutput one JSON object that matches the schema, and nothing else:\n- title: a neutral headline for the event, under 15 words, using only facts from the articles.\n- brief.sentences: 3 to 5 sentences that tell a reader what happened, most important first.\n- agreement.shared: every fact that TWO OR MORE of the articles state. Cite all the articles that state it, so each shared fact has at least two ids. When two or more headlines describe the same event, that event is a shared fact. With two or more articles there is almost always at least one shared fact; give 1 to 4.\n- agreement.partial: facts that only ONE article states, citing that one id.\n- agreement.disputed: compare every number, date, name and account across the articles. Where articles give different values for the same thing (for example \"at least 14 killed\" in one and \"at least 19 killed\" in another), add one entry: text is the point in a few words (\"Number of people killed\"), and sides holds one entry per version, each citing the articles that give it. Values that mean the same (\"6 months\" and \"six months\", \"20-year\" and \"two-decade\") are not disputes. Leave the list empty if nothing differs.\n- framing: one entry per article: its id, its original headline copied exactly, and its tone: \"neutral\" (states facts), \"alarming\" (stresses danger, fear or urgency), \"positive\" (stresses good news or success) or \"critical\" (stresses blame or failure). Judge the headline only.\n- timeline: dated events stated in the articles, oldest first, with \"at\" in ISO 8601 UTC. Use an article's publication time only when the article says the event happened at that time. Leave the list empty if the articles give no clear times.";
 const PROMPTS = { 1: SYSTEM_V1, 2: SYSTEM_V2 };
@@ -45,6 +47,14 @@ function resolveUserMessage(req) {
   );
   const list = req.articles.map((a) => `"${a.id}"`).join(', ');
   return `Forecast question: ${req.forecast.question}\nResolution rule: ${req.forecast.rule}\nDeadline: ${req.forecast.deadline}\n\nArticles:\n\n${blocks.join('\n\n')}\n\nValid article ids: ${list}. Put only these ids in "cites".\n\nSettle this forecast as JSON.`;
+}
+
+function affectedUserMessage(req) {
+  const blocks = req.articles.map((a) =>
+    `[id: ${a.id}]\nOutlet: ${a.outlet}\nPublished: ${a.publishedAt}\nTitle: ${a.title}\nDescription: ${a.description ?? '(none)'}`,
+  );
+  const list = req.articles.map((a) => `"${a.id}"`).join(', ');
+  return `SUBJECT: ${req.subject}\n\nArticles:\n\n${blocks.join('\n\n')}\n\nValid article ids: ${list}. Put only these ids in "cites" arrays.\n\nAssess how the subject is affected as JSON.`;
 }
 
 // Close a JSON text cut off mid-way: keep everything up to the last complete value, then close what is open.
@@ -170,6 +180,24 @@ function cleanResolution(out, ids) {
   if ((outcome === 'yes' || outcome === 'no') && !cites.length) outcome = 'unknown';
   const note = typeof out?.note === 'string' ? out.note.trim().slice(0, 200) : '';
   return { outcome, cites, note };
+}
+
+function cleanAffected(out, ids) {
+  let level = ['none', 'low', 'moderate', 'high', 'unclear'].includes(out?.level) ? out.level : 'unclear';
+  const steps = (Array.isArray(out?.steps) ? out.steps : []).map((item) => {
+    const cites = [];
+    for (const value of Array.isArray(item?.cites) ? item.cites : [item?.cites]) {
+      for (const id of idsFrom(value, ids)) {
+        if (!cites.includes(id)) cites.push(id);
+      }
+    }
+    const text = typeof item?.text === 'string' ? item.text.trim() : '';
+    return text && cites.length ? { text, cites } : null;
+  }).filter(Boolean).slice(0, 4);
+  if (!steps.length && !['none', 'unclear'].includes(level)) level = 'unclear';
+  const summary = typeof out?.summary === 'string' ? out.summary.trim().slice(0, 160) : '';
+  const watch = typeof out?.watch === 'string' ? out.watch.trim().slice(0, 100) : '';
+  return { level, summary, steps, watch };
 }
 
 const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -327,6 +355,48 @@ async function resolve(env, req) {
   return json({ error: 'model failed', meta: { ms: Date.now() - t0 } }, 502);
 }
 
+async function affected(env, req) {
+  const subject = typeof req?.subject === 'string' ? req.subject.trim() : '';
+  if (subject.length < 2 || subject.length > 60 || !Array.isArray(req?.articles) || req.articles.length < 1) {
+    return json({ error: 'bad request' }, 400);
+  }
+  req.subject = subject;
+  req.articles = req.articles.slice(0, 12);
+  const ids = new Set(req.articles.map((a) => String(a.id)));
+  const key = `affected:${new Date().toISOString().slice(0, 10)}`;
+  if (!(await count(env, key, 60))) return json({ error: 'daily cap reached' }, 503);
+
+  const t0 = Date.now();
+  const ctx = {
+    system: AFFECTED_SYSTEM,
+    schema: AFFECTED_SCHEMA,
+    userMessage: affectedUserMessage,
+    clean: cleanAffected,
+    accept: (body) => ['none', 'low', 'moderate', 'high', 'unclear'].includes(body?.level),
+    attempts: 0,
+    usage: { promptTokens: 0, completionTokens: 0, neurons: 0 },
+    stats: {},
+  };
+  const done = (body, model) => json({ ...body, meta: { model, ms: Date.now() - t0 } });
+  let r = await attempt(env, MODEL, req, ids, 0.2, 400, ctx);
+  if (r.body) return done(r.body, MODEL);
+  const reasons = [r.reason];
+
+  if (Date.now() - t0 < BUDGET_MS / 2) {
+    r = await attempt(env, MODEL, req, ids, 0, 600, ctx);
+    if (r.body) return done(r.body, MODEL);
+    reasons.push(r.reason);
+  }
+  if (Date.now() - t0 < BUDGET_MS - 8000 && (await count(env, key, 60))) {
+    r = await attempt(env, FALLBACK, req, ids, 0.1, 500, ctx);
+    if (r.body) return done(r.body, FALLBACK);
+    reasons.push(r.reason);
+  }
+
+  console.log(JSON.stringify({ subject: req.subject, affectedFailed: reasons }));
+  return json({ error: 'model failed', meta: { ms: Date.now() - t0 } }, 502);
+}
+
 const JUDGE_SYSTEM = "You are a fact checker. You get one CLAIM and the SOURCES it cites. Decide only from the sources, never from your own knowledge.\n\nFirst list in \"missing\" each detail of the claim (a name, number, date, place, action or cause) that the sources do not state, or \"none\". Rewording and synonyms count as stated. Then give \"label\":\n- \"supported\": every detail of the claim is stated in the sources.\n- \"partial\": the main point is stated, but one or more details are missing or differ.\n- \"unsupported\": the main point is not stated in the sources, or the sources contradict it.\n\nOutput one JSON object and nothing else.";
 const JUDGE_SCHEMA = { type: 'object', required: ['missing', 'label'], properties: { missing: { type: 'string' }, label: { type: 'string', enum: ['supported', 'partial', 'unsupported'] } } };
 const LABELS = ['supported', 'partial', 'unsupported'];
@@ -373,6 +443,7 @@ export default {
     const day = new Date().toISOString().slice(0, 10);
     if (url.pathname === '/forecast') return forecast(env, req);
     if (url.pathname === '/resolve') return resolve(env, req);
+    if (url.pathname === '/affected') return affected(env, req);
     if (url.pathname === '/judge') {
       if (!(await count(env, `eval:${day}`, EVAL_CAP))) return json({ error: 'eval cap reached' }, 503);
       return judge(env, req);
