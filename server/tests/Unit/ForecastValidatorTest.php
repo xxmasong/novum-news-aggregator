@@ -65,6 +65,13 @@ class ForecastValidatorTest extends TestCase
         $this->assertNull($this->validator->validate($this->valid(['area' => 'tech']), ['11'], $this->now));
     }
 
+    public function test_it_accepts_the_events_area(): void
+    {
+        $result = $this->validator->validate($this->valid(['area' => 'events']), ['11'], $this->now);
+
+        $this->assertSame('events', $result['area']);
+    }
+
     public function test_it_rejects_a_deadline_less_than_one_day_away(): void
     {
         $raw = $this->valid(['deadline' => '2026-12-25T11:59:59Z']);

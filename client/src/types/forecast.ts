@@ -1,4 +1,4 @@
-export type ForecastArea = 'prices' | 'money' | 'markets' | 'weather' | 'jobs';
+export type ForecastArea = 'prices' | 'money' | 'markets' | 'weather' | 'jobs' | 'events';
 export type ForecastStatus = 'open' | 'yes' | 'no' | 'unresolvable';
 
 export type ForecastSource = {

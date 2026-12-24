@@ -9,7 +9,7 @@ use Throwable;
 
 class ForecastValidator
 {
-    public const AREAS = ['prices', 'money', 'markets', 'weather', 'jobs'];
+    public const AREAS = ['prices', 'money', 'markets', 'weather', 'jobs', 'events'];
 
     private const REQUIRED = ['question', 'rule', 'deadline', 'probability', 'area', 'cites'];
 

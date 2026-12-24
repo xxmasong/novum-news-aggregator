@@ -25,6 +25,7 @@ export function areaLabel(area: ForecastArea): string {
     markets: 'Companies and markets',
     weather: 'Weather',
     jobs: 'Jobs and work',
+    events: 'World events',
   };
   return labels[area];
 }

@@ -23,6 +23,7 @@ describe('area labels', () => {
   it('labels markets', () => expect(areaLabel('markets')).toBe('Companies and markets'));
   it('labels weather', () => expect(areaLabel('weather')).toBe('Weather'));
   it('labels jobs', () => expect(areaLabel('jobs')).toBe('Jobs and work'));
+  it('labels events', () => expect(areaLabel('events')).toBe('World events'));
 });
 
 describe('deadline labels', () => {
