@@ -9,11 +9,8 @@ import { RootState } from '@/store';
 import media from '@/styles/media';
 import HeaderLogo from './HeaderLogo';
 import HeaderTab from './HeaderTab';
+import HeaderToolsMenu from './HeaderToolsMenu';
 import HeaderSearchButton from './HeaderSearchButton';
-import HeaderAskButton from './HeaderAskButton';
-import HeaderAffectedButton from './HeaderAffectedButton';
-import HeaderBoardButton from './HeaderBoardButton';
-import HeaderDataButton from './HeaderDataButton';
 import HeaderThemeButton from './HeaderThemeButton';
 import HeaderUserIcon from './HeaderUserIcon';
 import HeaderUserMenu from './HeaderUserMenu';
@@ -52,10 +49,7 @@ function HeaderDock() {
       <HeaderLogo />
       <HeaderTab />
       <Right>
-        <HeaderAskButton />
-        <HeaderAffectedButton />
-        <HeaderBoardButton />
-        <HeaderDataButton />
+        <HeaderToolsMenu />
         <HeaderSearchButton />
         {themeReady && <HeaderThemeButton />}
         {isAccount !== "" && (
@@ -87,7 +81,11 @@ const Block = styled(MainResponsive)`
   padding-top: 12px;
   padding-bottom: 12px;
   ${media.phone} {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    > nav {
+      grid-column: 1 / -1;
+    }
     padding-top: 8px;
     padding-bottom: 0;
     gap: 2px;
@@ -95,6 +93,7 @@ const Block = styled(MainResponsive)`
 `;
 
 const Right = styled.div`
+  position: relative;
   display: flex;
   align-items: center;
   gap: 2px;

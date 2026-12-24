@@ -78,7 +78,7 @@ const HeaderUserMenu: React.FC<HeaderUserMenuProps> = ({
   );
 };
 
-const HeaderUserMenuBlock = styled.div`
+export const HeaderUserMenuBlock = styled.div`
   position: absolute;
   top: 100%;
   margin-top: 6px;
