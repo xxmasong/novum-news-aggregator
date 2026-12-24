@@ -127,7 +127,8 @@ p { margin: 0; text-wrap: pretty; }
 .login-card input { min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line2); background: var(--paper); color: var(--ink); font: inherit; }
 .login-card input:focus { outline: 2px solid var(--cite); outline-offset: 1px; border-color: transparent; }
 .login-error { color: var(--ink) !important; background: color-mix(in srgb, var(--red) 14%, transparent); border: 1px solid color-mix(in srgb, var(--red) 45%, transparent); padding: 10px 12px; border-radius: 10px; font-size: 14px; }
-.login-hint { font-size: 13px; text-align: center; }
+.login-or { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--mute); margin: 0; }
+.login-or::before, .login-or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .login-back { color: var(--mute); font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; }
 
 /* motion: one entrance, once */
@@ -153,6 +154,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 /* phone */
 @media (max-width: 520px) {
+  .header-signin { display: none; }
   .wrap { padding: 0 16px; }
   .header-row { min-height: 60px; }
   .logo { font-size: 26px; margin-right: auto; }
