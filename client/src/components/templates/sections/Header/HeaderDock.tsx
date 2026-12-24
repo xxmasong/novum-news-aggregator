@@ -12,6 +12,7 @@ import HeaderTab from './HeaderTab';
 import HeaderSearchButton from './HeaderSearchButton';
 import HeaderAskButton from './HeaderAskButton';
 import HeaderAffectedButton from './HeaderAffectedButton';
+import HeaderBoardButton from './HeaderBoardButton';
 import HeaderThemeButton from './HeaderThemeButton';
 import HeaderUserIcon from './HeaderUserIcon';
 import HeaderUserMenu from './HeaderUserMenu';
@@ -52,6 +53,7 @@ function HeaderDock() {
       <Right>
         <HeaderAskButton />
         <HeaderAffectedButton />
+        <HeaderBoardButton />
         <HeaderSearchButton />
         {themeReady && <HeaderThemeButton />}
         {isAccount !== "" && (
