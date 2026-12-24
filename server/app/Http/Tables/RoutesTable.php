@@ -7,6 +7,7 @@ use App\Http\Props\Routes\AuthenticationRouteProps;
 use App\Http\Props\Routes\AccountRouteProps;
 use App\Http\Props\Routes\AskRouteProps;
 use App\Http\Props\Routes\CommonRouteProps;
+use App\Http\Props\Routes\ForecastRouteProps;
 use App\Http\Props\Routes\NewsRouteProps;
 use App\Http\Props\Routes\ReaderRouteProps;
 
@@ -27,6 +28,9 @@ class RoutesTable extends RouteProps
             NewsRouteProps::STORIES,
             NewsRouteProps::STORY,
             AskRouteProps::ASK,
+            ForecastRouteProps::FORECASTS,
+            ForecastRouteProps::RECORD,
+            ForecastRouteProps::SHOW,
             NewsRouteProps::QUALITY,
             AccountRouteProps::UPDATE_USER,
             AccountRouteProps::UPDATE_COUNTRY,
