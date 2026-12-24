@@ -29,6 +29,33 @@ class DemoBoard
     private const FACTS_PER_ITEM = 2;
     private const SUBJECT_RULE = '/^[\p{L}\p{N} &.,\'-]+$/u';
 
+    /**
+     * Subjects a research team would track: companies, industries, goods and places. The demo
+     * picks the ones recent articles actually mention; facts still quote those articles.
+     */
+    public const CANDIDATES = [
+        'Apple', 'Google', 'Meta', 'Microsoft', 'Nvidia', 'Tesla', 'Amazon', 'Netflix', 'Boeing', 'Airbus',
+        'OpenAI', 'TikTok', 'Samsung', 'Toyota', 'Shell', 'Disney', 'Intel', 'TSMC', 'SpaceX', 'X',
+        'airlines', 'shipping', 'oil', 'gas', 'gold', 'rice', 'wheat', 'coffee', 'chips', 'semiconductors',
+        'tariffs', 'electric vehicles', 'banks', 'tourism', 'insurance', 'crypto', 'bitcoin', 'steel',
+        'China', 'Ukraine', 'Russia', 'Philippines', 'Japan', 'India', 'Iran', 'Israel', 'Gaza', 'Taiwan',
+        'European Union', 'Germany', 'Venezuela', 'Mexico', 'Canada',
+    ];
+
+    /** At most this many places, so the demo board is not all countries. */
+    private const MAX_PLACES = 3;
+
+    private const PLACES = [
+        'China', 'Ukraine', 'Russia', 'Philippines', 'Japan', 'India', 'Iran', 'Israel', 'Gaza', 'Taiwan',
+        'European Union', 'Germany', 'Venezuela', 'Mexico', 'Canada',
+    ];
+
+    /** Adjectives and fragments that look like names but are not subjects. */
+    private const NOT_SUBJECTS = [
+        'russian', 'ukrainian', 'chinese', 'american', 'israeli', 'palestinian', 'european', 'british',
+        'iranian', 'japanese', 'korean', 'indian', 'filipino', 'german', 'french', 'eve', 'u.s', 'u.k',
+    ];
+
     private const STOPWORDS = [
         'a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'he', 'her', 'his', 'i', 'if', 'in', 'is', 'it',
         'its', 'my', 'no', 'not', 'of', 'on', 'or', 'our', 'she', 'so', 'that', 'the', 'their', 'there', 'these',
@@ -70,7 +97,9 @@ class DemoBoard
         }
 
         $ranked = collect($seen)
-            ->filter(fn ($row) => count($row['articles']) >= 2)
+            ->filter(fn ($row) => count($row['articles']) >= 2
+                && mb_strlen($row['name']) >= 3
+                && !in_array(rtrim(mb_strtolower($row['name']), '.'), self::NOT_SUBJECTS, true))
             ->sort(fn ($a, $b) => [count($b['articles']), count($b['outlets']), substr_count($b['name'], ' '), $a['name']]
                 <=> [count($a['articles']), count($a['outlets']), substr_count($a['name'], ' '), $b['name']])
             ->pluck('name');
@@ -81,6 +110,46 @@ class DemoBoard
             if (!$overlaps) {
                 $chosen[] = $name;
             }
+            if (count($chosen) >= $limit) {
+                break;
+            }
+        }
+
+        return $chosen;
+    }
+
+    /**
+     * Known subjects that at least 2 articles mention, most mentioned first, with at most
+     * MAX_PLACES places. A one-letter name such as X must match its exact case.
+     *
+     * @param  iterable<array{id:int|string, title:string, description:?string}>  $articles
+     * @return string[]
+     */
+    public static function curated(iterable $articles, int $limit = self::MAX_ITEMS): array
+    {
+        $counts = [];
+        foreach ($articles as $article) {
+            $text = $article['title'] . ' ' . ($article['description'] ?? '');
+            foreach (self::CANDIDATES as $name) {
+                $hit = mb_strlen($name) <= 2
+                    ? (bool) preg_match('/(?<![\p{L}\p{N}])' . preg_quote($name, '/') . '(?![\p{L}\p{N}])/u', $text)
+                    : self::contains($text, $name);
+                if ($hit) {
+                    $counts[$name] = ($counts[$name] ?? 0) + 1;
+                }
+            }
+        }
+        $ranked = collect($counts)->filter(fn ($n) => $n >= 2)->sortDesc()->keys();
+
+        $chosen = [];
+        $places = 0;
+        foreach ($ranked as $name) {
+            $isPlace = in_array($name, self::PLACES, true);
+            if ($isPlace && $places >= self::MAX_PLACES) {
+                continue;
+            }
+            $places += $isPlace ? 1 : 0;
+            $chosen[] = $name;
             if (count($chosen) >= $limit) {
                 break;
             }
@@ -127,7 +196,19 @@ class DemoBoard
             ->orderByDesc('id')
             ->limit(400)
             ->get(['id', 'outlet', 'title', 'description', 'link', 'published_at']);
-        $subjects = self::subjects($articles->map(fn (NewsArticle $a) => $a->only(['id', 'outlet', 'title', 'description'])));
+        $rows = $articles->map(fn (NewsArticle $a) => $a->only(['id', 'outlet', 'title', 'description']));
+        $subjects = self::curated($rows);
+        if (count($subjects) < self::MIN_ITEMS) {
+            foreach (self::subjects($rows) as $name) {
+                $overlaps = collect($subjects)->contains(fn ($kept) => self::contains($kept, $name) || self::contains($name, $kept));
+                if (!$overlaps) {
+                    $subjects[] = $name;
+                }
+                if (count($subjects) >= self::MAX_ITEMS) {
+                    break;
+                }
+            }
+        }
         if (!$subjects) {
             return 0;
         }
@@ -137,9 +218,13 @@ class DemoBoard
         $positions = array_fill_keys(Board::STAGES, 0);
 
         DB::transaction(function () use ($board, $owner, $articles, $subjects, $open, $rotation, &$positions) {
-            foreach ($subjects as $index => $subject) {
+            $spread = 0;
+            foreach ($subjects as $subject) {
                 $hasForecast = $open->contains(fn ($forecast) => mb_stripos($forecast->question, $subject) !== false);
-                $stage = $hasForecast ? 'prediction' : $rotation[$index % count($rotation)];
+                // Prediction holds at most 3, so every column shows something.
+                $stage = $hasForecast && $positions['prediction'] < 3
+                    ? 'prediction'
+                    : $rotation[$spread++ % count($rotation)];
                 $item = $board->items()->create([
                     'subject' => $subject,
                     'stage' => $stage,

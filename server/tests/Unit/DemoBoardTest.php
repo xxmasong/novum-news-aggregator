@@ -54,4 +54,19 @@ class DemoBoardTest extends TestCase
         $this->assertSame('Shell cuts jobs', DemoBoard::quote('shell', 'Shell cuts jobs', 'The company said it would cut jobs.'));
         $this->assertNull(DemoBoard::quote('Shell', 'Pump prices climb', 'Shellfish prices rose.'));
     }
+
+    public function test_curated_picks_known_subjects_mentioned_twice_with_few_places(): void
+    {
+        $articles = [
+            ['id' => 1, 'title' => 'Oil climbs as China and Russia talk', 'description' => 'Airlines brace. Ukraine and Japan react.'],
+            ['id' => 2, 'title' => 'Oil slips', 'description' => 'China, Russia, Ukraine and Japan watch airlines.'],
+            ['id' => 3, 'title' => 'Netflix price rise', 'description' => 'Russian officials said nothing on Christmas Eve.'],
+        ];
+        $subjects = DemoBoard::curated($articles);
+        $this->assertContains('oil', $subjects);
+        $this->assertContains('airlines', $subjects);
+        $this->assertNotContains('Netflix', $subjects);
+        $this->assertNotContains('Eve', $subjects);
+        $this->assertCount(3, array_intersect($subjects, ['China', 'Russia', 'Ukraine', 'Japan']));
+    }
 }
